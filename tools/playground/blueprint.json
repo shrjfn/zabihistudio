@@ -1,0 +1,13 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/",
+  "preferredVersions": { "php": "8.2", "wp": "latest" },
+  "features": { "networking": true },
+  "login": true,
+  "steps": [
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" }, "options": { "activate": true } },
+    { "step": "activateTheme", "themeFolderName": "zabihi" },
+    { "step": "setSiteOptions", "options": { "blogname": "Zabihi Studio", "permalink_structure": "/%postname%/", "woocommerce_coming_soon": "no", "woocommerce_store_pages_only": "no", "woocommerce_onboarding_profile": { "skipped": true } } },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; require '/wordpress/zabihi-tools/demo-content.php';" }
+  ]
+}
