@@ -143,17 +143,98 @@
     }
   }
 
-  /* ---------- Reveal on scroll ---------- */
+  /* ---------- Reveal on scroll ----------
+     Items that enter the viewport together (a row of product cards) get a small stagger. */
+  var REVEAL_SEL = '.reveal, #main li.product, div.product > .summary, div.product > .product-details';
   function initReveal() {
-    var items = $$('.reveal');
+    var items = $$(REVEAL_SEL);
     if (!items.length) return;
     if (!('IntersectionObserver' in window)) { items.forEach(function (n) { n.classList.add('is-in'); }); return; }
     var io = new IntersectionObserver(function (entries) {
+      var n = 0;
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+        if (!entry.isIntersecting) return;
+        entry.target.style.setProperty('--d', Math.min(n++, 6) * 80 + 'ms');
+        entry.target.classList.add('is-in');
+        io.unobserve(entry.target);
       });
     }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
     items.forEach(function (n) { io.observe(n); });
+  }
+
+  /* ---------- Loading: fade images in as they arrive ---------- */
+  var FADE_IMG_SEL = '.slide__img, .product-card__media img, .zabihi-gallery__item img, .editorial__grid img, .split__media img';
+  function initImages(ctx) {
+    $$(FADE_IMG_SEL, ctx).forEach(function (img) {
+      if (!img.complete) img.classList.add('is-pending');
+    });
+  }
+  function onImageSettled(e) {
+    var img = e.target;
+    if (!img.classList || !img.classList.contains('is-pending')) return;
+    img.classList.remove('is-pending');
+    if (e.type === 'load') img.classList.add('is-loaded');
+  }
+  // load/error don't bubble, so listen in the capture phase.
+  doc.addEventListener('load', onImageSettled, true);
+  doc.addEventListener('error', onImageSettled, true);
+
+  /* ---------- Loading: intro curtain (first page of a session) ----------
+     html.is-intro is set by an inline <head> script; see zabihi_intro_flag() in functions.php. */
+  function initIntro(onLift) {
+    if (!root.classList.contains('is-intro')) { onLift(); return; }
+    try { sessionStorage.setItem('zabihi:intro', '1'); } catch (e) { /* private mode */ }
+
+    var el = doc.createElement('div');
+    el.className = 'intro';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<div class="intro__mark"><span class="intro__word">' +
+      'ZABIHI'.split('').map(function (c, i) { return '<span style="--i:' + i + '">' + c + '</span>'; }).join('') +
+      '</span><span class="intro__sub">STUDIO</span></div><span class="intro__bar"><span></span></span>';
+    body.appendChild(el);
+    var bar = $('.intro__bar > span', el);
+
+    var MIN = 1300, MAX = 4000, start = Date.now(), finished = false;
+    var pending = $$('#main img').filter(function (img) { return !img.complete && img.loading !== 'lazy'; });
+    var total = pending.length + 1, done = 0; // +1 for the display font
+
+    function progress() {
+      done++;
+      bar.style.transform = 'scaleX(' + Math.min(1, done / total) + ')';
+      if (done >= total) finish();
+    }
+    pending.forEach(function (img) {
+      img.addEventListener('load', progress, { once: true });
+      img.addEventListener('error', progress, { once: true });
+    });
+
+    // Start the letters once the wordmark font is ready, so they don't swap mid-animation.
+    var fontDone = false;
+    function fontReady() {
+      if (fontDone) return;
+      fontDone = true;
+      el.classList.add('is-ready');
+      progress();
+    }
+    if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(fontReady);
+    setTimeout(fontReady, 600);
+    setTimeout(finish, MAX);
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      bar.style.transform = 'scaleX(1)';
+      setTimeout(function () {
+        el.classList.add('is-done');
+        root.classList.remove('is-intro');
+        root.classList.add('is-intro-out');
+        setTimeout(onLift, 300);
+        setTimeout(function () {
+          el.remove();
+          root.classList.remove('is-intro-out');
+        }, 1800);
+      }, Math.max(0, MIN - (Date.now() - start)));
+    }
   }
 
   /* ---------- Product grid view toggle ---------- */
@@ -267,12 +348,13 @@
   }
 
   function init() {
+    root.classList.add('js');
+    initImages(doc);
     initSlides();
-    initReveal();
     initViewToggle();
     initGallery();
     enhanceVariations(doc);
-    root.classList.add('js');
+    initIntro(initReveal); // reveal after the curtain lifts, not underneath it
   }
 
   window.Zabihi = { open: open, close: close, toast: toast, init: init, enhanceVariations: enhanceVariations };

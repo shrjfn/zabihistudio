@@ -325,10 +325,10 @@ body:not(.home) .site-header.is-compact { background: rgba(255, 255, 255, .94); 
   font-size: var(--ui-size); text-transform: var(--ui-case); letter-spacing: var(--ui-track);
 }
 .slide__caption > * { opacity: 0; transform: translateY(18px); transition: opacity var(--t-slow) ease, transform var(--t-slow) var(--ease-out); }
-.slide.is-active .slide__caption > * { opacity: 1; transform: none; }
-.slide.is-active .slide__caption > :nth-child(2) { transition-delay: 90ms; }
-.slide.is-active .slide__caption > :nth-child(3) { transition-delay: 180ms; }
-.slide.is-active .slide__caption > :nth-child(4) { transition-delay: 270ms; }
+.slide.is-active .slide__caption > * { opacity: 1; transform: none; transition-delay: var(--intro-delay, 0ms); }
+.slide.is-active .slide__caption > :nth-child(2) { transition-delay: calc(var(--intro-delay, 0ms) + 90ms); }
+.slide.is-active .slide__caption > :nth-child(3) { transition-delay: calc(var(--intro-delay, 0ms) + 180ms); }
+.slide.is-active .slide__caption > :nth-child(4) { transition-delay: calc(var(--intro-delay, 0ms) + 270ms); }
 .slide .slide__img { transform: scale(1.06); transition: transform 2.4s var(--ease-out); }
 .slide.is-active .slide__img { transform: none; }
 
@@ -575,12 +575,96 @@ div.product .related ul.products, div.product .up-sells ul.products { padding-in
 .not-found { text-align: center; padding: 8vh var(--gutter) 14vh; }
 .not-found h1 { font-family: var(--font-display); font-style: italic; font-size: clamp(40px, 6vw, 88px); font-weight: 400; margin-block-end: 16px; }
 
-/* ---------- Reveal on scroll ---------- */
-.reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--t-slow) ease, transform var(--t-slow) var(--ease-out); }
-.reveal.is-in { opacity: 1; transform: none; }
+/* ---------- Reveal on scroll ----------
+   .reveal is set in markup; product cards and the product summary/details reveal
+   automatically. --d is a per-element stagger set by main.js for items that enter together. */
+.reveal,
+#main li.product, div.product > .summary, div.product > .product-details {
+  transition: opacity var(--t-slow) ease var(--d, 0ms), transform var(--t-slow) var(--ease-out) var(--d, 0ms);
+}
+.reveal:not(.is-in),
+.js #main li.product:not(.is-in),
+.js div.product > .summary:not(.is-in),
+.js div.product > .product-details:not(.is-in) { opacity: 0; transform: translateY(24px); }
+
+/* ---------- Loading: intro curtain (first page of a session) ----------
+   The inline <head> script adds html.is-intro so the paper cover is there from the first
+   paint; main.js then draws the wordmark, tracks image loading and lifts the curtain. */
+html.is-intro { overflow: hidden; }
+html.is-intro::before { content: ""; position: fixed; inset: 0; z-index: 199; background: var(--paper); }
+.intro {
+  position: fixed; inset: 0; z-index: 200;
+  display: grid; place-content: center; justify-items: center; gap: clamp(22px, 3vw, 36px);
+  background: var(--paper); color: var(--ink);
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 1.05s var(--ease-in-out);
+}
+.intro.is-done { clip-path: inset(0 0 100% 0); }
+.intro__mark {
+  display: inline-flex; flex-direction: column; align-items: flex-end; direction: ltr;
+  font-family: var(--font-display); font-size: clamp(56px, 11vw, 168px); line-height: .78; letter-spacing: -.015em;
+}
+.intro__word { display: flex; overflow: hidden; padding-block: .1em .04em; margin-block: -.1em -.04em; }
+.intro__word > span { display: inline-block; transform: translateY(110%); }
+.intro.is-ready .intro__word > span { animation: intro-letter 1.05s var(--ease-out) calc(var(--i) * 65ms) both; }
+.intro__sub {
+  font-family: var(--font-sans); font-size: max(9px, .075em); letter-spacing: .55em; font-weight: 500;
+  margin-block-start: .55em; margin-inline-end: -.55em; opacity: 0;
+}
+.intro.is-ready .intro__sub { animation: fade-in 800ms ease 560ms both; }
+.intro__bar { width: clamp(96px, 12vw, 160px); height: 1px; background: var(--line); overflow: hidden; }
+.intro__bar > span {
+  display: block; height: 100%; background: var(--ink);
+  transform: scaleX(0); transform-origin: left; transition: transform 700ms var(--ease-out);
+}
+[dir="rtl"] .intro__bar > span { transform-origin: right; }
+.intro.is-done .intro__mark, .intro.is-done .intro__bar {
+  opacity: 0; transform: translateY(-48px);
+  transition: transform 1.05s var(--ease-in-out), opacity 450ms ease;
+}
+@keyframes intro-letter { from { transform: translateY(110%); } to { transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-14px); } }
+
+/* Hold the hero under the curtain, then let it play as the curtain lifts */
+.is-intro .slide.is-active .slide__caption > * { opacity: 0; transform: translateY(18px); }
+.is-intro .slide.is-active .slide__img { transform: scale(1.06); }
+.is-intro-out { --intro-delay: 380ms; }
+.is-intro-out .site-header__start { animation: drop-in 900ms var(--ease-out) 420ms both; }
+.is-intro-out .site-header__end { animation: drop-in 900ms var(--ease-out) 520ms both; }
+.is-intro-out .slide-nav { animation: fade-in 900ms ease 700ms both; }
+
+/* ---------- Loading: images fade in as they arrive, with a shimmer on the placeholder ---------- */
+img.is-pending { opacity: 0; }
+img.is-loaded { animation: fade-in 800ms ease; }
+.zabihi-gallery__item, .editorial__grid figure, .split__media { position: relative; overflow: hidden; }
+.product-card__media:has(.product-card__img.is-pending)::after,
+.zabihi-gallery__item:has(> img.is-pending)::after,
+.editorial__grid figure:has(> img.is-pending)::after,
+.split__media:has(> img.is-pending)::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, .6) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: shimmer 1.6s var(--ease-in-out) infinite;
+}
+@keyframes shimmer { to { transform: translateX(100%); } }
+
+/* ---------- Loading: cross-page transitions (supporting browsers only) ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .site-header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: page-out 280ms var(--ease-in-out) both; }
+  ::view-transition-new(root) { animation: page-in 620ms var(--ease-out) 120ms both; }
+}
+@keyframes page-out { to { opacity: 0; transform: translateY(-10px); } }
+@keyframes page-in { from { opacity: 0; transform: translateY(16px); } }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
   html:has(body.home) { scroll-snap-type: none; }
-  .reveal, .slide__caption > * { opacity: 1; transform: none; }
+  .slide__caption > *,
+  .reveal:not(.is-in),
+  .js #main li.product:not(.is-in),
+  .js div.product > .summary:not(.is-in),
+  .js div.product > .product-details:not(.is-in) { opacity: 1; transform: none; }
 }

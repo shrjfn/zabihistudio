@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZABIHI_VERSION', '1.0.0' );
+define( 'ZABIHI_VERSION', '1.1.0' );
 define( 'ZABIHI_DIR', get_template_directory() );
 define( 'ZABIHI_URI', get_template_directory_uri() );
 
@@ -93,6 +93,18 @@ function zabihi_preload_fonts() {
 	echo '<meta name="theme-color" content="#ffffff">' . "\n";
 }
 add_action( 'wp_head', 'zabihi_preload_fonts', 1 );
+
+/**
+ * Flag the first page of a session for the intro curtain (see initIntro() in main.js).
+ * Inline in <head> so the cover is there from the first paint; main.js is deferred.
+ * Skipped for reduced motion, and lifted after 5 s if main.js never runs.
+ */
+function zabihi_intro_flag() {
+	wp_print_inline_script_tag(
+		"(function(d){var r=d.documentElement;r.classList.add('js');try{if(sessionStorage.getItem('zabihi:intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;r.classList.add('is-intro');setTimeout(function(){if(!d.querySelector('.intro'))r.classList.remove('is-intro')},5000)}catch(e){}})(document);"
+	);
+}
+add_action( 'wp_head', 'zabihi_intro_flag', 0 );
 
 /**
  * Body classes.
