@@ -10,14 +10,18 @@ $zabihi_newsletter = trim( (string) get_theme_mod( 'zabihi_newsletter_shortcode'
 $zabihi_instagram  = zabihi_instagram_url();
 $zabihi_whatsapp   = zabihi_whatsapp_url();
 ?>
-<footer class="site-footer">
-	<?php if ( $zabihi_newsletter ) : ?>
-		<div class="footer-news reveal">
-			<h2><?php esc_html_e( 'Join our newsletter', 'zabihi' ); ?></h2>
+<?php if ( $zabihi_newsletter ) : ?>
+	<section class="newsletter" aria-labelledby="news-title">
+		<div class="newsletter__mark"><img src="<?php echo esc_url( ZABIHI_URI . '/assets/img/brand-wordmark.jpg' ); ?>" alt="<?php echo esc_attr( get_bloginfo( 'name' ) ); ?>" loading="lazy" width="1600" height="1236"></div>
+		<div class="reveal">
+			<h2 id="news-title" class="display"><?php esc_html_e( 'Join our newsletter', 'zabihi' ); ?></h2>
 			<p><?php esc_html_e( 'Be the first to see new pieces and private previews.', 'zabihi' ); ?></p>
 			<?php echo do_shortcode( $zabihi_newsletter ); // phpcs:ignore WordPress.Security.EscapeOutput -- shortcode output. ?>
 		</div>
-	<?php endif; ?>
+	</section>
+<?php endif; ?>
+<footer class="site-footer">
+	<div class="footer-mark"><img src="<?php echo esc_url( ZABIHI_URI . '/assets/img/monogram-z.png' ); ?>" alt="" loading="lazy" width="560" height="560"></div>
 
 	<div class="footer-cols">
 		<div>
@@ -73,7 +77,7 @@ $zabihi_whatsapp   = zabihi_whatsapp_url();
 		<span>&copy; <?php echo esc_html( wp_date( 'Y' ) ); ?> <?php bloginfo( 'name' ); ?>. <?php esc_html_e( 'All rights reserved.', 'zabihi' ); ?></span>
 	</div>
 
-	<div class="footer-wordmark" aria-hidden="true">ZABIHI</div>
+	<div class="footer-wordmark" aria-hidden="true">ZABIHI STUDIO</div>
 </footer>
 <?php wp_footer(); ?>
 </body>

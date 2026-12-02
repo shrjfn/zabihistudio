@@ -334,3 +334,102 @@ msgstr "با افزونه WooCommerce Multilingual & Multicurrency (WPML) لاز
 msgid "Newsletter form shortcode (optional, e.g. from MailPoet)"
 msgstr "شورت‌کد فرم خبرنامه (اختیاری، مثلاً از MailPoet)"
 
+msgid "Shop"
+msgstr "فروشگاه"
+
+msgid "Journal"
+msgstr "یادداشت‌ها"
+
+msgid "All"
+msgstr "همه"
+
+msgid "View"
+msgstr "نما"
+
+msgid "Shop new arrivals"
+msgstr "خرید تازه‌ها"
+
+msgid "Kaftans and capes cut generously, in jacquard and organza."
+msgstr "کافتان‌ها و شنل‌هایی با برش گشاد، از ژاکارد و ارگانزا."
+
+msgid "Our story"
+msgstr "داستان ما"
+
+msgid "Introducing"
+msgstr "معرفی"
+
+msgid "Aseman"
+msgstr "آسمان"
+
+msgid "Sky-blue jacquard, woven with tonal flowers"
+msgstr "ژاکارد آبی آسمانی با گل‌های هم‌رنگ"
+
+msgid "From the atelier"
+msgstr "از آتلیه"
+
+msgid "Made by hand"
+msgstr "ساخته‌شده با دست"
+
+msgid "Every piece begins on paper, then is cut and sewn by hand in small numbers."
+msgstr "هر قطعه روی کاغذ آغاز می‌شود و سپس در تعداد محدود، با دست برش می‌خورد و دوخته می‌شود."
+
+msgid "Visit the atelier"
+msgstr "دیدن آتلیه"
+
+msgid "Pattern"
+msgstr "الگو"
+
+msgid "Cut"
+msgstr "برش"
+
+msgid "Sew"
+msgstr "دوخت"
+
+msgid "Finish"
+msgstr "پرداخت"
+
+msgid "Notes from Paris"
+msgstr "یادداشت‌هایی از پاریس"
+
+msgid "Fashion plates on a bouquiniste stall by the Seine"
+msgstr "گراورهای قدیمی مد روی بساط کتاب‌فروشی کنار رود سن"
+
+msgid "A red 2CV, early evening"
+msgstr "یک ۲سی‌وی قرمز، سرِ شب"
+
+msgid "Canova’s Psyche at the Louvre — marble that falls like fabric"
+msgstr "پسوخه اثر کانووا در لوور؛ مرمری که مثل پارچه فرو می‌افتد"
+
+msgid "Behind the scenes at the Louvre"
+msgstr "پشت صحنه عکاسی در لوور"
+
+msgid "Golestan, between takes"
+msgstr "گلستان، میان دو برداشت"
+
+msgid "Colour study: alstroemeria on ivory satin"
+msgstr "مطالعه رنگ: گل آلسترومریا روی ساتن عاجی"
+
+msgid "Drawn. Cut. Sewn."
+msgstr "طراحی. برش. دوخت."
+
+msgid "Explore the collection"
+msgstr "دیدن کالکشن"
+
+msgid "Pause video"
+msgstr "توقف ویدیو"
+
+msgid "Play video"
+msgstr "پخش ویدیو"
+
+msgid "The pattern, drafted on paper."
+msgstr "الگو، روی کاغذ کشیده می‌شود."
+
+msgid "Each piece is cut by hand."
+msgstr "هر تکه با دست برش می‌خورد."
+
+msgid "Sewn in the atelier."
+msgstr "در آتلیه دوخته می‌شود."
+
+msgid "Labelled, pressed and finished."
+msgstr "برچسب، اتو و پرداخت نهایی."
+

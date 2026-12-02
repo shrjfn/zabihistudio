@@ -25,8 +25,20 @@ $zabihi_has_wc = class_exists( 'WooCommerce' );
 			<span class="burger" aria-hidden="true"></span>
 			<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'zabihi' ); ?></span>
 		</button>
-		<?php zabihi_logo(); ?>
+		<nav class="header-nav" aria-label="<?php esc_attr_e( 'Primary menu', 'zabihi' ); ?>">
+			<?php
+			wp_nav_menu(
+				array(
+					'theme_location' => 'primary',
+					'container'      => false,
+					'depth'          => 1,
+					'fallback_cb'    => 'zabihi_menu_fallback',
+				)
+			);
+			?>
+		</nav>
 	</div>
+	<?php zabihi_logo(); ?>
 	<div class="site-header__end">
 		<button class="search-trigger" type="button" data-open="search-panel" aria-controls="search-panel" aria-expanded="false">
 			<span class="label"><?php esc_html_e( 'Search', 'zabihi' ); ?></span><?php echo zabihi_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?>

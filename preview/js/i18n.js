@@ -539,5 +539,170 @@ window.ZABIHI_I18N = {
   "fa": "شورت‌کد فرم خبرنامه (اختیاری، مثلاً از MailPoet)",
   "ar": "الرمز القصير لنموذج النشرة (اختياري، مثل MailPoet)",
   "fr": "Shortcode du formulaire de newsletter (facultatif, par ex. MailPoet)"
+ },
+ "Shop": {
+  "fa": "فروشگاه",
+  "ar": "تسوّق",
+  "fr": "Boutique"
+ },
+ "Journal": {
+  "fa": "یادداشت‌ها",
+  "ar": "اليوميات",
+  "fr": "Journal"
+ },
+ "All": {
+  "fa": "همه",
+  "ar": "الكل",
+  "fr": "Tout"
+ },
+ "View": {
+  "fa": "نما",
+  "ar": "العرض",
+  "fr": "Vue"
+ },
+ "Shop new arrivals": {
+  "fa": "خرید تازه‌ها",
+  "ar": "تسوّق الجديد",
+  "fr": "Découvrir les nouveautés"
+ },
+ "Kaftans and capes cut generously, in jacquard and organza.": {
+  "fa": "کافتان‌ها و شنل‌هایی با برش گشاد، از ژاکارد و ارگانزا.",
+  "ar": "قفاطين وكابات بقصّات واسعة، من الجاكار والأورجانزا.",
+  "fr": "Des caftans et des capes amples, en jacquard et en organza."
+ },
+ "Our story": {
+  "fa": "داستان ما",
+  "ar": "قصتنا",
+  "fr": "Notre histoire"
+ },
+ "Introducing": {
+  "fa": "معرفی",
+  "ar": "نقدّم",
+  "fr": "Nouveau"
+ },
+ "Aseman": {
+  "fa": "آسمان",
+  "ar": "Aseman",
+  "fr": "Aseman"
+ },
+ "Sky-blue jacquard, woven with tonal flowers": {
+  "fa": "ژاکارد آبی آسمانی با گل‌های هم‌رنگ",
+  "ar": "جاكار أزرق سماوي بزهور من اللون نفسه",
+  "fr": "Jacquard bleu ciel, tissé de fleurs ton sur ton"
+ },
+ "From the atelier": {
+  "fa": "از آتلیه",
+  "ar": "من الأتيليه",
+  "fr": "De l’atelier"
+ },
+ "Made by hand": {
+  "fa": "ساخته‌شده با دست",
+  "ar": "صُنع يدوياً",
+  "fr": "Fait main"
+ },
+ "Every piece begins on paper, then is cut and sewn by hand in small numbers.": {
+  "fa": "هر قطعه روی کاغذ آغاز می‌شود و سپس در تعداد محدود، با دست برش می‌خورد و دوخته می‌شود.",
+  "ar": "تبدأ كل قطعة على الورق، ثم تُقصّ وتُخاط يدوياً بكميات محدودة.",
+  "fr": "Chaque pièce commence sur le papier, puis elle est coupée et cousue à la main, en petites séries."
+ },
+ "Visit the atelier": {
+  "fa": "دیدن آتلیه",
+  "ar": "زيارة الأتيليه",
+  "fr": "Voir l’atelier"
+ },
+ "Pattern": {
+  "fa": "الگو",
+  "ar": "الباترون",
+  "fr": "Patron"
+ },
+ "Cut": {
+  "fa": "برش",
+  "ar": "القصّ",
+  "fr": "Coupe"
+ },
+ "Sew": {
+  "fa": "دوخت",
+  "ar": "الخياطة",
+  "fr": "Couture"
+ },
+ "Finish": {
+  "fa": "پرداخت",
+  "ar": "اللمسات الأخيرة",
+  "fr": "Finitions"
+ },
+ "Notes from Paris": {
+  "fa": "یادداشت‌هایی از پاریس",
+  "ar": "ملاحظات من باريس",
+  "fr": "Carnet de Paris"
+ },
+ "Fashion plates on a bouquiniste stall by the Seine": {
+  "fa": "گراورهای قدیمی مد روی بساط کتاب‌فروشی کنار رود سن",
+  "ar": "رسوم أزياء قديمة على كشك كتب بجانب نهر السين",
+  "fr": "Gravures de mode chez un bouquiniste des quais de Seine"
+ },
+ "A red 2CV, early evening": {
+  "fa": "یک ۲سی‌وی قرمز، سرِ شب",
+  "ar": "سيارة 2CV حمراء في أول المساء",
+  "fr": "Une 2CV rouge, en début de soirée"
+ },
+ "Canova’s Psyche at the Louvre — marble that falls like fabric": {
+  "fa": "پسوخه اثر کانووا در لوور؛ مرمری که مثل پارچه فرو می‌افتد",
+  "ar": "تمثال بسيشه لكانوفا في اللوفر، رخام ينسدل كالقماش",
+  "fr": "La Psyché de Canova au Louvre — un marbre qui tombe comme une étoffe"
+ },
+ "Behind the scenes at the Louvre": {
+  "fa": "پشت صحنه عکاسی در لوور",
+  "ar": "كواليس التصوير في اللوفر",
+  "fr": "Les coulisses du shooting au Louvre"
+ },
+ "Golestan, between takes": {
+  "fa": "گلستان، میان دو برداشت",
+  "ar": "Golestan بين لقطتين",
+  "fr": "Golestan, entre deux prises"
+ },
+ "Colour study: alstroemeria on ivory satin": {
+  "fa": "مطالعه رنگ: گل آلسترومریا روی ساتن عاجی",
+  "ar": "دراسة لونية: زهرة ألستروميريا على ساتان عاجي",
+  "fr": "Étude de couleur : alstroemeria sur satin ivoire"
+ },
+ "Drawn. Cut. Sewn.": {
+  "fa": "طراحی. برش. دوخت.",
+  "ar": "رسمٌ. قصٌّ. خياطة.",
+  "fr": "Dessiné. Coupé. Cousu."
+ },
+ "Explore the collection": {
+  "fa": "دیدن کالکشن",
+  "ar": "استكشف المجموعة",
+  "fr": "Découvrir la collection"
+ },
+ "Pause video": {
+  "fa": "توقف ویدیو",
+  "ar": "إيقاف الفيديو مؤقتاً",
+  "fr": "Mettre la vidéo en pause"
+ },
+ "Play video": {
+  "fa": "پخش ویدیو",
+  "ar": "تشغيل الفيديو",
+  "fr": "Lire la vidéo"
+ },
+ "The pattern, drafted on paper.": {
+  "fa": "الگو، روی کاغذ کشیده می‌شود.",
+  "ar": "الباترون يُرسم على الورق.",
+  "fr": "Le patron, tracé sur papier."
+ },
+ "Each piece is cut by hand.": {
+  "fa": "هر تکه با دست برش می‌خورد.",
+  "ar": "تُقصّ كل قطعة يدوياً.",
+  "fr": "Chaque pièce est coupée à la main."
+ },
+ "Sewn in the atelier.": {
+  "fa": "در آتلیه دوخته می‌شود.",
+  "ar": "تُخاط في الأتيليه.",
+  "fr": "Cousue à l’atelier."
+ },
+ "Labelled, pressed and finished.": {
+  "fa": "برچسب، اتو و پرداخت نهایی.",
+  "ar": "توضع العلامة وتُكوى وتُشطَّب.",
+  "fr": "Étiquetée, repassée et finie."
  }
 };

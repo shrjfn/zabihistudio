@@ -334,3 +334,102 @@ msgstr "Inutile avec WooCommerce Multilingual & Multicurrency (WPML) — son sé
 msgid "Newsletter form shortcode (optional, e.g. from MailPoet)"
 msgstr "Shortcode du formulaire de newsletter (facultatif, par ex. MailPoet)"
 
+msgid "Shop"
+msgstr "Boutique"
+
+msgid "Journal"
+msgstr "Journal"
+
+msgid "All"
+msgstr "Tout"
+
+msgid "View"
+msgstr "Vue"
+
+msgid "Shop new arrivals"
+msgstr "Découvrir les nouveautés"
+
+msgid "Kaftans and capes cut generously, in jacquard and organza."
+msgstr "Des caftans et des capes amples, en jacquard et en organza."
+
+msgid "Our story"
+msgstr "Notre histoire"
+
+msgid "Introducing"
+msgstr "Nouveau"
+
+msgid "Aseman"
+msgstr "Aseman"
+
+msgid "Sky-blue jacquard, woven with tonal flowers"
+msgstr "Jacquard bleu ciel, tissé de fleurs ton sur ton"
+
+msgid "From the atelier"
+msgstr "De l’atelier"
+
+msgid "Made by hand"
+msgstr "Fait main"
+
+msgid "Every piece begins on paper, then is cut and sewn by hand in small numbers."
+msgstr "Chaque pièce commence sur le papier, puis elle est coupée et cousue à la main, en petites séries."
+
+msgid "Visit the atelier"
+msgstr "Voir l’atelier"
+
+msgid "Pattern"
+msgstr "Patron"
+
+msgid "Cut"
+msgstr "Coupe"
+
+msgid "Sew"
+msgstr "Couture"
+
+msgid "Finish"
+msgstr "Finitions"
+
+msgid "Notes from Paris"
+msgstr "Carnet de Paris"
+
+msgid "Fashion plates on a bouquiniste stall by the Seine"
+msgstr "Gravures de mode chez un bouquiniste des quais de Seine"
+
+msgid "A red 2CV, early evening"
+msgstr "Une 2CV rouge, en début de soirée"
+
+msgid "Canova’s Psyche at the Louvre — marble that falls like fabric"
+msgstr "La Psyché de Canova au Louvre — un marbre qui tombe comme une étoffe"
+
+msgid "Behind the scenes at the Louvre"
+msgstr "Les coulisses du shooting au Louvre"
+
+msgid "Golestan, between takes"
+msgstr "Golestan, entre deux prises"
+
+msgid "Colour study: alstroemeria on ivory satin"
+msgstr "Étude de couleur : alstroemeria sur satin ivoire"
+
+msgid "Drawn. Cut. Sewn."
+msgstr "Dessiné. Coupé. Cousu."
+
+msgid "Explore the collection"
+msgstr "Découvrir la collection"
+
+msgid "Pause video"
+msgstr "Mettre la vidéo en pause"
+
+msgid "Play video"
+msgstr "Lire la vidéo"
+
+msgid "The pattern, drafted on paper."
+msgstr "Le patron, tracé sur papier."
+
+msgid "Each piece is cut by hand."
+msgstr "Chaque pièce est coupée à la main."
+
+msgid "Sewn in the atelier."
+msgstr "Cousue à l’atelier."
+
+msgid "Labelled, pressed and finished."
+msgstr "Étiquetée, repassée et finie."
+

@@ -334,3 +334,102 @@ msgstr "غير مطلوب مع WooCommerce Multilingual & Multicurrency من WPM
 msgid "Newsletter form shortcode (optional, e.g. from MailPoet)"
 msgstr "الرمز القصير لنموذج النشرة (اختياري، مثل MailPoet)"
 
+msgid "Shop"
+msgstr "تسوّق"
+
+msgid "Journal"
+msgstr "اليوميات"
+
+msgid "All"
+msgstr "الكل"
+
+msgid "View"
+msgstr "العرض"
+
+msgid "Shop new arrivals"
+msgstr "تسوّق الجديد"
+
+msgid "Kaftans and capes cut generously, in jacquard and organza."
+msgstr "قفاطين وكابات بقصّات واسعة، من الجاكار والأورجانزا."
+
+msgid "Our story"
+msgstr "قصتنا"
+
+msgid "Introducing"
+msgstr "نقدّم"
+
+msgid "Aseman"
+msgstr "Aseman"
+
+msgid "Sky-blue jacquard, woven with tonal flowers"
+msgstr "جاكار أزرق سماوي بزهور من اللون نفسه"
+
+msgid "From the atelier"
+msgstr "من الأتيليه"
+
+msgid "Made by hand"
+msgstr "صُنع يدوياً"
+
+msgid "Every piece begins on paper, then is cut and sewn by hand in small numbers."
+msgstr "تبدأ كل قطعة على الورق، ثم تُقصّ وتُخاط يدوياً بكميات محدودة."
+
+msgid "Visit the atelier"
+msgstr "زيارة الأتيليه"
+
+msgid "Pattern"
+msgstr "الباترون"
+
+msgid "Cut"
+msgstr "القصّ"
+
+msgid "Sew"
+msgstr "الخياطة"
+
+msgid "Finish"
+msgstr "اللمسات الأخيرة"
+
+msgid "Notes from Paris"
+msgstr "ملاحظات من باريس"
+
+msgid "Fashion plates on a bouquiniste stall by the Seine"
+msgstr "رسوم أزياء قديمة على كشك كتب بجانب نهر السين"
+
+msgid "A red 2CV, early evening"
+msgstr "سيارة 2CV حمراء في أول المساء"
+
+msgid "Canova’s Psyche at the Louvre — marble that falls like fabric"
+msgstr "تمثال بسيشه لكانوفا في اللوفر، رخام ينسدل كالقماش"
+
+msgid "Behind the scenes at the Louvre"
+msgstr "كواليس التصوير في اللوفر"
+
+msgid "Golestan, between takes"
+msgstr "Golestan بين لقطتين"
+
+msgid "Colour study: alstroemeria on ivory satin"
+msgstr "دراسة لونية: زهرة ألستروميريا على ساتان عاجي"
+
+msgid "Drawn. Cut. Sewn."
+msgstr "رسمٌ. قصٌّ. خياطة."
+
+msgid "Explore the collection"
+msgstr "استكشف المجموعة"
+
+msgid "Pause video"
+msgstr "إيقاف الفيديو مؤقتاً"
+
+msgid "Play video"
+msgstr "تشغيل الفيديو"
+
+msgid "The pattern, drafted on paper."
+msgstr "الباترون يُرسم على الورق."
+
+msgid "Each piece is cut by hand."
+msgstr "تُقصّ كل قطعة يدوياً."
+
+msgid "Sewn in the atelier."
+msgstr "تُخاط في الأتيليه."
+
+msgid "Labelled, pressed and finished."
+msgstr "توضع العلامة وتُكوى وتُشطَّب."
+

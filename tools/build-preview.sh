@@ -10,7 +10,7 @@ find "$OUT" -mindepth 1 -maxdepth 1 ! -name .vercel -exec rm -rf {} + 2>/dev/nul
 mkdir -p "$OUT/assets/css" "$OUT/assets/js" "$OUT/js"
 cp theme/zabihi/assets/css/main.css "$OUT/assets/css/"
 cp theme/zabihi/assets/js/main.js "$OUT/assets/js/"
-cp -R theme/zabihi/assets/img theme/zabihi/assets/fonts "$OUT/assets/"
+cp -R theme/zabihi/assets/img theme/zabihi/assets/fonts theme/zabihi/assets/video "$OUT/assets/"
 cp preview/js/*.js "$OUT/js/"
 cp preview/*.html "$OUT/"
 # Portable in-place edit (works with both macOS/BSD and GNU sed, e.g. on Vercel)

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZABIHI_VERSION', '1.1.0' );
+define( 'ZABIHI_VERSION', '2.0.0' );
 define( 'ZABIHI_DIR', get_template_directory() );
 define( 'ZABIHI_URI', get_template_directory_uri() );
 
@@ -15,6 +15,7 @@ require ZABIHI_DIR . '/inc/languages.php';
 require ZABIHI_DIR . '/inc/customizer.php';
 require ZABIHI_DIR . '/inc/slides.php';
 require ZABIHI_DIR . '/inc/template-tags.php';
+require ZABIHI_DIR . '/inc/sections.php';
 require ZABIHI_DIR . '/inc/woocommerce.php';
 
 /**
@@ -72,10 +73,10 @@ function zabihi_assets() {
 		'zabihi-main',
 		'zabihiData',
 		array(
-			'i18n' => array(
-				/* translators: %s: slide number */
-				'goToSlide' => __( 'Go to slide %s', 'zabihi' ),
-				'slides'    => __( 'Homepage slides', 'zabihi' ),
+			'monogram' => ZABIHI_URI . '/assets/img/monogram-z.png',
+			'i18n'     => array(
+				'playVideo'  => __( 'Play video', 'zabihi' ),
+				'pauseVideo' => __( 'Pause video', 'zabihi' ),
 			),
 		)
 	);
@@ -90,7 +91,11 @@ function zabihi_preload_fonts() {
 		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
 		esc_url( ZABIHI_URI . '/assets/fonts/bodoni-moda-latin-wght-normal.woff2' )
 	);
-	echo '<meta name="theme-color" content="#ffffff">' . "\n";
+	echo '<meta name="theme-color" content="#f6f1ea">' . "\n";
+	if ( ! has_site_icon() ) {
+		printf( '<link rel="icon" type="image/png" href="%s">' . "\n", esc_url( ZABIHI_URI . '/assets/img/favicon.png' ) );
+		printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( ZABIHI_URI . '/assets/img/apple-touch-icon.png' ) );
+	}
 }
 add_action( 'wp_head', 'zabihi_preload_fonts', 1 );
 

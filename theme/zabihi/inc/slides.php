@@ -179,15 +179,26 @@ function zabihi_get_slides() {
 	$shop = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : zabihi_home_url();
 	$img  = ZABIHI_URI . '/assets/img/';
 	return array(
+		// Hero: Golestan on the steps beside Aseman at the Louvre — the two new pieces.
 		array(
 			'eyebrow' => __( 'New collection', 'zabihi' ),
-			'title'   => __( 'Golestan', 'zabihi' ),
-			'text'    => __( 'Jacquard in turquoise and gold', 'zabihi' ),
+			'title'   => __( 'The Paris Edit', 'zabihi' ),
+			'text'    => '',
+			'cta'     => __( 'Shop new arrivals', 'zabihi' ),
+			'link'    => $shop,
+			'src'     => $img . 'golestan-05.jpg',
+			'src2'    => $img . 'aseman-01.jpg',
+			'pos'     => array( '50% 45%', '50% 30%' ),
+		),
+		array(
+			'eyebrow' => __( 'Introducing', 'zabihi' ),
+			'title'   => __( 'Aseman', 'zabihi' ),
+			'text'    => __( 'Sky-blue jacquard, woven with tonal flowers', 'zabihi' ),
 			'cta'     => __( 'Discover', 'zabihi' ),
 			'link'    => $shop,
-			'src'     => $img . 'golestan-01.jpg',
-			'src2'    => $img . 'golestan-02.jpg',
-			'pos'     => array( '50% 30%', '50% 25%' ),
+			'src'     => $img . 'aseman-02.jpg',
+			'src2'    => $img . 'aseman-03.jpg',
+			'pos'     => array( '50% 35%', '50% 40%' ),
 		),
 		array(
 			'eyebrow' => __( 'Evening cape', 'zabihi' ),
@@ -197,17 +208,7 @@ function zabihi_get_slides() {
 			'link'    => $shop,
 			'src'     => $img . 'mahtab-01.jpg',
 			'src2'    => $img . 'mahtab-02.jpg',
-			'pos'     => array( '50% 40%', '50% 45%' ),
-		),
-		array(
-			'eyebrow' => __( 'Lookbook', 'zabihi' ),
-			'title'   => __( 'Paris', 'zabihi' ),
-			'text'    => __( 'Photographed at the Louvre', 'zabihi' ),
-			'cta'     => __( 'View collection', 'zabihi' ),
-			'link'    => $shop,
-			'src'     => $img . 'golestan-04.jpg',
-			'src2'    => $img . 'golestan-03.jpg',
-			'pos'     => array( '50% 55%', '50% 30%' ),
+			'pos'     => array( '50% 30%', '50% 40%' ),
 		),
 	);
 }
