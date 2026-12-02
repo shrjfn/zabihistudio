@@ -496,3 +496,6 @@ msgstr "گلستان، روی پله‌های سنگی."
 msgid "Demo preview — accounts are handled by WooCommerce."
 msgstr "پیش‌نمایش آزمایشی — حساب کاربری در ووکامرس مدیریت می‌شود."
 
+msgid "Toman"
+msgstr "تومان"
+

@@ -171,5 +171,6 @@
   "Colour study": {"fa": "مطالعه رنگ", "ar": "دراسة لونية", "fr": "Étude de couleur"},
   "Alstroemeria on ivory satin: blush, cream and one line of green.": {"fa": "آلسترومریا روی ساتن عاجی: صورتی کم‌رنگ، کرم و یک خط سبز.", "ar": "زهرة الألستروميريا على ساتان عاجي: وردي خفيف، وكريمي، وخط واحد من الأخضر.", "fr": "Alstroemère sur satin ivoire : rose poudré, crème et une seule ligne de vert."},
   "Golestan, on the stone steps.": {"fa": "گلستان، روی پله‌های سنگی.", "ar": "Golestan على الدرج الحجري.", "fr": "Golestan, sur les marches de pierre."},
-  "Demo preview — accounts are handled by WooCommerce.": {"fa": "پیش‌نمایش آزمایشی — حساب کاربری در ووکامرس مدیریت می‌شود.", "ar": "معاينة تجريبية — تتم إدارة الحسابات عبر ووكومرس.", "fr": "Aperçu de démonstration — les comptes sont gérés par WooCommerce."}
+  "Demo preview — accounts are handled by WooCommerce.": {"fa": "پیش‌نمایش آزمایشی — حساب کاربری در ووکامرس مدیریت می‌شود.", "ar": "معاينة تجريبية — تتم إدارة الحسابات عبر ووكومرس.", "fr": "Aperçu de démonstration — les comptes sont gérés par WooCommerce."},
+  "Toman": {"fa": "تومان", "ar": "تومان", "fr": "Toman"}
 }

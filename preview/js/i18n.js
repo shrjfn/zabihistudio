@@ -809,5 +809,10 @@ window.ZABIHI_I18N = {
   "fa": "پیش‌نمایش آزمایشی — حساب کاربری در ووکامرس مدیریت می‌شود.",
   "ar": "معاينة تجريبية — تتم إدارة الحسابات عبر ووكومرس.",
   "fr": "Aperçu de démonstration — les comptes sont gérés par WooCommerce."
+ },
+ "Toman": {
+  "fa": "تومان",
+  "ar": "تومان",
+  "fr": "Toman"
  }
 };

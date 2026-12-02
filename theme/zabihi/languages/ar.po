@@ -496,3 +496,6 @@ msgstr "Golestan على الدرج الحجري."
 msgid "Demo preview — accounts are handled by WooCommerce."
 msgstr "معاينة تجريبية — تتم إدارة الحسابات عبر ووكومرس."
 
+msgid "Toman"
+msgstr "تومان"
+

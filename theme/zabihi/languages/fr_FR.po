@@ -496,3 +496,6 @@ msgstr "Golestan, sur les marches de pierre."
 msgid "Demo preview — accounts are handled by WooCommerce."
 msgstr "Aperçu de démonstration — les comptes sont gérés par WooCommerce."
 
+msgid "Toman"
+msgstr "Toman"
+

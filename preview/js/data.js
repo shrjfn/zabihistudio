@@ -1,11 +1,12 @@
 // Demo catalogue for the static preview. In WordPress these come from WooCommerce products.
 // Prices, sizes and composition are PLACEHOLDERS — replace with the real values in WooCommerce.
+// TOMAN prices are placeholders too (Persian site only) — set the real Toman prices before launch.
 window.ZABIHI_PRODUCTS = [
   {
     slug: 'aseman',
     cat: 'Kaftans',
     isNew: true,
-    price: { EUR: 460, AED: 1850 },
+    price: { TOMAN: 52000000, EUR: 460, AED: 1850 },
     images: ['aseman-01', 'aseman-02', 'aseman-03'],
     swatch: 'linear-gradient(135deg, #bcd4ea 0 60%, #f4f1ea 0)',
     sizes: ['S', 'M', 'L'],
@@ -28,7 +29,7 @@ window.ZABIHI_PRODUCTS = [
     slug: 'golestan',
     cat: 'Kaftans',
     isNew: true,
-    price: { EUR: 480, AED: 1950 },
+    price: { TOMAN: 54000000, EUR: 480, AED: 1950 },
     images: ['golestan-02', 'golestan-01', 'golestan-06', 'golestan-03', 'golestan-04', 'golestan-05'],
     swatch: 'conic-gradient(#111 0 50%, #2fb0c2 0 75%, #d4962a 0)',
     sizes: ['S', 'M', 'L'],
@@ -51,7 +52,7 @@ window.ZABIHI_PRODUCTS = [
     slug: 'mahtab',
     cat: 'Capes',
     isNew: false,
-    price: { EUR: 420, AED: 1700 },
+    price: { TOMAN: 47000000, EUR: 420, AED: 1700 },
     images: ['mahtab-01', 'mahtab-02'],
     swatch: '#f3efe2',
     sizes: ['One size'],

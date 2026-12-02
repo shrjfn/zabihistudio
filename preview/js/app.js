@@ -12,7 +12,7 @@
     { code: 'ar', name: 'العربية', dir: 'rtl', locale: 'ar-AE' },
     { code: 'fr', name: 'Français', dir: 'ltr', locale: 'fr-FR' }
   ];
-  var CURRENCIES = ['EUR', 'AED'];
+  var CURRENCIES; // set once the language is known
   var I18N = window.ZABIHI_I18N || {};
   var PRODUCTS = window.ZABIHI_PRODUCTS || [];
   var JOURNAL = window.ZABIHI_JOURNAL || [];
@@ -28,8 +28,10 @@
   var langCode = params.get('lang') || store('zabihi:lang') || 'fa';
   var lang = LANGS.filter(function (l) { return l.code === langCode; })[0] || LANGS[0];
   if (params.get('lang')) store('zabihi:lang', lang.code);
-  var currency = params.get('cur') || store('zabihi:cur') || (lang.code === 'ar' ? 'AED' : 'EUR');
-  if (CURRENCIES.indexOf(currency) < 0) currency = 'EUR';
+  // Toman is offered (and is the default) only on the Persian site.
+  CURRENCIES = lang.code === 'fa' ? ['TOMAN', 'EUR', 'AED'] : ['EUR', 'AED'];
+  var currency = params.get('cur') || store('zabihi:cur') || (lang.code === 'fa' ? 'TOMAN' : lang.code === 'ar' ? 'AED' : 'EUR');
+  if (CURRENCIES.indexOf(currency) < 0) currency = lang.code === 'fa' ? 'TOMAN' : 'EUR';
 
   document.documentElement.lang = lang.code;
   document.documentElement.dir = lang.dir;
@@ -39,7 +41,11 @@
   function L(obj) { return obj[lang.code] || obj.en; }
   function num(n) { return new Intl.NumberFormat(lang.locale).format(n); }
   function pad(n) { return new Intl.NumberFormat(lang.locale, { minimumIntegerDigits: 2 }).format(n); }
-  function fmt(amount) { return new Intl.NumberFormat(lang.locale, { style: 'currency', currency: currency, maximumFractionDigits: 0 }).format(amount); }
+  function fmt(amount) {
+    if (currency === 'TOMAN') return new Intl.NumberFormat(lang.locale).format(amount) + ' ' + t('Toman');
+    return new Intl.NumberFormat(lang.locale, { style: 'currency', currency: currency, maximumFractionDigits: 0 }).format(amount);
+  }
+  function curName(c) { return c === 'TOMAN' ? t('Toman') : c; }
   function money(p) { return fmt(p.price[currency]); }
   function find(slug) { return PRODUCTS.filter(function (p) { return p.slug === slug; })[0]; }
   function sizeLabel(s) { return s === 'One size' ? t('One size') : s; }
@@ -75,7 +81,7 @@
     }).join('');
   }
   function curLinks() {
-    return CURRENCIES.map(function (c) { return '<li><a href="?cur=' + c + '" data-cur="' + c + '"' + (c === currency ? ' aria-current="true"' : '') + '>' + c + '</a></li>'; }).join('');
+    return CURRENCIES.map(function (c) { return '<li><a href="?cur=' + c + '" data-cur="' + c + '"' + (c === currency ? ' aria-current="true"' : '') + '>' + curName(c) + '</a></li>'; }).join('');
   }
 
   var NAV = [
@@ -112,7 +118,7 @@
           '<ul class="menu-list">' + NAV.map(function (n, i) {
             return '<li style="--i:' + i + '"><a href="' + n[1] + '"><span class="menu-list__no">' + pad(i + 1) + '</span>' + t(n[0]) + '</a></li>';
           }).join('') + '<li style="--i:5"><a href="atelier.html#contact"><span class="menu-list__no">' + pad(6) + '</span>' + t('Contact') + '</a></li></ul>' +
-          '<figure class="drawer__figure">' + img('atelier-01', '') + '<figcaption class="ui muted">' + t('The woven Zabihi Studio label') + '</figcaption></figure>' +
+          '<figure class="drawer__figure">' + img('atelier-01', '') + '</figure>' +
           '<div class="option-group"><span class="ui muted">' + t('Language') + '</span><ul class="option-list">' + langLinks() + '</ul></div>' +
           '<div class="option-group"><span class="ui muted">' + t('Currency') + '</span><ul class="option-list">' + curLinks() + '</ul></div>' +
         '</div>' +
@@ -232,7 +238,7 @@
           '<p>' + t('Every piece begins on the cutting table: a paper pattern pinned to the cloth, cut, sewn seam by seam — and finished with the woven label.') + '</p>' +
           '<a class="btn" href="atelier.html">' + t('Inside the atelier') + '</a>' +
         '</div>' +
-        '<figure class="craft__still reveal">' + img('atelier-01', t('Zabihi Studio woven labels on lilac crêpe')) + '<figcaption class="ui muted">' + t('The woven Zabihi Studio label') + '</figcaption></figure>' +
+        '<figure class="craft__still reveal">' + img('atelier-01', t('Zabihi Studio woven labels on lilac crêpe')) + '</figure>' +
       '</section>' +
 
       // 06 — Paris notebook teaser
@@ -241,7 +247,7 @@
         '<ol class="notebook__strip" tabindex="0" aria-label="' + t('Paris notebook') + '">' + JOURNAL.slice(1, 6).map(function (j, i) {
           return '<li class="notebook__item reveal" style="--i:' + i + '"><a href="journal.html#n' + (i + 2) + '">' +
             '<span class="notebook__media">' + img(j.img, t(j.title)) + '</span>' +
-            '<span class="notebook__no ui">' + t('No.') + ' ' + pad(i + 2) + '</span><span class="notebook__title">' + t(j.title) + '</span></a></li>';
+            '</a></li>';
         }).join('') + '</ol>' +
       '</section>';
   }
@@ -349,7 +355,7 @@
       '<ol class="steps">' + steps.map(function (s, i) {
         return '<li class="step reveal"><div class="step__media">' + s.media + '</div><div class="step__text"><span class="step__no">' + pad(i + 1) + '</span><h2 class="step__title">' + t(s.title) + '</h2><p>' + t(s.text) + '</p></div></li>';
       }).join('') + '</ol>' +
-      '<figure class="wide reveal">' + img('atelier-04', t('Pattern pieces, scissors and an instant camera on the cutting table'), { large: true }) + '<figcaption class="ui muted">' + t('On the cutting table') + '</figcaption></figure>' +
+      '<figure class="wide reveal">' + img('atelier-04', t('Pattern pieces, scissors and an instant camera on the cutting table'), { large: true }) + '</figure>' +
       '<section class="contact reveal" id="contact">' +
         label() +
         '<h2 class="contact__title">' + t('Write to us') + '</h2>' +
@@ -369,8 +375,6 @@
       '<ol class="journal">' + JOURNAL.map(function (j, i) {
         return '<li class="entry entry--' + (i % 3) + ' reveal" id="n' + (i + 1) + '">' +
           '<figure class="entry__media">' + img(j.img, t(j.title), { large: i % 3 === 0 }) + '</figure>' +
-          '<div class="entry__text"><span class="entry__no ui">' + t('No.') + ' ' + pad(i + 1) + '</span><h2 class="entry__title">' + t(j.title) + '</h2><p>' + t(j.text) + '</p>' +
-            (j.href ? '<a class="link" href="' + j.href + '">' + t('Discover') + '</a>' : '') + '</div>' +
         '</li>';
       }).join('') + '</ol>';
   }
