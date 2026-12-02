@@ -178,7 +178,7 @@
     form.reset();
   });
 
-  /* ---------- Intro: the monogram on the label colour, once per session ----------
+  /* ---------- Intro: the monogram, black on white, once per session ----------
      html.is-intro is set by the inline <head> script. */
   function initIntro(after) {
     if (!root.classList.contains('is-intro')) { after(); return; }
@@ -186,7 +186,7 @@
     var el = doc.createElement('div');
     el.className = 'intro';
     el.setAttribute('aria-hidden', 'true');
-    el.innerHTML = '<img class="intro__mark" src="' + (window.ZABIHI_IMG || '') + 'monogram.jpg" alt=""><span class="intro__word">ZABIHI STUDIO</span>';
+    el.innerHTML = '<img class="intro__mark" src="' + (window.ZABIHI_IMG || '') + 'monogram-white.jpg" alt=""><span class="intro__word">ZABIHI STUDIO</span>';
     body.appendChild(el);
     var mark = $('.intro__mark', el);
     var start = Date.now(), done = false;

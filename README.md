@@ -19,11 +19,11 @@ A new WordPress + WooCommerce theme for [zabihistudio.com](https://zabihistudio.
 
 ## Branch v5: house-style redesign
 
-This branch changes the **static preview site** (what Vercel deploys) to a quieter, gallery-like layout: small grotesk type, full-bleed pictures and captions beside the images. The logo is drawn after the real woven Zabihi Studio label, and the Z monogram is used for the intro and the newsletter block.
+This branch changes the **static preview site** (what Vercel deploys) to a quieter, gallery-like layout modelled on the reference house site: small grotesk type, full-bleed pictures, captions beside the images, and the reference site's palette only (black, white and neutral greys, no logo colours). The wordmark is monochrome, and the Z monogram appears in black-and-white versions for the intro and the newsletter block.
 
 - Pages: `index` (home), `shop`, `product`, `atelier` (savoir-faire, with the two workshop films), `journal` (Paris notebook).
 - Code: `preview/css/site.css`, `preview/js/app.js` (markup), `preview/js/ui.js` (behaviour), `preview/js/data.js` (products and notebook entries).
-- New media: `theme/zabihi/assets/img/{aseman,golestan-05/06,atelier,paris}-*`, `monogram.jpg`, and `theme/zabihi/assets/video/atelier-{cut,sew}.mp4`. All were made from the originals in `images/` with location metadata removed.
+- New media: `theme/zabihi/assets/img/{aseman,golestan-05/06,atelier,paris}-*`, `monogram-{white,black}.jpg`, and `theme/zabihi/assets/video/atelier-{cut,sew}.mp4`. All were made from the originals in `images/` with location metadata removed.
 - New product: **Aseman Kaftan** (sky-blue jacquard). Its price, sizes and composition are placeholders like the others.
 - The WordPress theme templates (`theme/zabihi/*.php`, `main.css`, `main.js`) are unchanged. Port the design to them once it is approved.
 

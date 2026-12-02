@@ -134,7 +134,7 @@
   function footer() {
     return '' +
       '<section class="letter" aria-labelledby="letter-title">' +
-        '<div class="letter__mark reveal"><img src="' + IMG + 'monogram.jpg" alt="" loading="lazy" width="878" height="878"></div>' +
+        '<div class="letter__mark reveal"><img src="' + IMG + 'monogram-black.jpg" alt="" loading="lazy" width="878" height="878"></div>' +
         '<div class="letter__body reveal">' +
           '<h2 id="letter-title" class="letter__title">' + t('Letters from the atelier') + '</h2>' +
           '<p>' + t('New pieces, fabrics on the table and private previews.') + '</p>' +
