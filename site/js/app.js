@@ -40,7 +40,7 @@
   function img(name, alt, sizes, opts) {
     opts = opts || {};
     var w = W[name] || [900, 1800], base = 'assets/img/' + name;
-    var src = name === 'monogram' ? base + '.jpg' : base + '-sm.jpg';
+    var src = name === 'monogram' ? base + '.png' : base + '-sm.jpg';
     var set = name === 'monogram' ? '' : ' srcset="' + base + '-sm.jpg ' + w[0] + 'w, ' + base + '.jpg ' + w[1] + 'w" sizes="' + sizes + '"';
     return '<img src="' + src + '"' + set + ' alt="' + esc(alt || '') + '"' + (opts.cls ? ' class="' + opts.cls + '"' : '') +
       (opts.eager ? ' fetchpriority="high"' : ' loading="lazy"') + ' decoding="async">';
@@ -130,13 +130,12 @@
   function footer() {
     return '<footer class="site-footer">' +
       '<div class="foot-grid">' +
-        '<div class="foot-brand"><img src="assets/img/monogram.jpg" alt="" width="56" height="56" loading="lazy"><p class="body-xs">' + t('deliveryNote') + '<br>' + t('paymentNote') + '</p></div>' +
+        '<div class="foot-brand"><img src="assets/img/monogram.png" alt="" width="40" height="40" loading="lazy"><p class="body-xs">' + t('deliveryNote') + '<br>' + t('paymentNote') + '</p></div>' +
         '<div><h3 class="label">' + t('information') + '</h3><ul class="body-xs"><li><a class="link" href="#">' + t('shipping') + '</a></li><li><a class="link" href="#">' + t('returns') + '</a></li><li><a class="link" href="#">' + t('sizeGuide') + '</a></li><li><a class="link" href="atelier.html#contact">' + t('contact') + '</a></li></ul></div>' +
         '<div><h3 class="label">' + t('follow') + '</h3><ul class="body-xs"><li><a class="link" href="' + IG + '" target="_blank" rel="noopener">Instagram</a></li><li><a class="link" href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>' +
         '<div><h3 class="label">' + t('legal') + '</h3><ul class="body-xs"><li><a class="link" href="#">' + t('legalNotice') + '</a></li><li><a class="link" href="#">' + t('privacy') + '</a></li><li><a class="link" href="#">' + t('terms') + '</a></li></ul></div>' +
       '</div>' +
       '<div class="foot-bottom label"><span>© ' + digits('2026') + ' Zabihi Studio. ' + t('rights') + '</span><div class="toggles">' + langButtons() + curButtons() + '</div></div>' +
-      '<div class="foot-mark" aria-hidden="true" lang="en">Zabihi Studio</div>' +
     '</footer>';
   }
 
@@ -271,7 +270,7 @@
       '<div><div class="pdp-gallery" data-gallery>' + p.images.map(function (n, i) {
         return '<div class="media">' + img(n, i === 0 ? L(p.name) : '', '(min-width:1000px) 33vw, 100vw', { eager: i === 0 }) + '</div>';
       }).join('') +
-      (p.images.length % 2 ? '<a class="media pdp-note" href="atelier.html"><img src="assets/img/monogram.jpg" alt="" loading="lazy"><span class="label">' + t('madeIn') + '</span><span class="label link">' + t('atelierCta') + '</span></a>' : '') +
+      (p.images.length % 2 ? '<a class="media pdp-note" href="atelier.html"><img src="assets/img/monogram.png" alt="" loading="lazy"><span class="label">' + t('madeIn') + '</span><span class="label link">' + t('atelierCta') + '</span></a>' : '') +
       '</div><div class="pdp-count label" data-gallery-count>' + I.num(1) + ' / ' + I.num(p.images.length) + '</div></div>' +
       '<div class="pdp-info">' +
         '<div class="crumbs label"><a class="link" href="shop.html">' + t('shop') + '</a><span>/</span><a class="link" href="shop.html?cat=' + p.cat + '">' + t(p.cat) + '</a></div>' +
@@ -314,7 +313,7 @@
       '<section aria-labelledby="mark">' +
         '<div class="text-band" data-reveal style="margin-bottom:var(--s-md)"><h2 class="h-md" id="mark">' + t('identity') + '</h2><p class="body-lg prose">' + t('identityText') + '</p></div>' +
         '<div class="brand-pair">' +
-          '<figure class="brand-card" data-reveal style="margin:0">' + img('monogram', 'Zabihi Studio monogram', '50vw') + '<figcaption class="label">' + t('monogramCap') + '</figcaption></figure>' +
+          '<figure class="brand-card" data-reveal style="margin:0">' + img('monogram', 'Zabihi Studio monogram', '50vw', { cls: 'mark' }) + '<figcaption class="label">' + t('monogramCap') + '</figcaption></figure>' +
           '<figure class="brand-card sand" data-reveal style="margin:0;--d:.1s"><span class="wm" lang="en">Zabihi Studio</span><figcaption class="label">' + t('wordmarkCap') + '</figcaption></figure>' +
         '</div>' +
       '</section>' +
@@ -461,7 +460,7 @@
   // monogram intro, once per visit
   var seen = false; try { seen = !!sessionStorage.getItem('z3:intro'); sessionStorage.setItem('z3:intro', '1'); } catch (e) {}
   if (page === 'home' && !seen && !reduced) {
-    document.body.insertAdjacentHTML('afterbegin', '<div class="intro" aria-hidden="true"><img src="assets/img/monogram.jpg" alt=""></div>');
+    document.body.insertAdjacentHTML('afterbegin', '<div class="intro" aria-hidden="true"><img src="assets/img/monogram.png" alt=""></div>');
     var intro = document.querySelector('.intro');
     setTimeout(function () { intro.classList.add('is-done'); start(); setTimeout(function () { intro.remove(); }, 900); }, 1500);
   } else start();

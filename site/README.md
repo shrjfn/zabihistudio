@@ -2,8 +2,8 @@
 
 A static storefront preview, self-contained in this folder. Vercel serves `site/` as is (see `vercel.json`); there is no build step.
 
-- **Layout:** quiet, product-first retail grid. It uses a 10px page margin, 2px gutters, small uppercase labels and large serif headings.
-- **Brand:** the Z monogram is used for the favicon, the intro and the sign-up block. The wordmark is set in Cormorant Garamond, which matches the supplied wordmark.
+- **Layout and colour:** follows the reference storefront. The palette is strictly black `#000`, white, light gray `#f0f0f0` for tiles and `#a0a1a0` for muted text; red `#f00f00` is used only for error messages. The brand colours (sand, brown, lilac) are deliberately not used, so all colour comes from the photographs. It has a 10px page margin, 2px gutters, small uppercase labels and grotesk headings with tight tracking.
+- **Brand:** the Z monogram, extracted to pure black on transparency (`assets/img/monogram.png`), is used for the favicon, the intro, the sign-up block and the footer. The wordmark is set in black Cormorant Garamond, which matches the supplied wordmark.
 - **Languages:** Persian (default), English, French and Arabic, with full RTL. Add `?lang=en|fr|fa|ar` to any URL. All interface text is in `js/i18n.js`.
 - **Pages:** `index.html` (home), `shop.html` (`?cat=new|kaftans|capes`), `product.html?p=aseman|golestan|mahtab`, `atelier.html`.
 
@@ -17,7 +17,7 @@ A static storefront preview, self-contained in this folder. Vercel serves `site/
 | `video/atelier-sew.mp4` | IMG_5141.MOV | "How a piece is made", step 03 |
 | `img/atelier-pattern/table/labels/camera` | 2026-12-02 09.07.* | Process steps 01, 02 and 04; lilac teaser tile |
 | `img/paris-books/psyche/dusk`, `satin-flower` | IMG_4294 / 5095 / 4361 / 6599 | "Paris notes" |
-| `img/monogram.jpg`, `favicon.png` | IMG_6155.PNG | Intro, sign-up, footer, "The mark" |
+| `img/monogram.png`, `favicon.png`, `apple-touch-icon.png` | IMG_6155.PNG (black Z extracted from the beige paper) | Intro, sign-up, footer, product note card, "The mark" |
 
 The wordmark (IMG_5073) is used as typography in the header, the footer and "The mark".
 
