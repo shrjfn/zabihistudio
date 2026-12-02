@@ -33,7 +33,7 @@ overlay and a full-height footer that tint the page and preview a photo when you
 
 - All content and interface text lives in `web/assets/js/content.js`; layout and behaviour in `web/assets/js/site.js` and `web/assets/css/site.css`.
 - Images in `web/assets/img/` were exported from `images/` with the camera rotation applied (`<name>.jpg` 1800px, `<name>-sm.jpg` 900px). The two `.MOV` clips were converted to H.264 `.mp4` (540×960) so they play in every browser.
-- Colours are sampled from the brand files: monogram paper `#e5d9c7`, wordmark sand `#f2deb9`, wordmark ink `#7c6748`.
+- Colours follow the reference site, not the logo: white `#ffffff` / black `#000000`, `#e8e8e8` image placeholders, `#ebebeb` buttons, `#878787` secondary text, `#201d1d` footer shade, black loader, and yellow `#fac43a` only for the Atelier masthead. Hover tints reuse the reference's own tint values (`#B1C3CE`, `#B1BDCA`, `#CEB5AC`, `#D3B6AA`, `#CE8EAC`, `#B4D0A7`).
 - Vercel serves `web/` as is (no build step), see `vercel.json`. Preview locally with `npx serve web`.
 - **Placeholders:** Aseman's price (€460 / AED 1850), sizes and composition, like the other pieces' prices and care text, are placeholders to replace before launch.
 

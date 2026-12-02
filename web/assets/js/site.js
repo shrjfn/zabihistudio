@@ -110,9 +110,9 @@
               return '<a class="ul" href="piece.html?p=' + p.slug + '" data-preview="' + p.images[0].n + '" data-color="' + p.color + '">' + esc(L(p.short)) + '</a>';
             }).join('') + '</div>' +
             '<div class="footer__col"><span class="label">' + t('explore') + '</span>' +
-              '<a class="ul" href="collection.html" data-preview="golestan-steps" data-color="#d8cdb8">' + t('collection') + '</a>' +
-              '<a class="ul" href="atelier.html" data-preview="atelier-crepe" data-color="#cbbfc8">' + t('atelier') + '</a>' +
-              '<a class="ul" href="journal.html" data-preview="paris-plates" data-color="#d9c9ae">' + t('journal') + '</a>' +
+              '<a class="ul" href="collection.html" data-preview="golestan-steps" data-color="#D3B6AA">' + t('collection') + '</a>' +
+              '<a class="ul" href="atelier.html" data-preview="atelier-crepe" data-color="#CE8EAC">' + t('atelier') + '</a>' +
+              '<a class="ul" href="journal.html" data-preview="paris-plates" data-color="#B4D0A7">' + t('journal') + '</a>' +
             '</div>' +
             '<div class="footer__col"><span class="label">' + t('connect') + '</span>' +
               '<a class="ul" href="' + INSTAGRAM + '" target="_blank" rel="noopener">Instagram</a>' +
@@ -319,7 +319,7 @@
 
   function pageAtelier(main) {
     document.title = t('atelier') + ' — Zabihi Studio';
-    main.classList.add('page');
+    main.classList.add('page', 'page--masthead');
     function fig(n, w, h) { return '<figure style="aspect-ratio:' + w + '/' + h + '">' + img(n, { sizes: '(min-width: 992px) 28vw, 50vw', w: w, h: h }) + '</figure>'; }
     function vfig(n, poster) { return '<figure style="aspect-ratio:540/960">' + video(n, poster) + '</figure>'; }
     var steps = [
@@ -330,7 +330,11 @@
       { media: fig('aseman-02', 600, 900) + fig('golestan-01', 600, 900) }
     ];
     main.innerHTML = '' +
-      '<section class="statement"><p class="label muted" style="margin-bottom:var(--space-s)">' + t('atelier') + '</p><h1 class="display">' + esc(t('atelierStatement')) + '</h1></section>' +
+      '<header class="masthead" data-masthead><h1 class="sr-only">' + t('atelier') + ' — Zabihi Studio</h1>' +
+        '<svg viewBox="0 0 1000 150" aria-hidden="true"><text x="0" y="126" textLength="1000" lengthAdjust="spacingAndGlyphs" font-size="170">ZABIHI STUDIO</text></svg>' +
+        '<div class="masthead__cap label"><span>' + t('atelier') + '</span><span>' + t('howMade') + '</span></div>' +
+      '</header>' +
+      '<section class="statement"><p class="label muted" style="margin-bottom:var(--space-s)">' + t('atelier') + '</p><h2 class="display">' + esc(t('atelierStatement')) + '</h2><p class="statement__intro">' + esc(t('atelierIntro')) + '</p></section>' +
       '<section class="process"><h2 class="label process__label">' + t('howMade') + '</h2>' +
         steps.map(function (s, k) {
           var n = k + 1;
@@ -422,6 +426,7 @@
     var pv = host.querySelector('.preview');
     pv.classList.remove('is-on');
     host.style.backgroundColor = '';
+    document.querySelector('.nav').classList.remove('on-tint');
   }
   function bindPreviews(host) {
     var pv = host.querySelector('.preview'), pimg = pv.querySelector('img');
@@ -432,6 +437,7 @@
         pimg.src = IMG + n + '-sm.jpg';
         pv.classList.add('is-on');
         host.style.backgroundColor = a.getAttribute('data-color');
+        document.querySelector('.nav').classList.add('on-tint');
       });
       a.addEventListener('focus', function () { a.dispatchEvent(new Event('mouseenter')); });
       a.addEventListener('mouseleave', function () { resetPreview(host); });
@@ -507,6 +513,7 @@
     var footInner = document.querySelector('[data-footer-inner]');
     var shade = foot && foot.querySelector('.footer__shade');
     var desktop = matchMedia('(min-width: 992px)');
+    var mast = document.querySelector('[data-masthead]');
     var ticking = false;
 
     if (!hero) navEl.classList.add('show-logo');
@@ -515,6 +522,7 @@
       ticking = false;
       var vh = innerHeight;
       if (hero) navEl.classList.toggle('show-logo', scrollY > hero.offsetHeight * .6);
+      if (mast) navEl.classList.toggle('on-accent', scrollY < mast.offsetHeight - 60);
       if (par && desktop.matches && !reduced) {
         var r = par.getBoundingClientRect();
         var p = Math.min(Math.max((vh - r.top) / (vh + r.height), 0), 1);

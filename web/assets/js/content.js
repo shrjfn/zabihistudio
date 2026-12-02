@@ -7,7 +7,7 @@ ZS.pieces = [
   {
     slug: 'golestan',
     type: 'kaftan',
-    color: '#d3c08f', // hover tint, from the gold of the jacquard
+    color: '#B1C3CE', // hover tint: reference palette, nearest to the turquoise
     price: { EUR: 480, AED: 1950 },
     sizes: ['S', 'M', 'L'],
     short: { fa: 'گلستان', en: 'Golestan', ar: 'Golestan', fr: 'Golestan' },
@@ -37,7 +37,7 @@ ZS.pieces = [
   {
     slug: 'aseman',
     type: 'kaftan',
-    color: '#c9d1dc', // pale sky blue of the fabric
+    color: '#B1BDCA', // hover tint: reference palette, nearest to sky blue
     price: { EUR: 460, AED: 1850 },
     sizes: ['S', 'M', 'L'],
     short: { fa: 'آسمان', en: 'Aseman', ar: 'Aseman', fr: 'Aseman' },
@@ -64,7 +64,7 @@ ZS.pieces = [
   {
     slug: 'mahtab',
     type: 'cape',
-    color: '#e9dfc8', // ivory organza
+    color: '#CEB5AC', // hover tint: reference palette, soft neutral for ivory
     price: { EUR: 420, AED: 1700 },
     sizes: ['One size'],
     short: { fa: 'مهتاب', en: 'Mahtab', ar: 'Mahtab', fr: 'Mahtab' },
@@ -174,6 +174,7 @@ ZS.t = {
   demo: { en: 'Demo preview: in WordPress this button opens the secure WooCommerce checkout.', fa: 'پیش‌نمایش آزمایشی: در وردپرس این دکمه صفحه پرداخت امن ووکامرس را باز می‌کند.', ar: 'معاينة تجريبية: في ووردبريس يفتح هذا الزر صفحة الدفع الآمنة في ووكومرس.', fr: 'Aperçu de démonstration : dans WordPress, ce bouton ouvre le paiement sécurisé WooCommerce.' },
   // Atelier
   atelierStatement: { en: 'We draw, cut and sew every piece in our own atelier.', fa: 'هر تکه را در آتلیه‌ی خودمان طراحی می‌کنیم، می‌بریم و می‌دوزیم.', ar: 'نرسم كل قطعة ونقصّها ونخيطها في أتيليهنا.', fr: 'Nous dessinons, coupons et cousons chaque pièce dans notre propre atelier.' },
+  atelierIntro: { en: 'Each piece is made in small numbers, from the first pattern to the last seam.', fa: 'هر تکه در تعداد کم ساخته می‌شود، از اولین الگو تا آخرین درز.', ar: 'تُصنع كل قطعة بعدد قليل، من الباترون الأول حتى آخر درزة.', fr: 'Chaque pièce est réalisée en petit nombre, du premier patron à la dernière couture.' },
   howMade: { en: 'How a piece is made', fa: 'یک تکه چطور ساخته می‌شود', ar: 'كيف تُصنع القطعة', fr: 'Comment naît une pièce' },
   s1t: { en: 'Fabric', fa: 'پارچه', ar: 'القماش', fr: 'Le tissu' },
   s1: { en: 'It starts with the cloth. On the table: a lavender crepe and our woven labels.', fa: 'همه‌چیز از پارچه شروع می‌شود. روی میز: کرپ یاسی و برچسب‌های بافته‌ی ما.', ar: 'كل شيء يبدأ بالقماش. على الطاولة: كريب بلون الخزامى وملصقاتنا المنسوجة.', fr: 'Tout commence par le tissu. Sur la table : un crêpe lavande et nos étiquettes tissées.' },
