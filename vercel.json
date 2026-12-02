@@ -2,7 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": null,
   "installCommand": "",
-  "buildCommand": "bash tools/build-preview.sh",
-  "outputDirectory": "dist/preview-site",
-  "cleanUrls": true
+  "buildCommand": "echo 'v3: static site, no build step'",
+  "outputDirectory": "site",
+  "cleanUrls": false,
+  "headers": [
+    { "source": "/assets/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }
+  ]
 }
