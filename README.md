@@ -2,7 +2,7 @@
 
 A new WordPress + WooCommerce theme for [zabihistudio.com](https://zabihistudio.com/):
 
-- **Design (branch `v2`, "atelier"):** a quiet fashion-house layout. Navigation, a centred wordmark and utilities share one header bar; the homepage is a split hero, then full-height photo bands with one line and one link each, an atelier section with the process videos, and a "Notes from Paris" strip. The colours come from the brand files: beige `#e8dbca` (monogram card), cream `#f2deb9` (wordmark card), brown ink, and the lilac of the atelier fabric.
+- **Design (branch `v2`):** follows the reference site [ossou.com](https://ossou.com/): its colours (page `#fbfaf7`, footer `#f7f6f1`, image wells `#f3f3f3`, text `#332518`, buttons and announcement bar `#261c12`), one sans-serif in sentence case, a full-width hero with a small caption, half-photograph / half-page blocks, an Ossou-style product page (info · main photo · thumbnails) and footer (newsletter, link columns, full-width wordmark). The logo colours are not used.
 - **Languages:** Persian (default), English, Arabic and French, with full right-to-left support.
 - **Payments:** prepared for selling in France (EUR) and the UAE (AED).
 
@@ -44,12 +44,11 @@ Product prices (€480 / €420 / €460), sizes, composition and care text are 
 
 | File | Source | Used for |
 |---|---|---|
-| `golestan-05`, `aseman-01` | IMG_4434, IMG_4586 | Homepage hero (the two new pieces side by side) |
-| `aseman-01..03` | IMG_4586, IMG_4563, IMG_4581 | Aseman product, Aseman band |
+| `aseman-02`, `golestan-05` | IMG_4563, IMG_4434 | Homepage hero (the two new pieces side by side) |
+| `aseman-01..03` | IMG_4586, IMG_4563, IMG_4581 | Aseman product and homepage block |
 | `golestan-05`, `golestan-06` | IMG_4434, IMG_4442 | Added to the Golestan gallery |
-| `atelier-01..04`, `video/atelier-cut`, `video/atelier-sew` | the four flat-lays, IMG_6550, IMG_5141 | Atelier process (pattern, cut, sew, finish), shop tile, atelier page |
-| `paris-books`, `paris-psyche`, `paris-street`, `paris-backstage`, `satin-detail` | IMG_4294, IMG_5095, IMG_4361, IMG_4441, IMG_6599 | "Notes from Paris" journal strip |
-| `brand-wordmark` | IMG_5073 | Newsletter band (sits on the matching cream) |
-| `monogram-z.png`, `favicon.png`, `apple-touch-icon.png` | IMG_6155 | The Z lifted off its card: loading screen, footer, browser icon |
+| `atelier-01..04`, `video/atelier-cut`, `video/atelier-sew` | the four flat-lays, IMG_6550, IMG_5141 | Homepage "Made by hand" block, atelier process (pattern, cut, sew, finish), shop tile |
+| `paris-books`, `paris-psyche`, `paris-street`, `paris-backstage`, `satin-detail` | IMG_4294, IMG_5095, IMG_4361, IMG_4441, IMG_6599 | Journal page; satin + Psyche close the homepage |
+| `monogram-z.png`, `favicon.png`, `apple-touch-icon.png` | IMG_6155 | The Z shape only, redrawn in the reference ink: loading screen, browser icon |
 
 All web copies are resized, colour-converted to sRGB and stripped of metadata (the originals contain GPS location). IMG_4359 is not used because a passer-by's face is in the foreground.

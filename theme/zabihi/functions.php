@@ -91,7 +91,7 @@ function zabihi_preload_fonts() {
 		'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
 		esc_url( ZABIHI_URI . '/assets/fonts/bodoni-moda-latin-wght-normal.woff2' )
 	);
-	echo '<meta name="theme-color" content="#f6f1ea">' . "\n";
+	echo '<meta name="theme-color" content="#fbfaf7">' . "\n";
 	if ( ! has_site_icon() ) {
 		printf( '<link rel="icon" type="image/png" href="%s">' . "\n", esc_url( ZABIHI_URI . '/assets/img/favicon.png' ) );
 		printf( '<link rel="apple-touch-icon" href="%s">' . "\n", esc_url( ZABIHI_URI . '/assets/img/apple-touch-icon.png' ) );

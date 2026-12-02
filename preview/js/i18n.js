@@ -704,5 +704,50 @@ window.ZABIHI_I18N = {
   "fa": "برچسب، اتو و پرداخت نهایی.",
   "ar": "توضع العلامة وتُكوى وتُشطَّب.",
   "fr": "Étiquetée, repassée et finie."
+ },
+ "Filter": {
+  "fa": "فیلتر",
+  "ar": "تصفية",
+  "fr": "Filtrer"
+ },
+ "Large": {
+  "fa": "بزرگ",
+  "ar": "كبير",
+  "fr": "Grand"
+ },
+ "Small": {
+  "fa": "کوچک",
+  "ar": "صغير",
+  "fr": "Petit"
+ },
+ "Subscribe for updates": {
+  "fa": "عضویت در خبرنامه",
+  "ar": "اشترك لتصلك الأخبار",
+  "fr": "Recevoir nos nouvelles"
+ },
+ "Submit": {
+  "fa": "ارسال",
+  "ar": "إرسال",
+  "fr": "Envoyer"
+ },
+ "Read the journal": {
+  "fa": "خواندن یادداشت‌ها",
+  "ar": "اقرأ اليوميات",
+  "fr": "Lire le journal"
+ },
+ "Sky-blue jacquard": {
+  "fa": "ژاکارد آبی آسمانی",
+  "ar": "جاكار أزرق سماوي",
+  "fr": "Jacquard bleu ciel"
+ },
+ "Introducing the Aseman kaftan": {
+  "fa": "معرفی کافتان آسمان",
+  "ar": "نقدّم قفطان Aseman",
+  "fr": "Découvrir le caftan Aseman"
+ },
+ "Discover Mahtab": {
+  "fa": "دیدن شنل مهتاب",
+  "ar": "اكتشف كاب Mahtab",
+  "fr": "Découvrir la cape Mahtab"
  }
 };

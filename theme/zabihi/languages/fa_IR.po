@@ -433,3 +433,30 @@ msgstr "در آتلیه دوخته می‌شود."
 msgid "Labelled, pressed and finished."
 msgstr "برچسب، اتو و پرداخت نهایی."
 
+msgid "Filter"
+msgstr "فیلتر"
+
+msgid "Large"
+msgstr "بزرگ"
+
+msgid "Small"
+msgstr "کوچک"
+
+msgid "Subscribe for updates"
+msgstr "عضویت در خبرنامه"
+
+msgid "Submit"
+msgstr "ارسال"
+
+msgid "Read the journal"
+msgstr "خواندن یادداشت‌ها"
+
+msgid "Sky-blue jacquard"
+msgstr "ژاکارد آبی آسمانی"
+
+msgid "Introducing the Aseman kaftan"
+msgstr "معرفی کافتان آسمان"
+
+msgid "Discover Mahtab"
+msgstr "دیدن شنل مهتاب"
+

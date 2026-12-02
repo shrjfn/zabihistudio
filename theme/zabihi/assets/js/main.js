@@ -198,8 +198,9 @@
     el.className = 'intro';
     el.setAttribute('aria-hidden', 'true');
     var mark = window.zabihiData && window.zabihiData.monogram;
-    el.innerHTML = '<div class="intro__mark">' + (mark ? '<img src="' + mark + '" alt="" width="560" height="560">' : '') +
-      '</div><span class="intro__bar"><span></span></span>';
+    // The Z is used as a mask, so it is drawn in the page's ink colour, not the logo's.
+    el.innerHTML = '<span class="intro__mark"' + (mark ? ' style="--mark:url(\'' + mark + '\')"' : '') + '></span>' +
+      '<span class="intro__bar"><span></span></span>';
     body.appendChild(el);
     var bar = $('.intro__bar > span', el);
 
@@ -225,10 +226,11 @@
       el.classList.add('is-ready');
       progress();
     }
-    var markImg = $('.intro__mark img', el);
-    if (markImg && !markImg.complete) {
-      markImg.addEventListener('load', markReady, { once: true });
-      markImg.addEventListener('error', markReady, { once: true });
+    if (mark) {
+      var markImg = new Image();
+      markImg.onload = markImg.onerror = markReady;
+      markImg.src = mark;
+      if (markImg.complete) markReady();
     } else markReady();
     setTimeout(markReady, 800);
     setTimeout(finish, MAX);

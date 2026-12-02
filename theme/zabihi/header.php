@@ -18,6 +18,7 @@ $zabihi_has_wc = class_exists( 'WooCommerce' );
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link screen-reader-text" href="#main"><?php esc_html_e( 'Skip to content', 'zabihi' ); ?></a>
+<div class="announce"><?php esc_html_e( 'Delivery to France and the United Arab Emirates.', 'zabihi' ); ?></div>
 
 <header class="site-header">
 	<div class="site-header__start">

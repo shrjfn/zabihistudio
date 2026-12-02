@@ -433,3 +433,30 @@ msgstr "تُخاط في الأتيليه."
 msgid "Labelled, pressed and finished."
 msgstr "توضع العلامة وتُكوى وتُشطَّب."
 
+msgid "Filter"
+msgstr "تصفية"
+
+msgid "Large"
+msgstr "كبير"
+
+msgid "Small"
+msgstr "صغير"
+
+msgid "Subscribe for updates"
+msgstr "اشترك لتصلك الأخبار"
+
+msgid "Submit"
+msgstr "إرسال"
+
+msgid "Read the journal"
+msgstr "اقرأ اليوميات"
+
+msgid "Sky-blue jacquard"
+msgstr "جاكار أزرق سماوي"
+
+msgid "Introducing the Aseman kaftan"
+msgstr "نقدّم قفطان Aseman"
+
+msgid "Discover Mahtab"
+msgstr "اكتشف كاب Mahtab"
+

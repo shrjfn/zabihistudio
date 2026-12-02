@@ -433,3 +433,30 @@ msgstr "Cousue à l’atelier."
 msgid "Labelled, pressed and finished."
 msgstr "Étiquetée, repassée et finie."
 
+msgid "Filter"
+msgstr "Filtrer"
+
+msgid "Large"
+msgstr "Grand"
+
+msgid "Small"
+msgstr "Petit"
+
+msgid "Subscribe for updates"
+msgstr "Recevoir nos nouvelles"
+
+msgid "Submit"
+msgstr "Envoyer"
+
+msgid "Read the journal"
+msgstr "Lire le journal"
+
+msgid "Sky-blue jacquard"
+msgstr "Jacquard bleu ciel"
+
+msgid "Introducing the Aseman kaftan"
+msgstr "Découvrir le caftan Aseman"
+
+msgid "Discover Mahtab"
+msgstr "Découvrir la cape Mahtab"
+

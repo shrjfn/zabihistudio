@@ -1,6 +1,8 @@
 <?php
 /**
- * Homepage and atelier sections: hero, image bands, the atelier process, the Paris journal.
+ * Homepage and atelier sections, laid out like the reference site (ossou.com):
+ * a full-width hero with a small caption, half-photograph / half-page blocks,
+ * a full-width closing photograph, and the atelier process grid.
  * The markup mirrors preview/js/app.js so both share assets/css/main.css.
  *
  * @package Zabihi
@@ -11,10 +13,10 @@ defined( 'ABSPATH' ) || exit;
 /**
  * One photograph of a slide: a Media Library attachment, or a bundled theme image.
  *
- * @param array  $slide  Slide data from zabihi_get_slides().
- * @param int    $index  0 for the main photo, 1 for the second.
+ * @param array  $slide   Slide data from zabihi_get_slides().
+ * @param int    $index   0 for the main photo, 1 for the second.
  * @param string $loading 'eager' or 'lazy'.
- * @param string $alt    Alt text.
+ * @param string $alt     Alt text.
  */
 function zabihi_slide_image( $slide, $index, $loading, $alt ) {
 	$id  = 0 === $index ? ( $slide['image'] ?? 0 ) : ( $slide['image2'] ?? 0 );
@@ -47,7 +49,21 @@ function zabihi_slide_image( $slide, $index, $loading, $alt ) {
 }
 
 /**
- * Hero: two photographs side by side, one headline, one link.
+ * Caption: "Title  Link" on one baseline.
+ *
+ * @param string $title Title.
+ * @param string $link  Link text.
+ */
+function zabihi_caption( $title, $link ) {
+	return sprintf(
+		'<span class="cap"><span class="cap__title">%1$s</span><span class="cap__link">%2$s</span></span>',
+		esc_html( $title ),
+		esc_html( $link )
+	);
+}
+
+/**
+ * Hero: full width, two photographs side by side, a small dark caption on the left.
  *
  * @param array $slide Slide data.
  */
@@ -61,48 +77,47 @@ function zabihi_hero( $slide ) {
 			echo zabihi_slide_image( $slide, 1, 'lazy', '' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in function.
 			?>
 		</div>
-		<div class="hero__caption">
-			<?php if ( ! empty( $slide['eyebrow'] ) ) : ?>
-				<span class="eyebrow"><?php echo esc_html( $slide['eyebrow'] ); ?></span>
-			<?php endif; ?>
-			<h1 class="hero__title display"><?php echo esc_html( $slide['title'] ); ?></h1>
-			<?php if ( ! empty( $slide['cta'] ) ) : ?>
-				<a class="arrow-link" href="<?php echo esc_url( $link ); ?>"><?php echo esc_html( $slide['cta'] ); ?></a>
-			<?php endif; ?>
-		</div>
+		<a class="cap" href="<?php echo esc_url( $link ); ?>">
+			<span class="cap__title"><?php echo esc_html( $slide['title'] ); ?></span>
+			<span class="cap__link"><?php echo esc_html( $slide['cta'] ?? '' ); ?></span>
+		</a>
 	</section>
 	<?php
 }
 
 /**
- * Image band: a pair of photographs with a short caption, linking to a product or category.
+ * Split block: one half photograph (or video), the other half empty page with the caption.
  *
- * @param array $slide Slide data.
+ * @param string $href        Link.
+ * @param string $media       Escaped media markup.
+ * @param string $title       Caption title.
+ * @param string $link        Caption link text.
+ * @param bool   $media_start Put the photograph first (left in LTR, right in RTL).
  */
-function zabihi_band( $slide ) {
-	$link = ! empty( $slide['link'] ) ? $slide['link'] : zabihi_home_url();
-	?>
-	<a class="band" href="<?php echo esc_url( $link ); ?>">
-		<div class="band__media">
-			<?php
-			echo zabihi_slide_image( $slide, 0, 'lazy', $slide['title'] ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in function.
-			echo zabihi_slide_image( $slide, 1, 'lazy', '' ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in function.
-			?>
-		</div>
-		<div class="band__caption reveal">
-			<?php if ( ! empty( $slide['eyebrow'] ) ) : ?>
-				<span class="eyebrow"><?php echo esc_html( $slide['eyebrow'] ); ?></span>
-			<?php endif; ?>
-			<h2 class="band__title display"><?php echo esc_html( $slide['title'] ); ?></h2>
-			<?php if ( ! empty( $slide['text'] ) ) : ?>
-				<p style="margin:0;max-width:40ch"><?php echo esc_html( $slide['text'] ); ?></p>
-			<?php endif; ?>
-			<?php if ( ! empty( $slide['cta'] ) ) : ?>
-				<span class="arrow-link"><?php echo esc_html( $slide['cta'] ); ?></span>
-			<?php endif; ?>
-		</div>
-	</a>
-	<?php
+function zabihi_split( $href, $media, $title, $link, $media_start = false ) {
+	printf(
+		'<a class="split%1$s" href="%2$s"><div class="split__media">%3$s</div><div class="split__text">%4$s</div></a>',
+		$media_start ? ' split--media-start' : '',
+		esc_url( $href ),
+		$media, // phpcs:ignore WordPress.Security.EscapeOutput -- escaped by the caller.
+		zabihi_caption( $title, $link ) // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in function.
+	);
+}
+
+/**
+ * A homepage slide as a split block (photograph on the end side).
+ *
+ * @param array $slide       Slide data.
+ * @param bool  $media_start Put the photograph first.
+ */
+function zabihi_slide_split( $slide, $media_start = false ) {
+	zabihi_split(
+		! empty( $slide['link'] ) ? $slide['link'] : zabihi_home_url(),
+		zabihi_slide_image( $slide, 0, 'lazy', $slide['title'] ),
+		$slide['title'],
+		$slide['cta'] ?? '',
+		$media_start
+	);
 }
 
 /**
@@ -124,11 +139,50 @@ function zabihi_video( $name, $label, $pos = '' ) {
 }
 
 /**
- * The atelier process: pattern → cut → sew → finish, from the atelier photographs and videos.
+ * URL of the page with the given slug, or '' when it does not exist.
  *
- * @param bool $story Show the sentence under each step (atelier page).
+ * @param string $slug Page slug.
  */
-function zabihi_process( $story = false ) {
+function zabihi_page_url( $slug ) {
+	$page = get_page_by_path( $slug );
+	return $page ? get_permalink( $page ) : '';
+}
+
+/**
+ * Homepage block for the atelier: the cutting video beside "Made by hand".
+ */
+function zabihi_atelier_split() {
+	zabihi_split(
+		zabihi_page_url( 'atelier' ) ? zabihi_page_url( 'atelier' ) : zabihi_home_url(),
+		zabihi_video( 'atelier-cut', __( 'Each piece is cut by hand.', 'zabihi' ), '40% 50%' ),
+		__( 'Made by hand', 'zabihi' ),
+		__( 'Visit the atelier', 'zabihi' ),
+		true
+	);
+}
+
+/**
+ * Full-width closing photograph linking to the journal (like the reference's last block).
+ */
+function zabihi_journal_full() {
+	$img  = ZABIHI_URI . '/assets/img/';
+	$link = zabihi_page_url( 'journal' ) ? zabihi_page_url( 'journal' ) : zabihi_home_url();
+	?>
+	<a class="full" href="<?php echo esc_url( $link ); ?>">
+		<div class="hero__media">
+			<img src="<?php echo esc_url( $img . 'satin-detail.jpg' ); ?>" alt="<?php esc_attr_e( 'Colour study: alstroemeria on ivory satin', 'zabihi' ); ?>" loading="lazy" width="1500" height="2000" style="--pos:60% 50%">
+			<img src="<?php echo esc_url( $img . 'paris-psyche.jpg' ); ?>" alt="<?php esc_attr_e( 'Canova’s Psyche at the Louvre — marble that falls like fabric', 'zabihi' ); ?>" loading="lazy" width="1500" height="2000" style="--pos:45% 50%">
+		</div>
+		<?php echo zabihi_caption( __( 'Notes from Paris', 'zabihi' ), __( 'Read the journal', 'zabihi' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in function. ?>
+	</a>
+	<?php
+}
+
+/**
+ * The atelier process: pattern → cut → sew → finish, from the atelier photographs and videos.
+ * Use on the Atelier page with the [zabihi_process] shortcode.
+ */
+function zabihi_process() {
 	$img   = ZABIHI_URI . '/assets/img/';
 	$steps = array(
 		array( __( 'Pattern', 'zabihi' ), __( 'The pattern, drafted on paper.', 'zabihi' ), 'atelier-03', '', '' ),
@@ -136,7 +190,7 @@ function zabihi_process( $story = false ) {
 		array( __( 'Sew', 'zabihi' ), __( 'Sewn in the atelier.', 'zabihi' ), '', 'atelier-sew', '' ),
 		array( __( 'Finish', 'zabihi' ), __( 'Labelled, pressed and finished.', 'zabihi' ), 'atelier-01', '', '50% 40%' ),
 	);
-	echo '<ol class="process' . ( $story ? ' process--story' : '' ) . '">';
+	$out   = '<ol class="process">';
 	foreach ( $steps as $i => $step ) {
 		list( $label, $text, $image, $video, $pos ) = $step;
 		$media = $video
@@ -147,62 +201,14 @@ function zabihi_process( $story = false ) {
 				esc_attr( $text ),
 				$pos ? ' style="--pos:' . esc_attr( $pos ) . '"' : ''
 			);
-		printf(
-			'<li class="reveal"><figure><div class="process__media">%1$s</div><figcaption><span class="process__num">%2$s</span><span><strong>%3$s</strong>%4$s</span></figcaption></figure></li>',
-			$media, // phpcs:ignore WordPress.Security.EscapeOutput -- escaped above.
+		$out  .= sprintf(
+			'<li class="reveal"><figure><div class="process__media">%1$s</div><figcaption><span class="process__num">%2$s</span><strong>%3$s</strong><span class="process__text">%4$s</span></figcaption></figure></li>',
+			$media,
 			esc_html( sprintf( '%02d', $i + 1 ) ),
 			esc_html( $label ),
-			$story ? '<br><span class="process__text">' . esc_html( $text ) . '</span>' : ''
+			esc_html( $text )
 		);
 	}
-	echo '</ol>';
+	return $out . '</ol>';
 }
-
-/**
- * The atelier band used on the homepage.
- */
-function zabihi_atelier_band() {
-	$atelier = get_page_by_path( 'atelier' );
-	$link    = $atelier ? get_permalink( $atelier ) : '';
-	?>
-	<section class="atelier" aria-labelledby="atelier-title">
-		<div class="atelier__head reveal">
-			<span class="eyebrow"><?php esc_html_e( 'From the atelier', 'zabihi' ); ?></span>
-			<h2 id="atelier-title" class="display"><?php esc_html_e( 'Made by hand', 'zabihi' ); ?></h2>
-			<p><?php esc_html_e( 'Every piece begins on paper, then is cut and sewn by hand in small numbers.', 'zabihi' ); ?></p>
-			<?php if ( $link ) : ?>
-				<a class="arrow-link" href="<?php echo esc_url( $link ); ?>"><?php esc_html_e( 'Visit the atelier', 'zabihi' ); ?></a>
-			<?php endif; ?>
-		</div>
-		<?php zabihi_process( false ); ?>
-	</section>
-	<?php
-}
-
-/**
- * Notes from Paris: a horizontal strip of the trip's photographs.
- */
-function zabihi_journal() {
-	$img   = ZABIHI_URI . '/assets/img/';
-	$notes = array(
-		array( 'golestan-06', __( 'Golestan, between takes', 'zabihi' ), '' ),
-		array( 'paris-books', __( 'Fashion plates on a bouquiniste stall by the Seine', 'zabihi' ), '50% 40%' ),
-		array( 'paris-psyche', __( 'Canova’s Psyche at the Louvre — marble that falls like fabric', 'zabihi' ), '45% 50%' ),
-		array( 'paris-street', __( 'A red 2CV, early evening', 'zabihi' ), '50% 60%' ),
-		array( 'paris-backstage', __( 'Behind the scenes at the Louvre', 'zabihi' ), '40% 50%' ),
-		array( 'satin-detail', __( 'Colour study: alstroemeria on ivory satin', 'zabihi' ), '' ),
-	);
-	?>
-	<section class="journal" id="journal" aria-labelledby="journal-title">
-		<div class="section-head"><h2 id="journal-title" class="display"><?php esc_html_e( 'Notes from Paris', 'zabihi' ); ?></h2></div>
-		<ul class="journal__track">
-			<?php foreach ( $notes as $i => $note ) : ?>
-				<li class="reveal"><figure>
-					<div class="journal__img"><img src="<?php echo esc_url( $img . $note[0] . '-sm.jpg' ); ?>" alt="<?php echo esc_attr( $note[1] ); ?>" loading="lazy" width="676" height="900"<?php echo $note[2] ? ' style="--pos:' . esc_attr( $note[2] ) . '"' : ''; ?>></div>
-					<figcaption><span><?php echo esc_html( sprintf( '%02d', $i + 1 ) ); ?></span><span><?php echo esc_html( $note[1] ); ?></span></figcaption>
-				</figure></li>
-			<?php endforeach; ?>
-		</ul>
-	</section>
-	<?php
-}
+add_shortcode( 'zabihi_process', 'zabihi_process' );
