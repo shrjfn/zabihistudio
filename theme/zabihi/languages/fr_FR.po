@@ -334,3 +334,165 @@ msgstr "Inutile avec WooCommerce Multilingual & Multicurrency (WPML) — son sé
 msgid "Newsletter form shortcode (optional, e.g. from MailPoet)"
 msgstr "Shortcode du formulaire de newsletter (facultatif, par ex. MailPoet)"
 
+msgid "Aseman"
+msgstr "Aseman"
+
+msgid "Sky-blue jacquard, raised in ivory"
+msgstr "Jacquard bleu ciel, relevé d’ivoire"
+
+msgid "Kaftans and capes, cut and sewn in our atelier in small numbers — made to move, made to be kept."
+msgstr "Des caftans et des capes coupés et cousus dans notre atelier, en petite série — faits pour le mouvement, faits pour durer."
+
+msgid "The atelier"
+msgstr "L’atelier"
+
+msgid "View all"
+msgstr "Tout voir"
+
+msgid "In the atelier"
+msgstr "À l’atelier"
+
+msgid "Inside the atelier"
+msgstr "Dans l’atelier"
+
+msgid "Cutting fabric in the atelier"
+msgstr "Coupe du tissu à l’atelier"
+
+msgid "Sewing in the atelier"
+msgstr "Couture à l’atelier"
+
+msgid "Savoir-faire"
+msgstr "Savoir-faire"
+
+msgid "Every piece begins on the cutting table: a paper pattern pinned to the cloth, cut, sewn seam by seam — and finished with the woven label."
+msgstr "Chaque pièce commence sur la table de coupe : un patron en papier épinglé sur le tissu, la coupe, la couture point par point — et pour finir, l’étiquette tissée."
+
+msgid "Zabihi Studio woven labels on lilac crêpe"
+msgstr "Étiquettes tissées Zabihi Studio sur crêpe lilas"
+
+msgid "The woven Zabihi Studio label"
+msgstr "L’étiquette tissée Zabihi Studio"
+
+msgid "Paris notebook"
+msgstr "Carnet de Paris"
+
+msgid "Read the notebook"
+msgstr "Lire le carnet"
+
+msgid "No."
+msgstr "N°"
+
+msgid "Letters from the atelier"
+msgstr "Lettres de l’atelier"
+
+msgid "New pieces, fabrics on the table and private previews."
+msgstr "Nouvelles pièces, tissus sur la table et présentations privées."
+
+msgid "Client services"
+msgstr "Service client"
+
+msgid "The house"
+msgstr "La maison"
+
+msgid "Journal"
+msgstr "Journal"
+
+msgid "On the steps"
+msgstr "Sur les marches"
+
+msgid "Pattern pieces pinned to the cloth"
+msgstr "Pièces de patron épinglées sur le tissu"
+
+msgid "Produced in small numbers, with attention to fabric, colour and drape."
+msgstr "Produit en petite série, avec une attention portée à la matière, à la couleur et au tombé."
+
+msgid "Made in small numbers. Delivery to France and the UAE."
+msgstr "Produit en petite série. Livraison en France et aux Émirats."
+
+msgid "Our pieces are cut loose and generous. For help choosing a size, write to us on WhatsApp."
+msgstr "Nos pièces sont coupées amples. Pour choisir votre taille, écrivez-nous sur WhatsApp."
+
+msgid "Gold stork scissors and lilac crêpe on the cutting table"
+msgstr "Ciseaux cigogne dorés et crêpe lilas sur la table de coupe"
+
+msgid "Cut on our own table, finished with the woven Zabihi Studio label."
+msgstr "Coupé sur notre propre table, fini par l’étiquette tissée Zabihi Studio."
+
+msgid "Lilac crêpe, gold stork scissors and a cup of tea"
+msgstr "Crêpe lilas, ciseaux cigogne dorés et une tasse de thé"
+
+msgid "The cloth"
+msgstr "Le tissu"
+
+msgid "Fabric is chosen first — its weight, its colour, the way it falls. Here, a lilac crêpe waits beside the stork scissors."
+msgstr "On choisit d’abord le tissu — son poids, sa couleur, sa façon de tomber. Ici, un crêpe lilas attend à côté des ciseaux cigogne."
+
+msgid "The pattern"
+msgstr "Le patron"
+
+msgid "Paper patterns are drafted by hand, pinned to the cloth and traced. Every curve of the sleeve starts here."
+msgstr "Les patrons en papier sont tracés à la main, épinglés sur le tissu puis reportés. Chaque courbe de la manche commence ici."
+
+msgid "The seam"
+msgstr "La couture"
+
+msgid "Each piece is sewn and finished in the atelier, seam by seam."
+msgstr "Chaque pièce est cousue et finie à l’atelier, couture après couture."
+
+msgid "The label"
+msgstr "L’étiquette"
+
+msgid "The last step: the woven Zabihi Studio label."
+msgstr "Dernière étape : l’étiquette tissée Zabihi Studio."
+
+msgid "Pattern pieces, scissors and an instant camera on the cutting table"
+msgstr "Pièces de patron, ciseaux et appareil instantané sur la table de coupe"
+
+msgid "On the cutting table"
+msgstr "Sur la table de coupe"
+
+msgid "What we saw, kept and carried home from the Paris shoot — fabric, marble, paper and light."
+msgstr "Ce que nous avons vu, gardé et rapporté du shooting à Paris — tissu, marbre, papier et lumière."
+
+msgid "Golestan at the Louvre"
+msgstr "Golestan au Louvre"
+
+msgid "The Golestan kaftan, hung on a lamppost in the Louvre courtyard."
+msgstr "Le caftan Golestan, suspendu à un réverbère dans la cour du Louvre."
+
+msgid "Fashion plates, 1890s"
+msgstr "Gravures de mode, années 1890"
+
+msgid "Engraved fashion plates from the 1890s, open on a bouquiniste stall by the Seine — wide sleeves, long lines."
+msgstr "Des gravures de mode des années 1890, ouvertes sur l’étal d’un bouquiniste au bord de la Seine — manches amples, lignes longues."
+
+msgid "Canova’s drapery"
+msgstr "Le drapé de Canova"
+
+msgid "Psyche Revived by Cupid’s Kiss, at the Louvre. Marble that falls like fabric."
+msgstr "Psyché ranimée par le baiser de l’Amour, au Louvre. Un marbre qui tombe comme une étoffe."
+
+msgid "Aseman, first light"
+msgstr "Aseman, première lumière"
+
+msgid "The new sky-blue kaftan, in front of the Louvre."
+msgstr "Le nouveau caftan bleu ciel, devant le Louvre."
+
+msgid "Paris, early evening"
+msgstr "Paris, en début de soirée"
+
+msgid "A red 2CV in a narrow street, just as the lights come on."
+msgstr "Une 2CV rouge dans une rue étroite, à l’heure où les lumières s’allument."
+
+msgid "Colour study"
+msgstr "Étude de couleur"
+
+msgid "Alstroemeria on ivory satin: blush, cream and one line of green."
+msgstr "Alstroemère sur satin ivoire : rose poudré, crème et une seule ligne de vert."
+
+msgid "Golestan, on the stone steps."
+msgstr "Golestan, sur les marches de pierre."
+
+msgid "Demo preview — accounts are handled by WooCommerce."
+msgstr "Aperçu de démonstration — les comptes sont gérés par WooCommerce."
+

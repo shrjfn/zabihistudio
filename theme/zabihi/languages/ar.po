@@ -334,3 +334,165 @@ msgstr "غير مطلوب مع WooCommerce Multilingual & Multicurrency من WPM
 msgid "Newsletter form shortcode (optional, e.g. from MailPoet)"
 msgstr "الرمز القصير لنموذج النشرة (اختياري، مثل MailPoet)"
 
+msgid "Aseman"
+msgstr "Aseman"
+
+msgid "Sky-blue jacquard, raised in ivory"
+msgstr "جاكار أزرق سماوي بنقوش عاجية بارزة"
+
+msgid "Kaftans and capes, cut and sewn in our atelier in small numbers — made to move, made to be kept."
+msgstr "قفاطين وكابات تُقصّ وتُخاط في مشغلنا بكميات محدودة — صُنعت لتتحرّك، وصُنعت لتبقى."
+
+msgid "The atelier"
+msgstr "المشغل"
+
+msgid "View all"
+msgstr "عرض الكل"
+
+msgid "In the atelier"
+msgstr "في المشغل"
+
+msgid "Inside the atelier"
+msgstr "داخل المشغل"
+
+msgid "Cutting fabric in the atelier"
+msgstr "قصّ القماش في المشغل"
+
+msgid "Sewing in the atelier"
+msgstr "الخياطة في المشغل"
+
+msgid "Savoir-faire"
+msgstr "الحِرفة"
+
+msgid "Every piece begins on the cutting table: a paper pattern pinned to the cloth, cut, sewn seam by seam — and finished with the woven label."
+msgstr "تبدأ كل قطعة على طاولة القصّ: باترون ورقي يُثبَّت بالدبابيس على القماش، ثم القصّ، ثم الخياطة درزاً بعد درز — وأخيراً الملصق المنسوج."
+
+msgid "Zabihi Studio woven labels on lilac crêpe"
+msgstr "ملصقات Zabihi Studio المنسوجة على قماش كريب ليلكي"
+
+msgid "The woven Zabihi Studio label"
+msgstr "ملصق Zabihi Studio المنسوج"
+
+msgid "Paris notebook"
+msgstr "دفتر باريس"
+
+msgid "Read the notebook"
+msgstr "اقرأ الدفتر"
+
+msgid "No."
+msgstr "رقم"
+
+msgid "Letters from the atelier"
+msgstr "رسائل من المشغل"
+
+msgid "New pieces, fabrics on the table and private previews."
+msgstr "قطع جديدة، وأقمشة على الطاولة، وعروض خاصة."
+
+msgid "Client services"
+msgstr "خدمة العملاء"
+
+msgid "The house"
+msgstr "الدار"
+
+msgid "Journal"
+msgstr "اليوميات"
+
+msgid "On the steps"
+msgstr "على الدرج"
+
+msgid "Pattern pieces pinned to the cloth"
+msgstr "قطع الباترون مثبّتة بالدبابيس على القماش"
+
+msgid "Produced in small numbers, with attention to fabric, colour and drape."
+msgstr "تُنتَج بكميات محدودة، بعناية بالقماش واللون والانسدال."
+
+msgid "Made in small numbers. Delivery to France and the UAE."
+msgstr "إنتاج بكميات محدودة. التوصيل إلى فرنسا والإمارات."
+
+msgid "Our pieces are cut loose and generous. For help choosing a size, write to us on WhatsApp."
+msgstr "قصّات قطعنا واسعة ومريحة. للمساعدة في اختيار المقاس، راسلنا عبر واتساب."
+
+msgid "Gold stork scissors and lilac crêpe on the cutting table"
+msgstr "مقصّ اللقلق الذهبي وقماش الكريب الليلكي على طاولة القصّ"
+
+msgid "Cut on our own table, finished with the woven Zabihi Studio label."
+msgstr "تُقصّ على طاولتنا، وتُختم بملصق Zabihi Studio المنسوج."
+
+msgid "Lilac crêpe, gold stork scissors and a cup of tea"
+msgstr "كريب ليلكي، ومقصّ اللقلق الذهبي، وفنجان شاي"
+
+msgid "The cloth"
+msgstr "القماش"
+
+msgid "Fabric is chosen first — its weight, its colour, the way it falls. Here, a lilac crêpe waits beside the stork scissors."
+msgstr "يُختار القماش أولاً — وزنه ولونه وطريقة انسداله. هنا ينتظر كريب ليلكي بجانب مقصّ اللقلق."
+
+msgid "The pattern"
+msgstr "الباترون"
+
+msgid "Paper patterns are drafted by hand, pinned to the cloth and traced. Every curve of the sleeve starts here."
+msgstr "تُرسم الباترونات الورقية باليد، وتُثبَّت على القماش وتُنقل عليه. كل انحناءة في الكمّ تبدأ من هنا."
+
+msgid "The seam"
+msgstr "الدرز"
+
+msgid "Each piece is sewn and finished in the atelier, seam by seam."
+msgstr "تُخاط كل قطعة وتُشطَّب في المشغل، درزاً بعد درز."
+
+msgid "The label"
+msgstr "الملصق"
+
+msgid "The last step: the woven Zabihi Studio label."
+msgstr "الخطوة الأخيرة: ملصق Zabihi Studio المنسوج."
+
+msgid "Pattern pieces, scissors and an instant camera on the cutting table"
+msgstr "قطع الباترون والمقصّ وكاميرا فورية على طاولة القصّ"
+
+msgid "On the cutting table"
+msgstr "على طاولة القصّ"
+
+msgid "What we saw, kept and carried home from the Paris shoot — fabric, marble, paper and light."
+msgstr "ما رأيناه واحتفظنا به وحملناه معنا من جلسة التصوير في باريس — قماش، ورخام، وورق، وضوء."
+
+msgid "Golestan at the Louvre"
+msgstr "Golestan في اللوفر"
+
+msgid "The Golestan kaftan, hung on a lamppost in the Louvre courtyard."
+msgstr "قفطان Golestan معلّقاً على عمود إنارة في باحة متحف اللوفر."
+
+msgid "Fashion plates, 1890s"
+msgstr "رسوم الأزياء، تسعينيات القرن التاسع عشر"
+
+msgid "Engraved fashion plates from the 1890s, open on a bouquiniste stall by the Seine — wide sleeves, long lines."
+msgstr "رسوم أزياء محفورة من تسعينيات القرن التاسع عشر، مفتوحة على كشك بائع كتب قديمة على ضفاف السين — أكمام واسعة وخطوط طويلة."
+
+msgid "Canova’s drapery"
+msgstr "ثنايا كانوفا"
+
+msgid "Psyche Revived by Cupid’s Kiss, at the Louvre. Marble that falls like fabric."
+msgstr "«بسيشه تستيقظ بقبلة كيوبيد» في متحف اللوفر. رخام ينسدل كالقماش."
+
+msgid "Aseman, first light"
+msgstr "Aseman، أول الضوء"
+
+msgid "The new sky-blue kaftan, in front of the Louvre."
+msgstr "القفطان الجديد بلون أزرق سماوي، أمام متحف اللوفر."
+
+msgid "Paris, early evening"
+msgstr "باريس، أول المساء"
+
+msgid "A red 2CV in a narrow street, just as the lights come on."
+msgstr "سيارة 2CV حمراء في شارع ضيّق، لحظة إضاءة الأنوار."
+
+msgid "Colour study"
+msgstr "دراسة لونية"
+
+msgid "Alstroemeria on ivory satin: blush, cream and one line of green."
+msgstr "زهرة الألستروميريا على ساتان عاجي: وردي خفيف، وكريمي، وخط واحد من الأخضر."
+
+msgid "Golestan, on the stone steps."
+msgstr "Golestan على الدرج الحجري."
+
+msgid "Demo preview — accounts are handled by WooCommerce."
+msgstr "معاينة تجريبية — تتم إدارة الحسابات عبر ووكومرس."
+

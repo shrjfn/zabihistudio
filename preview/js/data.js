@@ -2,11 +2,34 @@
 // Prices, sizes and composition are PLACEHOLDERS — replace with the real values in WooCommerce.
 window.ZABIHI_PRODUCTS = [
   {
+    slug: 'aseman',
+    cat: 'Kaftans',
+    isNew: true,
+    price: { EUR: 460, AED: 1850 },
+    images: ['aseman-01', 'aseman-02', 'aseman-03'],
+    swatch: 'linear-gradient(135deg, #bcd4ea 0 60%, #f4f1ea 0)',
+    sizes: ['S', 'M', 'L'],
+    name: { fa: 'کافتان آسمان', en: 'Aseman Kaftan', ar: 'قفطان Aseman', fr: 'Caftan Aseman' },
+    colour: { fa: 'آبی آسمانی / عاجی', en: 'Sky blue / ivory', ar: 'أزرق سماوي / عاجي', fr: 'Bleu ciel / ivoire' },
+    desc: {
+      fa: 'کافتانی بلند و باز از ژاکارد آبی آسمانی با نقش‌های برجسته گل به رنگ عاجی. آستین‌های گشاد و یک بند ظریف در یقه؛ می‌توان آن را باز یا بسته پوشید.',
+      en: 'A long, open kaftan in sky-blue jacquard, its surface raised in ivory floral lines. Wide sleeves and a fine tie at the neck — worn open or closed.',
+      ar: 'قفطان طويل مفتوح من الجاكار بلون أزرق سماوي تبرز عليه خطوط زهرية بلون عاجي. أكمام واسعة وشريط رفيع عند العنق، يُلبس مفتوحاً أو مغلقاً.',
+      fr: 'Un caftan long et ouvert en jacquard bleu ciel, relevé de lignes florales ivoire. Manches amples et fin lien à l’encolure — à porter ouvert ou fermé.'
+    },
+    care: {
+      fa: 'ژاکارد. فقط خشک‌شویی. (متن نمونه — با اطلاعات واقعی جایگزین شود)',
+      en: 'Jacquard. Dry clean only. (Sample text — replace with real composition.)',
+      ar: 'جاكار. تنظيف جاف فقط. (نص تجريبي — يُستبدل بالتركيبة الحقيقية)',
+      fr: 'Jacquard. Nettoyage à sec uniquement. (Texte d’exemple — à remplacer.)'
+    }
+  },
+  {
     slug: 'golestan',
     cat: 'Kaftans',
     isNew: true,
     price: { EUR: 480, AED: 1950 },
-    images: ['golestan-02', 'golestan-01', 'golestan-03', 'golestan-04'],
+    images: ['golestan-02', 'golestan-01', 'golestan-06', 'golestan-03', 'golestan-04', 'golestan-05'],
     swatch: 'conic-gradient(#111 0 50%, #2fb0c2 0 75%, #d4962a 0)',
     sizes: ['S', 'M', 'L'],
     name: { fa: 'کافتان گلستان', en: 'Golestan Kaftan', ar: 'قفطان Golestan', fr: 'Caftan Golestan' },
@@ -27,7 +50,7 @@ window.ZABIHI_PRODUCTS = [
   {
     slug: 'mahtab',
     cat: 'Capes',
-    isNew: true,
+    isNew: false,
     price: { EUR: 420, AED: 1700 },
     images: ['mahtab-01', 'mahtab-02'],
     swatch: '#f3efe2',
@@ -47,4 +70,15 @@ window.ZABIHI_PRODUCTS = [
       fr: 'Organza brodé de fil d’or. Nettoyage à sec uniquement. (Texte d’exemple — à remplacer.)'
     }
   }
+];
+
+// Paris notebook (journal) — each entry is one of the photographs from the Paris trip.
+window.ZABIHI_JOURNAL = [
+  { img: 'golestan-06', title: 'Golestan at the Louvre', text: 'The Golestan kaftan, hung on a lamppost in the Louvre courtyard.', href: 'product.html?p=golestan' },
+  { img: 'paris-02', title: 'Fashion plates, 1890s', text: 'Engraved fashion plates from the 1890s, open on a bouquiniste stall by the Seine — wide sleeves, long lines.' },
+  { img: 'paris-03', title: 'Canova’s drapery', text: 'Psyche Revived by Cupid’s Kiss, at the Louvre. Marble that falls like fabric.' },
+  { img: 'aseman-03', title: 'Aseman, first light', text: 'The new sky-blue kaftan, in front of the Louvre.', href: 'product.html?p=aseman' },
+  { img: 'paris-01', title: 'Paris, early evening', text: 'A red 2CV in a narrow street, just as the lights come on.' },
+  { img: 'paris-04', title: 'Colour study', text: 'Alstroemeria on ivory satin: blush, cream and one line of green.' },
+  { img: 'golestan-05', title: 'On the steps', text: 'Golestan, on the stone steps.', href: 'product.html?p=golestan' }
 ];
