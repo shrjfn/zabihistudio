@@ -17,6 +17,26 @@ A new WordPress + WooCommerce theme for [zabihistudio.com](https://zabihistudio.
 | `tools/playground/blueprint.json` | Recipe for testing the theme locally in WordPress Playground |
 | `images/` | Original photos (the web-sized copies are in `theme/zabihi/assets/img/`) |
 
+## v4 site (`web/`), deployed from this branch
+
+A static, four-language site (Persian default, English, Arabic, French) in an editorial "atelier index" style:
+a staggered parallax gallery, a narrow serif display face, small sans labels with drawn underlines, a collection
+overlay and a full-height footer that tint the page and preview a photo when you hover a piece name.
+
+| Page | What it shows |
+|---|---|
+| `index.html` | Wordmark hero, 4-column parallax gallery, strapline, latest journal entries |
+| `collection.html` | The three pieces (Golestan, Aseman, Mahtab) |
+| `piece.html?p=<slug>` | Gallery with Look / Detail filters, lightbox, details, add to bag, WhatsApp inquiry |
+| `atelier.html` | How a piece is made: fabric → pattern → cutting (video) → sewing (video) → worn; the mark; contact |
+| `journal.html` | All journal entries (Paris shoot, atelier, inspiration) |
+
+- All content and interface text lives in `web/assets/js/content.js`; layout and behaviour in `web/assets/js/site.js` and `web/assets/css/site.css`.
+- Images in `web/assets/img/` were exported from `images/` with the camera rotation applied (`<name>.jpg` 1800px, `<name>-sm.jpg` 900px). The two `.MOV` clips were converted to H.264 `.mp4` (540×960) so they play in every browser.
+- Colours are sampled from the brand files: monogram paper `#e5d9c7`, wordmark sand `#f2deb9`, wordmark ink `#7c6748`.
+- Vercel serves `web/` as is (no build step), see `vercel.json`. Preview locally with `npx serve web`.
+- **Placeholders:** Aseman's price (€460 / AED 1850), sizes and composition, like the other pieces' prices and care text, are placeholders to replace before launch.
+
 ## View the preview
 
 ```sh
