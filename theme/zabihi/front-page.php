@@ -1,8 +1,8 @@
 <?php
 /**
  * Front page, laid out like the reference site: a full-width hero (first homepage slide),
- * then half-photograph / half-page blocks (the other slides, with the atelier video after
- * the first), then a full-width photograph that leads to the journal.
+ * then half-photograph / half-page blocks (the other slides — product photographs, each with
+ * its caption), then a full-width photograph that leads to the journal.
  * Slides are edited under Appearance → Homepage slides.
  *
  * @package Zabihi
@@ -19,18 +19,9 @@ $zabihi_hero   = array_shift( $zabihi_slides );
 	if ( $zabihi_hero ) {
 		zabihi_hero( $zabihi_hero );
 	}
-	// Photographs alternate sides: end, start (atelier video), end, start …
-	$zabihi_n = 0;
+	// Photographs alternate sides: end, start, end …
 	foreach ( $zabihi_slides as $zabihi_i => $zabihi_slide ) {
-		zabihi_slide_split( $zabihi_slide, 1 === $zabihi_n % 2 );
-		++$zabihi_n;
-		if ( 0 === $zabihi_i ) {
-			zabihi_atelier_split();
-			++$zabihi_n;
-		}
-	}
-	if ( ! $zabihi_slides ) {
-		zabihi_atelier_split();
+		zabihi_slide_split( $zabihi_slide, 1 === $zabihi_i % 2 );
 	}
 	zabihi_journal_full();
 	?>

@@ -202,6 +202,16 @@ function zabihi_get_slides() {
 		),
 		array(
 			'eyebrow' => '',
+			'title'   => __( 'Jacquard in turquoise and gold', 'zabihi' ),
+			'text'    => '',
+			'cta'     => __( 'Discover Golestan', 'zabihi' ),
+			'link'    => $shop,
+			'src'     => $img . 'golestan-03.jpg',
+			'src2'    => '',
+			'pos'     => array( '50% 30%', '' ),
+		),
+		array(
+			'eyebrow' => '',
 			'title'   => __( 'Evening cape', 'zabihi' ),
 			'text'    => '',
 			'cta'     => __( 'Discover Mahtab', 'zabihi' ),

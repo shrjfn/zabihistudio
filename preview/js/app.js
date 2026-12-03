@@ -14,7 +14,7 @@
     { code: 'ar', name: 'العربية', dir: 'rtl', locale: 'ar-AE' },
     { code: 'fr', name: 'Français', dir: 'ltr', locale: 'fr-FR' }
   ];
-  var CURRENCIES = ['EUR', 'AED'];
+  var CURRENCIES = ['IRT', 'EUR', 'AED']; // IRT = Iranian toman (WooCommerce's code)
   var I18N = window.ZABIHI_I18N || {};
   var PRODUCTS = window.ZABIHI_PRODUCTS || [];
 
@@ -28,7 +28,8 @@
   var langCode = params.get('lang') || store('zabihi:lang') || 'fa';
   var lang = LANGS.filter(function (l) { return l.code === langCode; })[0] || LANGS[0];
   if (params.get('lang')) store('zabihi:lang', lang.code);
-  var currency = params.get('cur') || store('zabihi:cur') || (lang.code === 'ar' ? 'AED' : 'EUR');
+  // Default per language: toman for Persian, dirham for Arabic, euro otherwise
+  var currency = params.get('cur') || store('zabihi:cur') || ({ fa: 'IRT', ar: 'AED' }[lang.code] || 'EUR');
   if (CURRENCIES.indexOf(currency) < 0) currency = 'EUR';
 
   document.documentElement.lang = lang.code;
@@ -38,7 +39,12 @@
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function L(obj) { return obj[lang.code] || obj.en; }
   function pad(n) { return new Intl.NumberFormat(lang.locale, { minimumIntegerDigits: 2 }).format(n); }
-  function fmt(amount) { return new Intl.NumberFormat(lang.locale, { style: 'currency', currency: currency, maximumFractionDigits: 0 }).format(amount); }
+  // Toman has no ISO code that Intl knows, so it is written out: "۴۶٬۰۰۰٬۰۰۰ تومان"
+  function curName(c) { return c === 'IRT' ? t('Toman') : c; }
+  function fmt(amount) {
+    if (currency === 'IRT') return new Intl.NumberFormat(lang.locale, { maximumFractionDigits: 0 }).format(amount) + '\u00a0' + t('Toman');
+    return new Intl.NumberFormat(lang.locale, { style: 'currency', currency: currency, maximumFractionDigits: 0 }).format(amount);
+  }
   function money(p) { return fmt(p.price[currency]); }
   function find(slug) { return PRODUCTS.filter(function (p) { return p.slug === slug; })[0]; }
   function sizeLabel(s) { return s === 'One size' ? t('One size') : s; }
@@ -66,7 +72,7 @@
     }).join('');
   }
   function curLinks() {
-    return CURRENCIES.map(function (c) { return '<li><a href="?cur=' + c + '" data-cur="' + c + '"' + (c === currency ? ' aria-current="true"' : '') + '>' + c + '</a></li>'; }).join('');
+    return CURRENCIES.map(function (c) { return '<li><a href="?cur=' + c + '" data-cur="' + c + '"' + (c === currency ? ' aria-current="true"' : '') + '>' + curName(c) + '</a></li>'; }).join('');
   }
   function closeBtn(extra) { return '<button class="close-btn' + (extra ? ' ' + extra : '') + '" type="button" data-close><span class="screen-reader-text">' + t('Close') + '</span></button>'; }
 
@@ -170,13 +176,16 @@
   /* ---------- Shared content ---------- */
   // Each journal photo was chosen for a reason: the plates and Canova's marble share the
   // kaftans' long lines and drapery; the street and backstage frames place the shoot in Paris.
+  // Photographs that are not of a product are shown without any caption; only the product
+  // photograph (Golestan at the Louvre) names the piece and links to it.
+  var JOURNAL_PRODUCT = { img: 'golestan-06', product: 'golestan' };
   var JOURNAL = [
-    { img: 'golestan-06', title: 'Golestan, between takes', text: 'The Paris Edit', product: 'golestan' },
-    { img: 'paris-books', title: 'Fashion plates on a bouquiniste stall by the Seine', text: 'Paris', pos: '50% 40%' },
-    { img: 'paris-psyche', title: 'Canova’s Psyche at the Louvre — marble that falls like fabric', text: 'Photographed at the Louvre', pos: '45% 50%', product: 'mahtab' },
-    { img: 'paris-street', title: 'A red 2CV, early evening', text: 'Paris', pos: '50% 60%' },
-    { img: 'paris-backstage', title: 'Behind the scenes at the Louvre', text: 'The Paris Edit', pos: '40% 50%', product: 'aseman' },
-    { img: 'satin-detail', title: 'Colour study: alstroemeria on ivory satin', text: 'Made by hand' }
+    { img: 'paris-books', alt: 'Fashion plates on a bouquiniste stall by the Seine', pos: '50% 40%' },
+    { img: 'paris-psyche', alt: 'Canova’s Psyche at the Louvre — marble that falls like fabric', pos: '45% 50%' },
+    { img: 'paris-street', alt: 'A red 2CV, early evening', pos: '50% 60%' },
+    { img: 'paris-backstage', alt: 'Behind the scenes at the Louvre', pos: '40% 50%' },
+    { img: 'satin-detail', alt: 'Colour study: alstroemeria on ivory satin' },
+    { img: 'atelier-02', alt: 'Made by hand' }
   ];
 
   // Pattern → cut → sew → finish, in the order the photographs and videos were taken in the atelier.
@@ -190,8 +199,7 @@
     return '<ol class="process">' + PROCESS.map(function (s, i) {
       var media = s.video ? video(s.video, t(s.text), s.pos)
         : '<img src="' + IMG + s.img + '-sm.jpg" alt="' + esc(t(s.text)) + '" loading="lazy" width="675" height="900"' + (s.pos ? ' style="--pos:' + s.pos + '"' : '') + '>';
-      return '<li><figure><div class="process__media">' + media + '</div>' +
-        '<figcaption><span class="process__num">' + pad(i + 1) + '</span><strong>' + t(s.label) + '</strong><span class="process__text">' + t(s.text) + '</span></figcaption></figure></li>';
+      return '<li><div class="process__media">' + media + '</div></li>';
     }).join('') + '</ol>';
   }
 
@@ -212,10 +220,10 @@
         '<a class="cap" href="shop.html"><span class="cap__title">' + t('The Paris Edit') + '</span><span class="cap__link">' + t('Shop new arrivals') + '</span></a>' +
       '</section>' +
       split({ href: 'product.html?p=aseman', media: img('aseman-01', t('Aseman'), '50% 30%'), title: t('Sky-blue jacquard'), link: t('Introducing the Aseman kaftan') }) +
-      split({ href: 'atelier.html', mediaStart: true, media: video('atelier-cut', t('Each piece is cut by hand.'), '40% 50%'), title: t('Made by hand'), link: t('Visit the atelier') }) +
+      split({ href: 'product.html?p=golestan', mediaStart: true, media: img('golestan-03', t('Golestan'), '50% 30%'), title: t('Jacquard in turquoise and gold'), link: t('Discover Golestan') }) +
       split({ href: 'product.html?p=mahtab', media: img('mahtab-02', t('Mahtab'), '50% 40%'), title: t('Evening cape'), link: t('Discover Mahtab') }) +
       '<a class="full" href="journal.html">' +
-        '<div class="hero__media">' + img('satin-detail', t('Colour study: alstroemeria on ivory satin'), '60% 50%') + img('paris-psyche', t('Canova’s Psyche at the Louvre — marble that falls like fabric'), '45% 50%') + '</div>' +
+        '<div class="hero__media">' + img('golestan-06', t('Golestan'), '50% 50%') + img('aseman-03', t('Aseman'), '50% 40%') + '</div>' +
         cap(t('Notes from Paris'), t('Read the journal')) +
       '</a>';
   }
@@ -264,8 +272,7 @@
     if (sort === 'az') list.sort(function (a, b) { return L(a.name).localeCompare(L(b.name), lang.locale); });
     var title = q ? t('Search results for “%s”').replace('%s', esc(params.get('s'))) : t(cat || 'New in');
     // Two columns wide, like the reference's in-grid tiles: the atelier work table.
-    var promo = '<li class="promo-tile"><a href="atelier.html"><span class="promo-tile__media"><img src="' + IMG + 'atelier-04.jpg" alt="" loading="lazy" width="1280" height="960"></span>' +
-      '<span class="promo-tile__text"><span>' + t('Made by hand') + '</span><span class="promo-tile__link">' + t('Visit the atelier') + ' →</span></span></a></li>';
+    var promo = '<li class="promo-tile"><a href="atelier.html" aria-label="' + esc(t('Visit the atelier')) + '"><span class="promo-tile__media"><img src="' + IMG + 'atelier-04.jpg" alt="" loading="lazy" width="1280" height="960"></span></a></li>';
     var cards = list.map(card);
     if (!q && !sizes.length && cards.length) cards.splice(Math.min(2, cards.length), 0, promo);
     main.innerHTML = '' +
@@ -354,18 +361,21 @@
   function pageJournal(main) {
     main.innerHTML = '' +
       '<div class="journal-intro"><h1 class="caps">' + t('Notes from Paris') + '</h1><p>' + t('Photographs from the Paris shoot') + '</p></div>' +
-      JOURNAL.map(function (j, i) {
-        var p = j.product && find(j.product);
+      (function () {
+        var p = find(JOURNAL_PRODUCT.product);
         return '<article class="entry">' +
           '<div class="entry__text">' +
-            '<h2 class="caps">' + pad(i + 1) + ' — ' + t(j.text) + '</h2>' +
-            '<p>' + t(j.title) + '</p>' +
-            (p ? '<a class="entry__product" href="product.html?p=' + p.slug + '"><img src="' + IMG + p.images[0] + '-sm.jpg" alt="" loading="lazy" width="600" height="900"><span>' + esc(L(p.name)) + '</span></a>' +
-              '<a href="product.html?p=' + p.slug + '">' + t('Shop the look') + ' →</a>' : '') +
+            '<h2 class="caps">' + esc(L(p.name)) + '</h2>' +
+            '<a class="entry__product" href="product.html?p=' + p.slug + '"><img src="' + IMG + p.images[0] + '-sm.jpg" alt="" loading="lazy" width="600" height="900"></a>' +
+            '<a href="product.html?p=' + p.slug + '">' + t('Shop the look') + ' →</a>' +
           '</div>' +
-          '<div class="entry__media"><img src="' + IMG + j.img + '.jpg" alt="' + esc(t(j.title)) + '" loading="lazy" width="1500" height="2000"' + (j.pos ? ' style="--pos:' + j.pos + '"' : '') + '></div>' +
+          '<div class="entry__media"><img src="' + IMG + JOURNAL_PRODUCT.img + '.jpg" alt="' + esc(L(p.name)) + '" loading="lazy" width="1500" height="2000"></div>' +
         '</article>';
-      }).join('');
+      })() +
+      // the other photographs: two side by side, edge to edge, no captions
+      '<div class="journal-pairs">' + JOURNAL.map(function (j) {
+        return '<div class="journal-pairs__item"><img src="' + IMG + j.img + '.jpg" alt="' + esc(t(j.alt)) + '" loading="lazy" width="1500" height="2000"' + (j.pos ? ' style="--pos:' + j.pos + '"' : '') + '></div>';
+      }).join('') + '</div>';
   }
 
   /* ---------- Bag (mirrors the WooCommerce mini-cart markup) ---------- */

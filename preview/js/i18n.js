@@ -809,5 +809,15 @@ window.ZABIHI_I18N = {
   "fa": "تصویر بعدی",
   "ar": "الصورة التالية",
   "fr": "Image suivante"
+ },
+ "Toman": {
+  "fa": "تومان",
+  "ar": "تومان",
+  "fr": "toman"
+ },
+ "Discover Golestan": {
+  "fa": "دیدن کافتان گلستان",
+  "ar": "اكتشف قفطان Golestan",
+  "fr": "Découvrir le caftan Golestan"
  }
 };

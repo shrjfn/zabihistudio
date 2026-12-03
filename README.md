@@ -38,7 +38,7 @@ This installs WordPress + WooCommerce in memory, activates the theme and creates
 
 ## Placeholder content
 
-Product prices (€480 / €420 / €460), sizes, composition and care text are **placeholders**, and so is the short "Atelier" text. Replace them with the real information before launch. The sky-blue kaftan has the working name **Aseman** ("sky"), which can be changed in `preview/js/data.js`, `tools/demo-content.php` and `tools/i18n/strings.json`.
+Product prices (€480 / €420 / €460, and the toman prices 48,000,000 / 42,000,000 / 46,000,000 shown in Persian), sizes, composition and care text are **placeholders**, and so is the short "Atelier" text. Replace them with the real information before launch. The sky-blue kaftan has the working name **Aseman** ("sky"), which can be changed in `preview/js/data.js`, `tools/demo-content.php` and `tools/i18n/strings.json`.
 
 ## Where each photograph is used
 

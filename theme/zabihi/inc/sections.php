@@ -170,8 +170,8 @@ function zabihi_journal_full() {
 	?>
 	<a class="full" href="<?php echo esc_url( $link ); ?>">
 		<div class="hero__media">
-			<img src="<?php echo esc_url( $img . 'satin-detail.jpg' ); ?>" alt="<?php esc_attr_e( 'Colour study: alstroemeria on ivory satin', 'zabihi' ); ?>" loading="lazy" width="1500" height="2000" style="--pos:60% 50%">
-			<img src="<?php echo esc_url( $img . 'paris-psyche.jpg' ); ?>" alt="<?php esc_attr_e( 'Canova’s Psyche at the Louvre — marble that falls like fabric', 'zabihi' ); ?>" loading="lazy" width="1500" height="2000" style="--pos:45% 50%">
+			<img src="<?php echo esc_url( $img . 'golestan-06.jpg' ); ?>" alt="<?php esc_attr_e( 'Golestan', 'zabihi' ); ?>" loading="lazy" width="1500" height="2000">
+			<img src="<?php echo esc_url( $img . 'aseman-03.jpg' ); ?>" alt="<?php esc_attr_e( 'Aseman', 'zabihi' ); ?>" loading="lazy" width="1333" height="2000" style="--pos:50% 40%">
 		</div>
 		<?php echo zabihi_caption( __( 'Notes from Paris', 'zabihi' ), __( 'Read the journal', 'zabihi' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in function. ?>
 	</a>
@@ -191,8 +191,8 @@ function zabihi_process() {
 		array( __( 'Finish', 'zabihi' ), __( 'Labelled, pressed and finished.', 'zabihi' ), 'atelier-01', '', '50% 40%' ),
 	);
 	$out   = '<ol class="process">';
-	foreach ( $steps as $i => $step ) {
-		list( $label, $text, $image, $video, $pos ) = $step;
+	foreach ( $steps as $step ) {
+		list( , $text, $image, $video, $pos ) = $step;
 		$media = $video
 			? zabihi_video( $video, $text, $pos )
 			: sprintf(
@@ -201,13 +201,8 @@ function zabihi_process() {
 				esc_attr( $text ),
 				$pos ? ' style="--pos:' . esc_attr( $pos ) . '"' : ''
 			);
-		$out  .= sprintf(
-			'<li class="reveal"><figure><div class="process__media">%1$s</div><figcaption><span class="process__num">%2$s</span><strong>%3$s</strong><span class="process__text">%4$s</span></figcaption></figure></li>',
-			$media,
-			esc_html( sprintf( '%02d', $i + 1 ) ),
-			esc_html( $label ),
-			esc_html( $text )
-		);
+		// No caption under photographs that are not of a product.
+		$out .= '<li><div class="process__media">' . $media . '</div></li>';
 	}
 	return $out . '</ol>';
 }

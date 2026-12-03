@@ -1,11 +1,12 @@
 // Demo catalogue for the static preview. In WordPress these come from WooCommerce products.
 // Prices, sizes and composition are PLACEHOLDERS — replace with the real values in WooCommerce.
+// IRT = Iranian toman (WooCommerce's own currency code), shown by default in Persian.
 window.ZABIHI_PRODUCTS = [
   {
     slug: 'aseman',
     cat: 'Kaftans',
     isNew: true,
-    price: { EUR: 460, AED: 1870 },
+    price: { EUR: 460, AED: 1870, IRT: 46000000 },
     images: ['aseman-01', 'aseman-02', 'aseman-03'],
     pos: ['50% 30%', '50% 35%', '50% 35%'],
     swatch: '#b9cfe4',
@@ -29,7 +30,7 @@ window.ZABIHI_PRODUCTS = [
     slug: 'golestan',
     cat: 'Kaftans',
     isNew: true,
-    price: { EUR: 480, AED: 1950 },
+    price: { EUR: 480, AED: 1950, IRT: 48000000 },
     images: ['golestan-02', 'golestan-05', 'golestan-01', 'golestan-03', 'golestan-06', 'golestan-04'],
     swatch: 'conic-gradient(#111 0 50%, #2fb0c2 0 75%, #d4962a 0)',
     sizes: ['S', 'M', 'L'],
@@ -52,7 +53,7 @@ window.ZABIHI_PRODUCTS = [
     slug: 'mahtab',
     cat: 'Capes',
     isNew: false,
-    price: { EUR: 420, AED: 1700 },
+    price: { EUR: 420, AED: 1700, IRT: 42000000 },
     images: ['mahtab-01', 'mahtab-02'],
     swatch: '#f3efe2',
     sizes: ['One size'],

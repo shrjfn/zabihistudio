@@ -162,5 +162,7 @@
   "Category": { "fa": "دسته", "ar": "الفئة", "fr": "Catégorie" },
   "Photographs from the Paris shoot": { "fa": "عکس‌هایی از عکاسی در پاریس", "ar": "صور من جلسة التصوير في باريس", "fr": "Photographies de la séance à Paris" },
   "Previous image": { "fa": "تصویر قبلی", "ar": "الصورة السابقة", "fr": "Image précédente" },
-  "Next image": { "fa": "تصویر بعدی", "ar": "الصورة التالية", "fr": "Image suivante" }
+  "Next image": { "fa": "تصویر بعدی", "ar": "الصورة التالية", "fr": "Image suivante" },
+  "Toman": { "fa": "تومان", "ar": "تومان", "fr": "toman" },
+  "Discover Golestan": { "fa": "دیدن کافتان گلستان", "ar": "اكتشف قفطان Golestan", "fr": "Découvrir le caftan Golestan" }
 }

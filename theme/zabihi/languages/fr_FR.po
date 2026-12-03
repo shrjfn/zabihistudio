@@ -496,3 +496,9 @@ msgstr "Image précédente"
 msgid "Next image"
 msgstr "Image suivante"
 
+msgid "Toman"
+msgstr "toman"
+
+msgid "Discover Golestan"
+msgstr "Découvrir le caftan Golestan"
+

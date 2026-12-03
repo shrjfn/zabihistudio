@@ -46,7 +46,9 @@ The home page now shows the Paris photos as full-screen slides. These come from 
    - Language URL format: **different languages in directories** (`/`, `/en/`, `/ar/`, `/fr/`)
    - Language switcher: skip it. The theme already has its own switcher in the header (FA EN AR FR), the menu drawer and the footer.
 3. **WPML → Settings → Post types translation**: set *Homepage slides* to **Translatable**.
-4. **WooCommerce → WooCommerce Multilingual → Multi-currency**: enable it and add **AED** next to EUR (or EUR next to AED). Then set the default currency per language, for example `fa → EUR, en → EUR, fr → EUR, ar → AED`. The EUR/AED switcher appears automatically in the menu drawer.
+4. **WooCommerce → WooCommerce Multilingual → Multi-currency**: enable it and add **AED** and **Iranian toman (IRT)** next to EUR. Then set the default currency per language: `fa → IRT (toman), en → EUR, fr → EUR, ar → AED`. Enter the toman prices by hand rather than letting them be converted from euros. The switcher appears automatically in the menu and the footer.
+
+   Card processors such as Stripe and WooPayments cannot charge in toman. Toman prices are shown for Persian-speaking customers; to take payment in toman you need an Iranian payment gateway plugin (for example Zarinpal) on a shop set up for that.
 
 Right-to-left layout for Persian and Arabic is automatic. WordPress sets `dir="rtl"` and the theme is built with direction-independent CSS.
 

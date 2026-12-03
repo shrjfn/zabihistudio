@@ -496,3 +496,9 @@ msgstr "تصویر قبلی"
 msgid "Next image"
 msgstr "تصویر بعدی"
 
+msgid "Toman"
+msgstr "تومان"
+
+msgid "Discover Golestan"
+msgstr "دیدن کافتان گلستان"
+
