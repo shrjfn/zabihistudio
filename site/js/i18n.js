@@ -129,6 +129,9 @@
     note2: ['Drapery in marble — Canova, at the Louvre', 'Un drapé de marbre — Canova, au Louvre', 'چین‌های مرمری — کانوا، در لوور', 'ثنيات من الرخام — كانوفا، في اللوفر'],
     note3: ['Paris, at dusk', 'Paris, à la tombée du jour', 'پاریس، هنگام غروب', 'باريس عند الغسق'],
     note4: ['Alstroemeria on satin', 'Alstroemeria sur satin', 'آلسترومریا روی ساتن', 'ألستروميريا على الساتان'],
+    cView: ['View', 'Voir', 'دیدن', 'عرض'],
+    cShop: ['Shop', 'Voir', 'خرید', 'تسوّق'],
+    cVisit: ['Visit', 'Visiter', 'بازدید', 'زيارة'],
     writeUs: ['Write to us', 'Écrivez-nous', 'با ما در تماس باشید', 'راسلنا']
   };
   var LANGS = ['en', 'fr', 'fa', 'ar'];

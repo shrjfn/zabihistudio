@@ -41,6 +41,9 @@
   --f-4xl: clamp(6.25rem, 4.5109rem + 8.6957vw, 11.25rem);
 
   --ease: cubic-bezier(.215, .61, .355, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* strong ease-out for entrances */
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* strong ease-in-out for on-screen movement */
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --t: .3s;
 }
 @media (min-width: 1000px) { :root { --banner-h: 100px; } }
@@ -184,9 +187,10 @@ ul { list-style: none; margin: 0; padding: 0; }
 /* product tile (reference c-product-tile) */
 .tile { position: relative; display: block; container: tile / inline-size; }
 .tile .media { aspect-ratio: 5 / 7; }
-.tile .alt { display: none; }
-@media (hover: hover) { .tile:hover .alt { display: block; } }
-.tile:focus-within .alt { display: block; }
+/* second image wipes up from the hem on hover */
+.tile .alt { clip-path: inset(100% 0 0 0); transition: clip-path .45s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) { .tile:hover .alt { clip-path: inset(0 0 0 0); } }
+.tile:focus-within .alt { clip-path: inset(0 0 0 0); }
 .badge { position: absolute; top: var(--g); inset-inline-start: var(--g); z-index: 2; background: var(--white); border-radius: var(--r); padding: 2px; font-size: 8px; font-weight: 500; line-height: 1; text-transform: uppercase; white-space: nowrap; pointer-events: none; }
 @container tile (min-width: 220px) { .badge { font-size: 9px; } }
 .tile-meta { padding: 6px var(--unit) 0; }
@@ -328,7 +332,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .contact-row { display: flex; gap: var(--g); flex-wrap: wrap; }
 
 /* ---------- cart drawer ---------- */
-.drawer { position: fixed; top: 0; bottom: 0; inset-inline-end: 0; z-index: 60; width: min(100%, 420px); background: var(--white); display: flex; flex-direction: column; transform: translateX(100%); visibility: hidden; transition: transform .45s var(--ease), visibility 0s .45s; }
+.drawer { position: fixed; top: 0; bottom: 0; inset-inline-end: 0; z-index: 60; width: min(100%, 420px); background: var(--white); display: flex; flex-direction: column; transform: translateX(100%); visibility: hidden; transition: transform .45s var(--ease-drawer), visibility 0s .45s; }
 [dir="rtl"] .drawer { transform: translateX(-100%); }
 .drawer.is-open { transform: none; visibility: visible; transition-delay: 0s; }
 .drawer-head { height: var(--header-h); display: flex; align-items: center; justify-content: space-between; padding-inline: var(--unit); flex: none; }
@@ -353,4 +357,80 @@ ul { list-style: none; margin: 0; padding: 0; }
 @media (min-width: 1000px) {
   .pdp-gallery .pdp-note { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--f-sm); padding: var(--f-md); text-align: center; }
   .pdp-gallery .pdp-note > img { position: static; inset: auto; width: 28%; height: auto; object-fit: contain; }
+}
+
+
+/* =====================================================================
+   Motion — one idea: "the cut". The diagonal of the Z monogram is the
+   same gesture as scissors through cloth; reveals open along it.
+   ===================================================================== */
+
+/* first visit: the page is cut open along the Z's diagonal */
+.cut { position: fixed; inset: 0; z-index: 95; cursor: pointer; }
+.cut.is-open { pointer-events: none; }
+.cut-half { position: absolute; inset: 0; background: var(--white); display: grid; place-items: center; transition: transform 1s var(--ease-in-out); }
+.cut-half.a { clip-path: polygon(0 0, 100% 0, 0 100%); }
+.cut-half.b { clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+.cut-half img { width: min(32vw, 160px); height: auto; opacity: 0; transform: scale(.94); transition: opacity .6s var(--ease-out), transform .9s var(--ease-out); }
+.cut.is-mark .cut-half img { opacity: 1; transform: none; }
+.cut-line { position: absolute; top: 0; left: 100%; height: 1px; background: var(--black); transform-origin: 0 0; transform: rotate(var(--a)) scaleX(0); transition: transform .55s var(--ease-in-out), opacity .25s; pointer-events: none; }
+.cut.is-line .cut-line { transform: rotate(var(--a)) scaleX(1); }
+.cut.is-open .cut-line { opacity: 0; }
+.cut.is-open .cut-half.a { transform: translate(-60%, -60%); }
+.cut.is-open .cut-half.b { transform: translate(60%, 60%); }
+[dir="rtl"] .cut.is-open .cut-half.a { transform: translate(-60%, -60%); }
+
+/* editorial media opens along a diagonal cut, the photo settles from a slight zoom */
+.js .rv-cut { clip-path: polygon(0 0, .1% 0, 0 .1%); transition: clip-path 1.2s var(--ease-in-out); transition-delay: var(--d, 0s); }
+.js .rv-cut.is-in { clip-path: polygon(0 0, 200% 0, 0 200%); }
+[dir="rtl"].js .rv-cut { clip-path: polygon(100% 0, 99.9% 0, 100% .1%); }
+[dir="rtl"].js .rv-cut.is-in { clip-path: polygon(100% 0, -100% 0, 100% 200%); }
+.js .rv-cut .zoom { transform: scale(1.14); transition: transform 1.6s var(--ease-out), opacity var(--t); transition-delay: var(--d, 0s); }
+.js .rv-cut.is-in .zoom { transform: none; }
+
+/* product tiles rise in, staggered */
+.js .rv-up { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease-out), transform .9s var(--ease-out); transition-delay: var(--d, 0s); }
+.js .rv-up.is-in { opacity: 1; transform: none; }
+
+/* headings rise word by word from behind a mask */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.js .split .wi { display: inline-block; transform: translateY(110%); transition: transform 1s var(--ease-out); transition-delay: calc(var(--d, 0s) + var(--i) * 55ms); }
+.js .split.is-in .wi { transform: none; }
+/* copy inside a callout follows the callout's own cut (it can sit in the bottom edge of the screen) */
+.js .callout.is-in .split .wi { transform: none; }
+.js .callout .btn-wrap { opacity: 0; transform: translateY(10px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); transition-delay: calc(var(--d, 0s) + .35s); }
+.js .callout.is-in .btn-wrap, .js .callout .btn-wrap.is-in { opacity: 1; transform: none; }
+
+/* big media drifts slower than the page (scroll-driven, off the main thread) */
+@keyframes drift { from { transform: translate3d(0, -7%, 0) scale(1.16); } to { transform: translate3d(0, 7%, 0) scale(1.16); } }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .par > img, .par > video { animation: drift linear both; animation-timeline: view(); animation-range: cover 0% cover 100%; }
+  }
+}
+
+/* a cursor disc that names the action over images (mouse only) */
+.cursor { position: fixed; left: 0; top: 0; z-index: 80; pointer-events: none; width: 0; height: 0; }
+.cursor i { position: absolute; left: -36px; top: -36px; width: 72px; height: 72px; border-radius: 50%; background: var(--black); color: var(--white); display: grid; place-items: center; font-style: normal; font-size: var(--text-xxs); font-weight: 500; text-transform: uppercase; opacity: 0; transform: scale(.5); transition: transform .35s var(--ease-out), opacity .2s var(--ease-out); }
+.cursor.on i { opacity: 1; transform: none; }
+@media (hover: hover) and (pointer: fine) { .has-cursor [data-cursor] { cursor: none; } .has-cursor [data-cursor] .btn { cursor: pointer; } }
+
+/* page changes: old page lifts away, new page settles; the clicked photo morphs into the product page */
+@view-transition { navigation: auto; }
+::view-transition-old(root) { animation: vt-out .3s var(--ease-in-out) both; }
+::view-transition-new(root) { animation: vt-in .6s var(--ease-out) both; }
+::view-transition-group(piece) { animation-duration: .7s; animation-timing-function: var(--ease-in-out); }
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}
+@keyframes vt-out { to { opacity: 0; transform: translateY(-16px); } }
+@keyframes vt-in { from { opacity: 0; transform: translateY(24px); } }
+
+[data-cart-count] { display: inline-block; }
+
+/* reduced motion: keep fades that aid comprehension, drop movement */
+@media (prefers-reduced-motion: reduce) {
+  .js .rv-cut, .js .rv-cut.is-in { clip-path: none; }
+  .js .rv-cut .zoom, .js .split .wi, .js .rv-up, .js .callout .btn-wrap { transform: none; }
+  .cursor { display: none; }
 }

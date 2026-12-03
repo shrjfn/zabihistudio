@@ -26,6 +26,20 @@ v3 copies the reference store's structure and design system as closely as possib
 
 The reference shows 8 products per row on desktop. With only four tiles, rows show at least 4 per row instead, and switch to 8 automatically once the catalogue grows.
 
+## Motion: "the cut"
+
+All motion follows one idea. The Z monogram's diagonal stroke is the same gesture as scissors going through cloth, so reveals open along that diagonal.
+
+- **First visit to the home page (once per session):** the Z draws in, a hairline cuts along its diagonal, and the page splits open along the cut. A click or key press skips it.
+- **Editorial images and videos:** they open with a diagonal cut wipe while the photo settles from a slight zoom. Callouts and the look-block image also drift slower than the page as you scroll (scroll-driven CSS).
+- **Headings and product tiles:** headings rise word by word from behind a mask. Product tiles rise in a short stagger.
+- **Tile to product page:** the clicked photo morphs into the product page's main photo (cross-document View Transitions in Chrome and Safari). Other page changes fade and lift. In browsers without support the page changes instantly.
+- **Mouse only:** the second tile image wipes up from the hem on hover. A black disc follows the cursor over images and names the action (View / Shop / Visit). Adding to the cart bumps the counter.
+- **Menus, cart and buttons:** these stay fast and quiet.
+- **Reduced motion:** no intro, no cursor disc, no movement. Content simply appears.
+
+Keep `<link rel="stylesheet">` as the first element in `<head>`. Chrome checks a page's opt-in to page transitions before stylesheets that come later have loaded.
+
 ## Where the new material is used
 
 | File in `assets/` | Source in `images/` | Where |

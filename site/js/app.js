@@ -182,7 +182,7 @@
       media + '<div class="shade"></div>' +
       '<div class="callout-copy"><' + (o.h1 ? 'h1' : 'h2') + ' class="h-md" id="' + o.hid + '">' + o.title + '</' + (o.h1 ? 'h1' : 'h2') + '>' +
         (o.text ? '<div class="wys">' + o.text + '</div>' : '') +
-        (o.cta ? '<div><a class="btn" href="' + o.cta[0] + '">' + o.cta[1] + '</a></div>' : '') + '</div></section>';
+        (o.cta ? '<div class="btn-wrap"><a class="btn" href="' + o.cta[0] + '">' + o.cta[1] + '</a></div>' : '') + '</div></section>';
   }
 
   function look(o) {
@@ -237,6 +237,7 @@
     document.querySelector('[data-plp-title]').textContent = cat === 'all' ? t('shopAll') : cat === 'new' ? t('newArrivals') : t(cat);
     document.title = document.querySelector('[data-plp-title]').textContent + ' — Zabihi Studio';
     initImages();
+    if (typeof motion === 'function') motion(document.querySelector('[data-grid]'));
   }
 
   function product() {
@@ -391,7 +392,7 @@
       var slug = el.getAttribute('data-add'), size = sel.getAttribute('data-size'), hit = null;
       cart.forEach(function (l) { if (l.slug === slug && l.size === size) hit = l; });
       if (hit) hit.qty++; else cart.push({ slug: slug, size: size, qty: 1 });
-      save('z3:cart', cart); renderCart(); initImages(); setCart(true); toast(t('added')); return;
+      save('z3:cart', cart); renderCart(); initImages(); bumpCart(); setCart(true); toast(t('added')); return;
     }
     if (el.hasAttribute('data-qty')) { var i = +el.getAttribute('data-qty'); cart[i].qty += +el.getAttribute('data-d'); if (cart[i].qty < 1) cart.splice(i, 1); save('z3:cart', cart); renderCart(); initImages(); return; }
     if (el.hasAttribute('data-remove')) { cart.splice(+el.getAttribute('data-remove'), 1); save('z3:cart', cart); renderCart(); return; }
@@ -443,4 +444,140 @@
     }, { threshold: 0.15 });
     document.querySelectorAll('video[data-src]').forEach(function (v) { vio.observe(v); });
   } else document.querySelectorAll('video[data-src]').forEach(function (v) { v.src = v.getAttribute('data-src'); });
+
+  /* =====================================================================
+     Motion — "the cut": reveals open along the Z monogram's diagonal.
+     ===================================================================== */
+  var fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -10% 0px', threshold: 0.08 }) : null;
+  // clip-path counts for IntersectionObserver, so cut-reveals start from a 1px corner sliver
+  // and use a zero-threshold observer that fires as that corner enters the view
+  var ioCut = io ? new IntersectionObserver(function (es) {
+    es.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('is-in'); ioCut.unobserve(en.target); } });
+  }, { rootMargin: '0px 0px -12% 0px', threshold: 0 }) : null;
+  var started = false, queue = [];
+  function obsFor(el) { return el.classList.contains('rv-cut') ? ioCut : io; }
+  function watch(el) { if (!io) { el.classList.add('is-in'); return; } if (started) obsFor(el).observe(el); else queue.push(el); }
+
+  function split(h) {
+    if (h.classList.contains('split') || h.children.length) return;
+    var words = h.textContent.trim().split(/\s+/);
+    h.setAttribute('aria-label', h.textContent.trim());
+    h.innerHTML = words.map(function (w, i) { return '<span class="w" aria-hidden="true"><span class="wi" style="--i:' + i + '">' + esc(w) + '</span></span>'; }).join(' ');
+    h.classList.add('split');
+  }
+  function tag(el, cls, d) { if (el.classList.contains(cls)) return; el.classList.add(cls); if (d) el.style.setProperty('--d', d + 's'); watch(el); }
+
+  function motion(root) {
+    root = root || document;
+    // headings: word-by-word rise
+    root.querySelectorAll('main .h-xs, main .h-sm, main .h-md, main .h-lg').forEach(function (h) { split(h); tag(h, 'rv-h', h.closest('.callout') ? .45 : 0); });
+    root.querySelectorAll('.callout .btn-wrap').forEach(function (b) { watch(b); });
+    // callouts + look media: cut open, media drifts on scroll
+    root.querySelectorAll('.callout').forEach(function (c) { tag(c, 'rv-cut'); c.querySelectorAll('.media').forEach(function (m) { m.classList.add('par'); }); });
+    root.querySelectorAll('.look-media').forEach(function (m) { m.classList.add('par'); tag(m, 'rv-cut'); m.setAttribute('data-cursor', t('cView')); });
+    // other editorial media: cut open, photo settles from a slight zoom
+    root.querySelectorAll('.trio > a .media, .steps .media, .about-cols > .media, .duo .media, .marks figure').forEach(function (m, i) {
+      var sib = m.closest('.trio, .steps, .duo, .marks');
+      var idx = sib ? Array.prototype.indexOf.call(sib.children, m.closest('.trio > a, .steps > figure, .duo > a, .marks > figure')) : 0;
+      m.querySelectorAll('img:not([src$=".png"]), video').forEach(function (x) { x.classList.add('zoom'); });
+      tag(m, 'rv-cut', Math.max(0, idx) * 0.12);
+    });
+    root.querySelectorAll('.trio > a').forEach(function (a) { a.setAttribute('data-cursor', a.getAttribute('href').indexOf('atelier') > -1 ? t('cVisit') : t('cShop')); });
+    root.querySelectorAll('.duo .media').forEach(function (a) { a.setAttribute('data-cursor', t('cView')); });
+    // product tiles: rise in, staggered within their row
+    root.querySelectorAll('.tile').forEach(function (tl) {
+      if (tl.closest('.search-results')) return;
+      var row = tl.parentElement.children, idx = Array.prototype.indexOf.call(row, tl);
+      tl.setAttribute('data-cursor', tl.querySelector('a[href^="product"]') ? t('cView') : t('cVisit'));
+      tag(tl, 'rv-up', Math.min(idx, 6) * 0.07);
+    });
+  }
+  motion(document);
+
+  function start() {
+    started = true;
+    queue.forEach(function (el) { obsFor(el).observe(el); }); queue = [];
+  }
+
+  // first visit to the home page: the Z is drawn, cut along its diagonal, and the page opens
+  var seen = false; try { seen = !!sessionStorage.getItem('z3:cut'); sessionStorage.setItem('z3:cut', '1'); } catch (e) {}
+  if (page === 'home' && !seen && !reduced && io) {
+    document.body.insertAdjacentHTML('afterbegin',
+      '<div class="cut" aria-hidden="true">' +
+        '<div class="cut-half a"><img src="assets/img/monogram.png" alt=""></div>' +
+        '<div class="cut-half b"><img src="assets/img/monogram.png" alt=""></div>' +
+        '<span class="cut-line"></span>' +
+      '</div>');
+    var cut = document.querySelector('.cut'), timers = [], done = false;
+    // the hairline runs from the top-right corner to the bottom-left, along the Z's diagonal
+    var line = cut.querySelector('.cut-line');
+    line.style.width = Math.hypot(innerWidth, innerHeight) + 'px';
+    line.style.setProperty('--a', (180 - Math.atan2(innerHeight, innerWidth) * 180 / Math.PI) + 'deg');
+    document.documentElement.style.overflow = 'hidden';
+    function open() {
+      if (done) return; done = true; timers.forEach(clearTimeout);
+      cut.classList.add('is-mark', 'is-line', 'is-open');
+      document.documentElement.style.overflow = '';
+      setTimeout(start, 150);
+      setTimeout(function () { cut.remove(); }, 1100);
+    }
+    requestAnimationFrame(function () { requestAnimationFrame(function () { cut.classList.add('is-mark'); }); });
+    timers.push(setTimeout(function () { cut.classList.add('is-line'); }, 700));
+    timers.push(setTimeout(open, 1350));
+    cut.addEventListener('click', open);
+    addEventListener('keydown', open, { once: true });
+  } else start();
+
+  // cursor disc that names the action (mouse only)
+  if (fine && !reduced) {
+    document.documentElement.classList.add('has-cursor');
+    document.body.insertAdjacentHTML('beforeend', '<div class="cursor" aria-hidden="true"><i></i></div>');
+    var cur = document.querySelector('.cursor'), label = cur.firstChild, tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    function loop() { x += (tx - x) * 0.22; y += (ty - y) * 0.22; cur.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)'; raf = (Math.abs(tx - x) + Math.abs(ty - y) > 0.3) ? requestAnimationFrame(loop) : 0; }
+    document.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      if (!cur.classList.contains('on')) { x = tx; y = ty; }
+      var host = e.target.closest('[data-cursor]'), onBtn = e.target.closest('.btn, button, select, input');
+      if (host && !onBtn) { label.textContent = host.getAttribute('data-cursor'); cur.classList.add('on'); } else cur.classList.remove('on');
+      if (!raf) raf = requestAnimationFrame(loop);
+    }, { passive: true });
+    document.addEventListener('pointerleave', function () { cur.classList.remove('on'); });
+  }
+
+  // cart: the count answers the add
+  function bumpCart() {
+    if (reduced) return;
+    document.querySelectorAll('.nav-sec [data-cart-count]').forEach(function (n) {
+      if (n.animate) n.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.6)' }, { transform: 'scale(1)' }], { duration: 420, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' });
+    });
+  }
+
+  // tile → product page: the clicked photo morphs into the product's first photo
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('.tile-link[href^="product.html"]');
+    if (!a) return;
+    window.__vtImg = a.closest('.tile').querySelector('.media');
+    try { sessionStorage.setItem('z3:vt', a.getAttribute('href')); } catch (err) {}
+  }, true);
+  // a skipped or aborted transition rejects its promises; that is expected, so swallow them
+  function quiet(vt) { ['ready', 'finished', 'updateCallbackDone'].forEach(function (k) { if (vt[k] && vt[k].catch) vt[k].catch(function () {}); }); }
+  addEventListener('pageswap', function (e) {
+    if (!e.viewTransition) return;
+    quiet(e.viewTransition);
+    if (window.__vtImg) window.__vtImg.style.viewTransitionName = 'piece';
+  });
+  addEventListener('pagereveal', function (e) {
+    if (e.viewTransition) quiet(e.viewTransition);
+    var key = null; try { key = sessionStorage.getItem('z3:vt'); sessionStorage.removeItem('z3:vt'); } catch (err) {}
+    if (!e.viewTransition || !key || page !== 'product') return;
+    var first = document.querySelector('.pdp-gallery .media');
+    if (!first) return;
+    first.style.viewTransitionName = 'piece';
+    function clear() { first.style.viewTransitionName = ''; }
+    // an aborted transition (e.g. a second click mid-flight) rejects; that is fine, just clean up
+    e.viewTransition.finished.then(clear, clear);
+  });
 })();
