@@ -460,3 +460,39 @@ msgstr "Découvrir le caftan Aseman"
 msgid "Discover Mahtab"
 msgstr "Découvrir la cape Mahtab"
 
+msgid "Account"
+msgstr "Compte"
+
+msgid "Sort"
+msgstr "Trier"
+
+msgid "Featured"
+msgstr "En vedette"
+
+msgid "Price, low to high"
+msgstr "Prix croissant"
+
+msgid "Price, high to low"
+msgstr "Prix décroissant"
+
+msgid "Alphabetically, A–Z"
+msgstr "Ordre alphabétique"
+
+msgid "Apply"
+msgstr "Appliquer"
+
+msgid "Remove all"
+msgstr "Tout effacer"
+
+msgid "Category"
+msgstr "Catégorie"
+
+msgid "Photographs from the Paris shoot"
+msgstr "Photographies de la séance à Paris"
+
+msgid "Previous image"
+msgstr "Image précédente"
+
+msgid "Next image"
+msgstr "Image suivante"
+

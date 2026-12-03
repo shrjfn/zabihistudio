@@ -1,15 +1,21 @@
 /* Zabihi Studio — interface behaviour shared by the WordPress theme and the static preview.
+   Behaviour follows the reference site (ossou.com): a closable announcement bar, a dark header
+   with a search line, a full-screen dark menu on phones, a bag drawer and a filter drawer,
+   ‹ › photo arrows on product cards, and a product page whose info and thumbnails stay in place.
    No dependencies; integrates with WooCommerce's jQuery events when jQuery is present. */
 (function () {
   'use strict';
 
   var doc = document;
-  var root = doc.documentElement;
   var body = doc.body;
   var $ = function (sel, ctx) { return (ctx || doc).querySelector(sel); };
   var $$ = function (sel, ctx) { return Array.prototype.slice.call((ctx || doc).querySelectorAll(sel)); };
   var i18n = (window.zabihiData && window.zabihiData.i18n) || {};
   var t = function (key, fallback) { return i18n[key] || fallback; };
+  var session = {
+    get: function (k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { sessionStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  };
 
   /* ---------- Toast ---------- */
   var toastEl;
@@ -27,7 +33,17 @@
     toast._t = setTimeout(function () { toastEl.classList.remove('is-visible'); }, 3200);
   }
 
-  /* ---------- Panels: drawers & search ---------- */
+  /* ---------- Announcement bar: closable for the session ---------- */
+  function initAnnounce() {
+    var bar = $('.announce');
+    if (!bar) return;
+    if (session.get('zabihi:bar')) { bar.hidden = true; return; }
+    var btn = $('.announce__close', bar);
+    if (btn) btn.addEventListener('click', function () { bar.hidden = true; session.set('zabihi:bar', '1'); });
+  }
+
+  /* ---------- Panels: bag & filter drawers, search band, phone menu ---------- */
+  var header = $('.site-header');
   var overlay = $('.overlay');
   var openPanel = null;
   var lastFocus = null;
@@ -40,14 +56,21 @@
   function open(id) {
     var panel = doc.getElementById(id);
     if (!panel) return;
-    if (openPanel && openPanel !== panel) close(true);
+    if (openPanel === panel) { close(); return; } // "Menu" / "Search" toggle
+    if (openPanel) close(true);
     lastFocus = doc.activeElement;
     openPanel = panel;
+    // search and the phone menu hang below the (now dark) header, wherever it sits
+    var hangs = panel.classList.contains('search-panel') || panel.classList.contains('drawer--start');
+    if (hangs && header) {
+      var top = Math.max(0, header.getBoundingClientRect().top);
+      panel.style.setProperty(panel.classList.contains('search-panel') ? '--search-top' : '--menu-top', top + 'px');
+      body.classList.add(panel.classList.contains('search-panel') ? 'is-search' : 'is-menu');
+    }
     panel.classList.add('is-open');
     panel.removeAttribute('aria-hidden');
-    if (overlay && !panel.classList.contains('search-panel')) overlay.classList.add('is-open');
+    if (overlay) overlay.classList.add('is-open');
     body.classList.add('is-locked');
-    if (header) header.classList.remove('is-over');
     $$('[aria-controls="' + id + '"]').forEach(function (b) { b.setAttribute('aria-expanded', 'true'); });
     setTimeout(function () {
       var target = $('[data-autofocus]', panel) || focusables(panel)[0];
@@ -62,8 +85,8 @@
     openPanel.setAttribute('aria-hidden', 'true');
     $$('[aria-controls="' + id + '"]').forEach(function (b) { b.setAttribute('aria-expanded', 'false'); });
     openPanel = null;
+    body.classList.remove('is-search', 'is-menu');
     if (overlay) overlay.classList.remove('is-open');
-    onScroll();
     if (!keepLock) {
       body.classList.remove('is-locked');
       if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
@@ -87,30 +110,15 @@
     if (!openPanel) return;
     if (e.key === 'Escape') { close(); return; }
     if (e.key === 'Tab') {
-      var f = focusables(openPanel);
+      var scope = [openPanel];
+      if (body.classList.contains('is-menu') || body.classList.contains('is-search')) scope.unshift(header);
+      var f = scope.reduce(function (all, el) { return all.concat(focusables(el)); }, []);
       if (!f.length) return;
       var first = f[0], last = f[f.length - 1];
       if (e.shiftKey && doc.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && doc.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
-
-  /* ---------- Header: transparent over the home hero, solid once past it ---------- */
-  var header = $('.site-header');
-  function onScroll() {
-    if (!header) return;
-    var hero = $('.hero');
-    var over = !!hero && window.scrollY < hero.offsetHeight - header.offsetHeight;
-    header.classList.toggle('is-over', over && !openPanel);
-  }
-  window.addEventListener('scroll', onScroll, { passive: true });
-  window.addEventListener('resize', onScroll, { passive: true });
-
-  /* ---------- Home hero: let the caption and photographs settle in ---------- */
-  function initHero() {
-    var hero = $('.hero');
-    if (hero) requestAnimationFrame(function () { hero.classList.add('is-active'); });
-  }
 
   /* ---------- Looping videos (atelier) ----------
      Muted, inline, and only playing while on screen. Each one gets a pause button,
@@ -152,151 +160,70 @@
     });
   }
 
-  /* ---------- Reveal on scroll ----------
-     Items that enter the viewport together (a row of product cards) get a small stagger. */
-  var REVEAL_SEL = '.reveal, #main li.product, #main .promo-tile, div.product > .summary, div.product > .product-details';
-  function initReveal() {
-    var items = $$(REVEAL_SEL);
-    if (!items.length) return;
-    if (!('IntersectionObserver' in window)) { items.forEach(function (n) { n.classList.add('is-in'); }); return; }
-    var io = new IntersectionObserver(function (entries) {
-      var n = 0;
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.style.setProperty('--d', Math.min(n++, 6) * 80 + 'ms');
-        entry.target.classList.add('is-in');
-        io.unobserve(entry.target);
+  /* ---------- Product cards: ‹ › through the photographs (data-images) ---------- */
+  function initCards(ctx) {
+    $$('.product-card__media[data-images]', ctx).forEach(function (media) {
+      if (media._cycle) return;
+      var srcs;
+      try { srcs = JSON.parse(media.getAttribute('data-images')); } catch (e) { return; }
+      if (!srcs || srcs.length < 2) return;
+      media._cycle = true;
+      media.classList.add('has-cycle');
+      var img = $('.product-card__img', media);
+      var bar = doc.createElement('span');
+      bar.className = 'card-progress';
+      bar.style.setProperty('--n', srcs.length);
+      media.appendChild(bar);
+      var i = 0;
+      function show(n) {
+        i = (n + srcs.length) % srcs.length;
+        img.src = srcs[i];
+        bar.style.setProperty('--i', i);
+      }
+      [['prev', -1, t('previous', 'Previous image')], ['next', 1, t('next', 'Next image')]].forEach(function (d) {
+        var b = doc.createElement('button');
+        b.type = 'button';
+        b.className = 'card-nav card-nav--' + d[0];
+        b.setAttribute('aria-label', d[2]);
+        b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); show(i + d[1]); });
+        media.appendChild(b);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    items.forEach(function (n) { io.observe(n); });
-  }
-
-  /* ---------- Loading: fade images in as they arrive ---------- */
-  var FADE_IMG_SEL = '.product-card__media img, .zabihi-gallery__item img, .editorial__grid img, .split__media img, .journal__img img, .band__media img, .process__media img';
-  function initImages(ctx) {
-    $$(FADE_IMG_SEL, ctx).forEach(function (img) {
-      if (!img.complete) img.classList.add('is-pending');
-    });
-  }
-  function onImageSettled(e) {
-    var img = e.target;
-    if (!img.classList || !img.classList.contains('is-pending')) return;
-    img.classList.remove('is-pending');
-    if (e.type === 'load') img.classList.add('is-loaded');
-  }
-  // load/error don't bubble, so listen in the capture phase.
-  doc.addEventListener('load', onImageSettled, true);
-  doc.addEventListener('error', onImageSettled, true);
-
-  /* ---------- Loading: intro curtain (first page of a session) ----------
-     html.is-intro is set by an inline <head> script; see zabihi_intro_flag() in functions.php. */
-  function initIntro(onLift) {
-    if (!root.classList.contains('is-intro')) { onLift(); return; }
-    try { sessionStorage.setItem('zabihi:intro', '1'); } catch (e) { /* private mode */ }
-
-    var el = doc.createElement('div');
-    el.className = 'intro';
-    el.setAttribute('aria-hidden', 'true');
-    var mark = window.zabihiData && window.zabihiData.monogram;
-    // The Z is used as a mask, so it is drawn in the page's ink colour, not the logo's.
-    el.innerHTML = '<span class="intro__mark"' + (mark ? ' style="--mark:url(\'' + mark + '\')"' : '') + '></span>' +
-      '<span class="intro__bar"><span></span></span>';
-    body.appendChild(el);
-    var bar = $('.intro__bar > span', el);
-
-    var MIN = 1500, MAX = 4000, start = Date.now(), finished = false;
-    var pending = $$('#main img').filter(function (img) { return !img.complete && img.loading !== 'lazy'; });
-    var total = pending.length + 1, done = 0; // +1 for the monogram
-
-    function progress() {
-      done++;
-      bar.style.transform = 'scaleX(' + Math.min(1, done / total) + ')';
-      if (done >= total) finish();
-    }
-    pending.forEach(function (img) {
-      img.addEventListener('load', progress, { once: true });
-      img.addEventListener('error', progress, { once: true });
-    });
-
-    // Show the monogram once its image has arrived, so it doesn't appear half-drawn.
-    var markDone = false;
-    function markReady() {
-      if (markDone) return;
-      markDone = true;
-      el.classList.add('is-ready');
-      progress();
-    }
-    if (mark) {
-      var markImg = new Image();
-      markImg.onload = markImg.onerror = markReady;
-      markImg.src = mark;
-      if (markImg.complete) markReady();
-    } else markReady();
-    setTimeout(markReady, 800);
-    setTimeout(finish, MAX);
-
-    function finish() {
-      if (finished) return;
-      finished = true;
-      bar.style.transform = 'scaleX(1)';
-      setTimeout(function () {
-        el.classList.add('is-done');
-        root.classList.remove('is-intro');
-        root.classList.add('is-intro-out');
-        setTimeout(onLift, 300);
-        setTimeout(function () {
-          el.remove();
-          root.classList.remove('is-intro-out');
-        }, 1800);
-      }, Math.max(0, MIN - (Date.now() - start)));
-    }
-  }
-
-  /* ---------- Product grid view toggle ---------- */
-  var VIEW_KEY = 'zabihi:view';
-  function storedView() { try { return localStorage.getItem(VIEW_KEY); } catch (e) { return null; } }
-  function initViewToggle() {
-    var grid = $('#main ul.products[data-view]');
-    var toggle = $('.view-toggle');
-    if (!grid) return;
-    var count = $$('li.product', grid).length;
-    var view = storedView() || (count <= 2 ? 'large' : 'small');
-    applyView(grid, view);
-    if (!toggle) return;
-    toggle.addEventListener('click', function (e) {
-      var b = e.target.closest('button[data-view]');
-      if (!b) return;
-      var v = b.getAttribute('data-view');
-      applyView(grid, v);
-      try { localStorage.setItem(VIEW_KEY, v); } catch (err) { /* private mode */ }
-    });
-  }
-  function applyView(grid, view) {
-    grid.setAttribute('data-view', view);
-    $$('.view-toggle button[data-view]').forEach(function (b) {
-      b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false');
+      // first hover shows the second photograph, as on the reference
+      media.addEventListener('mouseenter', function () { if (i === 0) show(1); }, { once: true });
+      // preload the rest once the card is hovered
+      media.addEventListener('mouseenter', function () { srcs.forEach(function (s) { (new Image()).src = s; }); }, { once: true });
     });
   }
 
-  /* ---------- Product gallery dots (mobile swipe) ---------- */
+  /* ---------- Product gallery: thumbnails (desktop) and "1 / n" (phones) ---------- */
   function initGallery() {
     $$('.zabihi-gallery').forEach(function (gallery) {
       var items = $$('.zabihi-gallery__item', gallery);
       if (items.length < 2) return;
-      var dots = doc.createElement('div');
-      dots.className = 'gallery-dots';
-      dots.setAttribute('aria-hidden', 'true');
-      items.forEach(function () { dots.appendChild(doc.createElement('span')); });
-      gallery.insertAdjacentElement('afterend', dots);
-      var spans = $$('span', dots);
-      spans[0].classList.add('is-current');
+      // thumbnails column, kept in place while the large photographs scroll
+      var thumbs = doc.createElement('div');
+      thumbs.className = 'gallery-thumbs';
+      items.forEach(function (item, n) {
+        var src = $('img', item);
+        if (!src) return;
+        var b = doc.createElement('button');
+        b.type = 'button';
+        b.setAttribute('aria-label', (n + 1) + ' / ' + items.length);
+        b.innerHTML = '<img src="' + (src.currentSrc || src.src) + '" alt="" loading="lazy">';
+        b.addEventListener('click', function () { item.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' }); });
+        thumbs.appendChild(b);
+      });
+      gallery.insertAdjacentElement('afterend', thumbs);
+      // phones: counter under the swipeable photographs
+      var count = doc.createElement('div');
+      count.className = 'gallery-count';
+      count.setAttribute('aria-hidden', 'true');
+      count.textContent = '1 / ' + items.length;
+      gallery.insertAdjacentElement('afterend', count);
       if (!('IntersectionObserver' in window)) return;
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            var idx = items.indexOf(entry.target);
-            spans.forEach(function (s, j) { s.classList.toggle('is-current', j === idx); });
-          }
+          if (entry.isIntersecting) count.textContent = (items.indexOf(entry.target) + 1) + ' / ' + items.length;
         });
       }, { root: gallery, threshold: 0.6 });
       items.forEach(function (n) { io.observe(n); });
@@ -363,17 +290,15 @@
   }
 
   function init() {
-    root.classList.add('js');
-    initImages(doc);
-    onScroll();
+    doc.documentElement.classList.add('js');
+    initAnnounce();
     initVideos();
-    initViewToggle();
+    initCards(doc);
     initGallery();
     enhanceVariations(doc);
-    initIntro(function () { initHero(); initReveal(); }); // play after the curtain lifts, not underneath it
   }
 
-  window.Zabihi = { open: open, close: close, toast: toast, init: init, enhanceVariations: enhanceVariations };
+  window.Zabihi = { open: open, close: close, toast: toast, init: init, initCards: initCards, enhanceVariations: enhanceVariations };
 
   if (doc.readyState === 'loading') doc.addEventListener('DOMContentLoaded', init);
   else init();

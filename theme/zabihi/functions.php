@@ -109,7 +109,7 @@ function zabihi_intro_flag() {
 		"(function(d){var r=d.documentElement;r.classList.add('js');try{if(sessionStorage.getItem('zabihi:intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;r.classList.add('is-intro');setTimeout(function(){if(!d.querySelector('.intro'))r.classList.remove('is-intro')},5000)}catch(e){}})(document);"
 	);
 }
-add_action( 'wp_head', 'zabihi_intro_flag', 0 );
+// The intro curtain of the first design is not used: the reference site has none.
 
 /**
  * Body classes.

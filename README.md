@@ -2,7 +2,7 @@
 
 A new WordPress + WooCommerce theme for [zabihistudio.com](https://zabihistudio.com/):
 
-- **Design (branch `v2`):** follows the reference site [ossou.com](https://ossou.com/): its colours (page `#fbfaf7`, footer `#f7f6f1`, image wells `#f3f3f3`, text `#332518`, buttons and announcement bar `#261c12`), one sans-serif in sentence case, a full-width hero with a small caption, half-photograph / half-page blocks, an Ossou-style product page (info · main photo · thumbnails) and footer (newsletter, link columns, full-width wordmark). The logo colours are not used.
+- **Design (branch `v2`):** follows the reference site [ossou.com](https://ossou.com/) as closely as possible, and nothing from the first design. Ossou's colours (page `#fbfaf7`, footer `#f7f6f1`, image wells `#f3f3f3`, text `#332518`, dark `#261c12`) and its layout and behaviour: a closable announcement bar, a sentence-case header that turns dark for search and the phone menu, a full-width hero with a small caption, half-photograph blocks, a shop with Filter drawer, Sort and a two-column tile, product cards with ‹ › photo arrows, a product page whose info column and thumbnails stay in place, a Dialogues-style journal, and a footer with the wordmark across the width. The logo colours are not used.
 - **Languages:** Persian (default), English, Arabic and French, with full right-to-left support.
 - **Payments:** prepared for selling in France (EUR) and the UAE (AED).
 

@@ -18,13 +18,12 @@ $zabihi_has_wc = class_exists( 'WooCommerce' );
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
 <a class="skip-link screen-reader-text" href="#main"><?php esc_html_e( 'Skip to content', 'zabihi' ); ?></a>
-<div class="announce"><?php esc_html_e( 'Delivery to France and the United Arab Emirates.', 'zabihi' ); ?></div>
+<div class="announce"><?php esc_html_e( 'Delivery to France and the United Arab Emirates.', 'zabihi' ); ?><button class="announce__close" type="button" aria-label="<?php esc_attr_e( 'Close', 'zabihi' ); ?>"></button></div>
 
 <header class="site-header">
 	<div class="site-header__start">
 		<button class="menu-toggle" type="button" data-open="menu-drawer" aria-controls="menu-drawer" aria-expanded="false">
-			<span class="burger" aria-hidden="true"></span>
-			<span class="screen-reader-text"><?php esc_html_e( 'Menu', 'zabihi' ); ?></span>
+			<span class="when-closed"><?php esc_html_e( 'Menu', 'zabihi' ); ?></span><span class="when-open"><?php esc_html_e( 'Close', 'zabihi' ); ?></span>
 		</button>
 		<nav class="header-nav" aria-label="<?php esc_attr_e( 'Primary menu', 'zabihi' ); ?>">
 			<?php
@@ -44,10 +43,9 @@ $zabihi_has_wc = class_exists( 'WooCommerce' );
 		<button class="search-trigger" type="button" data-open="search-panel" aria-controls="search-panel" aria-expanded="false">
 			<span class="label"><?php esc_html_e( 'Search', 'zabihi' ); ?></span><?php echo zabihi_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?>
 		</button>
-		<?php zabihi_language_switcher( 'codes', 'lang-inline' ); ?>
 		<?php if ( $zabihi_has_wc ) : ?>
 			<a class="header-link header-link--account" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>">
-				<?php is_user_logged_in() ? esc_html_e( 'My account', 'zabihi' ) : esc_html_e( 'Log in', 'zabihi' ); ?>
+				<?php esc_html_e( 'Account', 'zabihi' ); ?>
 			</a>
 			<a class="header-link bag-link" href="<?php echo esc_url( wc_get_cart_url() ); ?>" data-open="bag-drawer" aria-controls="bag-drawer" aria-expanded="false">
 				<span class="label"><?php esc_html_e( 'Bag', 'zabihi' ); ?></span><?php echo zabihi_icon( 'bag' ); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?>
@@ -106,6 +104,5 @@ $zabihi_has_wc = class_exists( 'WooCommerce' );
 <?php endif; ?>
 
 <div id="search-panel" class="search-panel" role="dialog" aria-modal="true" aria-label="<?php esc_attr_e( 'Search', 'zabihi' ); ?>" aria-hidden="true">
-	<button class="close-btn search-panel__close" type="button" data-close><span class="screen-reader-text"><?php esc_html_e( 'Close', 'zabihi' ); ?></span></button>
 	<?php get_search_form(); ?>
 </div>

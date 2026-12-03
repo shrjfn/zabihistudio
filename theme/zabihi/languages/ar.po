@@ -460,3 +460,39 @@ msgstr "نقدّم قفطان Aseman"
 msgid "Discover Mahtab"
 msgstr "اكتشف كاب Mahtab"
 
+msgid "Account"
+msgstr "الحساب"
+
+msgid "Sort"
+msgstr "الترتيب"
+
+msgid "Featured"
+msgstr "المميّزة"
+
+msgid "Price, low to high"
+msgstr "السعر، من الأقل إلى الأعلى"
+
+msgid "Price, high to low"
+msgstr "السعر، من الأعلى إلى الأقل"
+
+msgid "Alphabetically, A–Z"
+msgstr "أبجدياً"
+
+msgid "Apply"
+msgstr "تطبيق"
+
+msgid "Remove all"
+msgstr "إزالة الكل"
+
+msgid "Category"
+msgstr "الفئة"
+
+msgid "Photographs from the Paris shoot"
+msgstr "صور من جلسة التصوير في باريس"
+
+msgid "Previous image"
+msgstr "الصورة السابقة"
+
+msgid "Next image"
+msgstr "الصورة التالية"
+

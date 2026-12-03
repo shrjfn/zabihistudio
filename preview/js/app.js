@@ -1,7 +1,7 @@
 /* Static preview of the Zabihi Studio theme.
    Renders the same markup the WordPress theme outputs (header.php, footer.php, WooCommerce loops)
    so theme/zabihi/assets/css/main.css and assets/js/main.js can be reviewed without a server.
-   Layout follows the reference site (ossou.com); photographs and videos are Zabihi's own. */
+   Layout and behaviour follow the reference site (ossou.com); photographs and videos are Zabihi's own. */
 (function () {
   'use strict';
 
@@ -37,20 +37,17 @@
   function t(key) { return (I18N[key] && I18N[key][lang.code]) || key; }
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function L(obj) { return obj[lang.code] || obj.en; }
-  function num(n) { return new Intl.NumberFormat(lang.locale).format(n); }
   function pad(n) { return new Intl.NumberFormat(lang.locale, { minimumIntegerDigits: 2 }).format(n); }
-  function money(p) {
-    return new Intl.NumberFormat(lang.locale, { style: 'currency', currency: currency, maximumFractionDigits: 0 }).format(p.price[currency]);
-  }
+  function fmt(amount) { return new Intl.NumberFormat(lang.locale, { style: 'currency', currency: currency, maximumFractionDigits: 0 }).format(amount); }
+  function money(p) { return fmt(p.price[currency]); }
   function find(slug) { return PRODUCTS.filter(function (p) { return p.slug === slug; })[0]; }
   function sizeLabel(s) { return s === 'One size' ? t('One size') : s; }
 
   window.zabihiData = {
-    monogram: IMG + 'monogram-z.png',
-    i18n: { playVideo: t('Play video'), pauseVideo: t('Pause video') }
+    i18n: { playVideo: t('Play video'), pauseVideo: t('Pause video'), previous: t('Previous image'), next: t('Next image') }
   };
 
-  var ICON_SEARCH = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.2"/></svg>';
+  var ICON_SEARCH = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.4"/></svg>';
 
   /* ---------- Shell ---------- */
   var page = document.body.getAttribute('data-page');
@@ -62,56 +59,58 @@
     { label: 'Atelier', href: 'atelier.html', on: page === 'atelier' }
   ];
 
-  function langLinks(cls) {
+  function langLinks() {
     return LANGS.map(function (l) {
       return '<li><a href="?lang=' + l.code + '" data-lang="' + l.code + '" hreflang="' + l.code + '" lang="' + l.code + '"' +
-        (l.code === lang.code ? ' aria-current="true"' : '') + '>' + (cls === 'codes' ? l.code.toUpperCase() : esc(l.name)) + '</a></li>';
+        (l.code === lang.code ? ' aria-current="true"' : '') + '>' + esc(l.name) + '</a></li>';
     }).join('');
   }
   function curLinks() {
     return CURRENCIES.map(function (c) { return '<li><a href="?cur=' + c + '" data-cur="' + c + '"' + (c === currency ? ' aria-current="true"' : '') + '>' + c + '</a></li>'; }).join('');
   }
+  function closeBtn(extra) { return '<button class="close-btn' + (extra ? ' ' + extra : '') + '" type="button" data-close><span class="screen-reader-text">' + t('Close') + '</span></button>'; }
 
   function header() {
     return '' +
       '<a class="skip-link screen-reader-text" href="#main">' + t('Skip to content') + '</a>' +
-      '<div class="announce">' + t('Delivery to France and the United Arab Emirates.') + '</div>' +
+      '<div class="announce">' + t('Delivery to France and the United Arab Emirates.') +
+        '<button class="announce__close" type="button" aria-label="' + t('Close') + '"></button></div>' +
       '<header class="site-header">' +
         '<div class="site-header__start">' +
-          '<button class="menu-toggle" type="button" data-open="menu-drawer" aria-controls="menu-drawer" aria-expanded="false"><span class="burger" aria-hidden="true"></span><span class="screen-reader-text">' + t('Menu') + '</span></button>' +
+          '<button class="menu-toggle" type="button" data-open="menu-drawer" aria-controls="menu-drawer" aria-expanded="false"><span class="when-closed">' + t('Menu') + '</span><span class="when-open">' + t('Close') + '</span></button>' +
           '<nav class="header-nav" aria-label="' + t('Primary menu') + '"><ul>' +
             NAV.map(function (n) { return '<li><a href="' + n.href + '"' + (n.on ? ' aria-current="page"' : '') + '>' + t(n.label) + '</a></li>'; }).join('') +
           '</ul></nav>' +
         '</div>' +
         '<a class="logo" href="index.html" aria-label="Zabihi Studio">ZABIHI<span class="logo__sub">STUDIO</span></a>' +
         '<div class="site-header__end">' +
-          '<ul class="lang-inline">' + langLinks('codes') + '</ul>' +
           '<button class="search-trigger" type="button" data-open="search-panel" aria-controls="search-panel" aria-expanded="false"><span class="label">' + t('Search') + '</span>' + ICON_SEARCH + '</button>' +
-          '<a class="header-link header-link--account" href="#">' + t('Log in') + '</a>' +
-          '<a class="header-link bag-link" href="#" data-open="bag-drawer" aria-controls="bag-drawer" aria-expanded="false"><span class="label">' + t('Bag') + '</span> <span class="bag-count">0</span></a>' +
+          '<a class="header-link header-link--account" href="#">' + t('Account') + '</a>' +
+          '<a class="header-link bag-link" href="#" data-open="bag-drawer" aria-controls="bag-drawer" aria-expanded="false"><span class="label">' + t('Bag') + '</span> <span class="bag-count"></span></a>' +
         '</div>' +
       '</header>' +
       '<div class="overlay" aria-hidden="true"></div>' +
+      // Phone menu: full screen, dark, under the header (which shows "Close")
       '<aside id="menu-drawer" class="drawer drawer--start" role="dialog" aria-modal="true" aria-label="' + t('Menu') + '" aria-hidden="true">' +
-        '<div class="drawer__head"><span class="ui">' + t('Menu') + '</span><button class="close-btn" type="button" data-close><span class="screen-reader-text">' + t('Close') + '</span></button></div>' +
         '<div class="drawer__body">' +
           '<ul class="menu-list">' +
             NAV.map(function (n) { return '<li><a href="' + n.href + '">' + t(n.label) + '</a></li>'; }).join('') +
             '<li><a href="atelier.html#contact">' + t('Contact') + '</a></li>' +
+            '<li><a href="#">' + t('Account') + '</a></li>' +
           '</ul>' +
-          '<div class="option-group"><span class="option-group__label ui">' + t('Language') + '</span><ul class="option-list">' + langLinks() + '</ul></div>' +
-          '<div class="option-group"><span class="option-group__label ui">' + t('Currency') + '</span><ul class="option-list">' + curLinks() + '</ul></div>' +
+          '<div class="option-group"><span class="option-group__label">' + t('Language') + '</span><ul class="option-list">' + langLinks() + '</ul></div>' +
+          '<div class="option-group"><span class="option-group__label">' + t('Currency') + '</span><ul class="option-list">' + curLinks() + '</ul></div>' +
         '</div>' +
       '</aside>' +
       '<aside id="bag-drawer" class="drawer drawer--end" role="dialog" aria-modal="true" aria-label="' + t('Shopping bag') + '" aria-hidden="true">' +
-        '<div class="drawer__head"><span class="ui">' + t('Shopping bag') + '</span><button class="close-btn" type="button" data-close><span class="screen-reader-text">' + t('Close') + '</span></button></div>' +
+        '<div class="drawer__head"><span>' + t('Shopping bag') + '</span>' + closeBtn() + '</div>' +
         '<div class="drawer__body"><div class="widget_shopping_cart_content"></div></div>' +
       '</aside>' +
+      // Search: a dark band below the dark header
       '<div id="search-panel" class="search-panel" role="dialog" aria-modal="true" aria-label="' + t('Search') + '" aria-hidden="true">' +
-        '<button class="close-btn search-panel__close" type="button" data-close><span class="screen-reader-text">' + t('Close') + '</span></button>' +
         '<form role="search" action="shop.html"><label class="screen-reader-text" for="search-field">' + t('Search') + '</label>' +
-          '<input id="search-field" class="field" type="search" name="s" autocomplete="off" placeholder="' + t('What are you looking for?') + '" data-autofocus></form>' +
-        '<div class="search-panel__results"></div>' +
+          '<input id="search-field" class="field" type="search" name="s" autocomplete="off" placeholder="' + t('Search') + '" data-autofocus>' + ICON_SEARCH + '</form>' +
+        '<ul class="search-results"></ul>' +
       '</div>';
   }
 
@@ -124,7 +123,7 @@
           '<div class="footer-news">' +
             '<h2>' + t('Subscribe for updates') + '</h2>' +
             '<form class="news-form" data-demo-form><label class="screen-reader-text" for="news-email">' + t('Email address') + '</label>' +
-              '<input id="news-email" class="field" type="email" required placeholder="' + t('Email address') + '"><button class="btn" type="submit">' + t('Submit') + '</button></form>' +
+              '<input id="news-email" class="field" type="email" required placeholder="' + t('Email address') + '"><button class="btn" type="submit">' + t('Submit') + ' →</button></form>' +
             '<p class="news-form__done" hidden>' + t('Thank you — you are on the list.') + '</p>' +
             '<p class="news-form__note">' + t('Be the first to see new pieces and private previews.') + '</p>' +
           '</div>' +
@@ -143,11 +142,12 @@
   /* ---------- Product markup (mirrors woocommerce/content-product.php) ---------- */
   function card(p) {
     var url = 'product.html?p=' + p.slug;
+    var srcs = p.images.map(function (n) { return IMG + n + '-sm.jpg'; });
     return '' +
       '<li class="product product-card">' +
-        '<a class="product-card__media" href="' + url + '">' +
-          '<img class="product-card__img" src="' + IMG + p.images[0] + '-sm.jpg" alt="' + esc(L(p.name)) + '" loading="lazy" width="600" height="900">' +
-          (p.images[1] ? '<img class="product-card__img--alt" src="' + IMG + p.images[1] + '-sm.jpg" alt="" loading="lazy" width="600" height="900">' : '') +
+        '<a class="product-card__media" href="' + url + '" data-images=\'' + JSON.stringify(srcs) + '\'>' +
+          '<img class="product-card__img" src="' + srcs[0] + '" alt="' + esc(L(p.name)) + '" loading="lazy" width="600" height="900">' +
+          (srcs[1] ? '<img class="product-card__img--alt" src="' + srcs[1] + '" alt="" loading="lazy" width="600" height="900">' : '') +
         '</a>' +
         '<div class="product-card__info"><div>' +
           '<h2 class="product-card__title"><a href="' + url + '">' + esc(L(p.name)) + '</a></h2>' +
@@ -167,16 +167,16 @@
     return '<span class="cap"><span class="cap__title">' + title + '</span><span class="cap__link">' + link + '</span></span>';
   }
 
-  /* ---------- Shared sections ---------- */
+  /* ---------- Shared content ---------- */
   // Each journal photo was chosen for a reason: the plates and Canova's marble share the
   // kaftans' long lines and drapery; the street and backstage frames place the shoot in Paris.
   var JOURNAL = [
-    { img: 'golestan-06', text: 'Golestan, between takes', href: 'product.html?p=golestan' },
-    { img: 'paris-books', text: 'Fashion plates on a bouquiniste stall by the Seine', pos: '50% 40%' },
-    { img: 'paris-psyche', text: 'Canova’s Psyche at the Louvre — marble that falls like fabric', pos: '45% 50%' },
-    { img: 'paris-street', text: 'A red 2CV, early evening', pos: '50% 60%' },
-    { img: 'paris-backstage', text: 'Behind the scenes at the Louvre', pos: '40% 50%' },
-    { img: 'satin-detail', text: 'Colour study: alstroemeria on ivory satin' }
+    { img: 'golestan-06', title: 'Golestan, between takes', text: 'The Paris Edit', product: 'golestan' },
+    { img: 'paris-books', title: 'Fashion plates on a bouquiniste stall by the Seine', text: 'Paris', pos: '50% 40%' },
+    { img: 'paris-psyche', title: 'Canova’s Psyche at the Louvre — marble that falls like fabric', text: 'Photographed at the Louvre', pos: '45% 50%', product: 'mahtab' },
+    { img: 'paris-street', title: 'A red 2CV, early evening', text: 'Paris', pos: '50% 60%' },
+    { img: 'paris-backstage', title: 'Behind the scenes at the Louvre', text: 'The Paris Edit', pos: '40% 50%', product: 'aseman' },
+    { img: 'satin-detail', title: 'Colour study: alstroemeria on ivory satin', text: 'Made by hand' }
   ];
 
   // Pattern → cut → sew → finish, in the order the photographs and videos were taken in the atelier.
@@ -190,7 +190,7 @@
     return '<ol class="process">' + PROCESS.map(function (s, i) {
       var media = s.video ? video(s.video, t(s.text), s.pos)
         : '<img src="' + IMG + s.img + '-sm.jpg" alt="' + esc(t(s.text)) + '" loading="lazy" width="675" height="900"' + (s.pos ? ' style="--pos:' + s.pos + '"' : '') + '>';
-      return '<li class="reveal"><figure><div class="process__media">' + media + '</div>' +
+      return '<li><figure><div class="process__media">' + media + '</div>' +
         '<figcaption><span class="process__num">' + pad(i + 1) + '</span><strong>' + t(s.label) + '</strong><span class="process__text">' + t(s.text) + '</span></figcaption></figure></li>';
     }).join('') + '</ol>';
   }
@@ -207,7 +207,6 @@
   function pageHome(main) {
     main.innerHTML = '' +
       // Hero: Aseman at the Louvre beside Golestan on the steps — the two new pieces.
-      // The caption sits on the pale stone of the left photograph, as the reference places it on a plain wall.
       '<section class="hero" aria-label="' + esc(t('The Paris Edit')) + '">' +
         '<div class="hero__media">' + img('aseman-02', t('Aseman'), '50% 35%', true) + img('golestan-05', t('Golestan'), '50% 45%') + '</div>' +
         '<a class="cap" href="shop.html"><span class="cap__title">' + t('The Paris Edit') + '</span><span class="cap__link">' + t('Shop new arrivals') + '</span></a>' +
@@ -221,32 +220,68 @@
       '</a>';
   }
 
-  function viewToggle() {
-    return '<div class="view-toggle" role="group" aria-label="' + t('View') + '"><span class="view-toggle__label" aria-hidden="true">' + t('View') + ':</span>' +
-      '<button type="button" data-view="large" aria-pressed="false">' + t('Large') + '</button>' +
-      '<button type="button" data-view="small" aria-pressed="false">' + t('Small') + '</button>' +
-    '</div>';
+  var SORTS = [
+    { key: '', label: 'Featured' },
+    { key: 'price-asc', label: 'Price, low to high' },
+    { key: 'price-desc', label: 'Price, high to low' },
+    { key: 'az', label: 'Alphabetically, A–Z' }
+  ];
+  var SIZES = ['S', 'M', 'L', 'One size'];
+
+  // Filter drawer, as on the reference: accordions, then "Remove all" / "Apply".
+  function filterDrawer(cat, sizes) {
+    function radio(name, value, label, on) { return '<li><label><input type="radio" name="' + name + '" value="' + value + '"' + (on ? ' checked' : '') + '> ' + label + '</label></li>'; }
+    return '<aside id="filter-drawer" class="drawer drawer--end" role="dialog" aria-modal="true" aria-label="' + t('Filter') + '" aria-hidden="true">' +
+      '<form class="filter-form" action="shop.html" style="display:contents">' +
+        '<div class="drawer__head"><span>' + t('Filter') + '</span>' + closeBtn() + '</div>' +
+        '<div class="drawer__body">' +
+          '<details class="facet" open><summary>' + t('Category') + '</summary><ul>' +
+            radio('cat', '', t('All'), !cat) + radio('cat', 'Kaftans', t('Kaftans'), cat === 'Kaftans') + radio('cat', 'Capes', t('Capes'), cat === 'Capes') +
+          '</ul></details>' +
+          '<details class="facet"' + (sizes.length ? ' open' : '') + '><summary>' + t('Size') + '</summary><ul>' +
+            SIZES.map(function (s) { return '<li><label><input type="checkbox" name="size" value="' + s + '"' + (sizes.indexOf(s) > -1 ? ' checked' : '') + '> ' + esc(sizeLabel(s)) + '</label></li>'; }).join('') +
+          '</ul></details>' +
+          (params.get('sort') ? '<input type="hidden" name="sort" value="' + esc(params.get('sort')) + '">' : '') +
+        '</div>' +
+        '<div class="drawer__foot"><a class="btn" href="shop.html">' + t('Remove all') + '</a><button class="btn btn--solid" type="submit">' + t('Apply') + '</button></div>' +
+      '</form>' +
+    '</aside>';
   }
 
   function pageShop(main) {
     var cat = params.get('cat');
+    var sizes = params.getAll('size');
+    var sort = params.get('sort') || '';
     var q = (params.get('s') || '').trim().toLowerCase();
     var list = PRODUCTS.filter(function (p) {
       if (cat && p.cat !== cat) return false;
+      if (sizes.length && !p.sizes.some(function (s) { return sizes.indexOf(s) > -1; })) return false;
       if (q) return Object.keys(p.name).some(function (k) { return p.name[k].toLowerCase().indexOf(q) > -1; });
       return true;
     });
-    var title = q ? t('Search results for “%s”').replace('%s', esc(params.get('s'))) : t(cat || 'Shop all');
-    var filters = [{ label: 'All', href: 'shop.html', on: !cat }, { label: 'Kaftans', href: 'shop.html?cat=Kaftans', on: cat === 'Kaftans' }, { label: 'Capes', href: 'shop.html?cat=Capes', on: cat === 'Capes' }];
-    // Like the reference's in-grid tiles: a product-sized window into the atelier (the sewing video).
-    var promo = '<li class="promo-tile"><a href="atelier.html"><span class="promo-tile__media">' + video('atelier-sew', t('Made by hand')) + '</span>' +
-      '<span class="promo-tile__text"><span class="promo-tile__title">' + t('Made by hand') + '</span><span class="cap__link">' + t('Visit the atelier') + ' →</span></span></a></li>';
+    if (sort === 'price-asc') list.sort(function (a, b) { return a.price[currency] - b.price[currency]; });
+    if (sort === 'price-desc') list.sort(function (a, b) { return b.price[currency] - a.price[currency]; });
+    if (sort === 'az') list.sort(function (a, b) { return L(a.name).localeCompare(L(b.name), lang.locale); });
+    var title = q ? t('Search results for “%s”').replace('%s', esc(params.get('s'))) : t(cat || 'New in');
+    // Two columns wide, like the reference's in-grid tiles: the atelier work table.
+    var promo = '<li class="promo-tile"><a href="atelier.html"><span class="promo-tile__media"><img src="' + IMG + 'atelier-04.jpg" alt="" loading="lazy" width="1280" height="960"></span>' +
+      '<span class="promo-tile__text"><span>' + t('Made by hand') + '</span><span class="promo-tile__link">' + t('Visit the atelier') + ' →</span></span></a></li>';
+    var cards = list.map(card);
+    if (!q && !sizes.length && cards.length) cards.splice(Math.min(2, cards.length), 0, promo);
     main.innerHTML = '' +
-      '<div class="page-head"><h1 class="page-title">' + title + '<span class="count">' + num(list.length) + '</span></h1>' +
-        '<div class="page-tools">' + viewToggle() + '<span class="page-tools__sep" aria-hidden="true">|</span>' +
-          '<ul class="filter-list" aria-label="' + t('Filter') + '"><li aria-hidden="true">' + t('Filter') + ':</li>' + filters.map(function (f) { return '<li><a href="' + f.href + '"' + (f.on ? ' aria-current="true"' : '') + '>' + t(f.label) + '</a></li>'; }).join('') + '</ul>' +
+      '<div class="page-head"><h1 class="page-title">' + title + '</h1>' +
+        '<div class="page-tools">' +
+          '<button type="button" data-open="filter-drawer" aria-controls="filter-drawer" aria-expanded="false">' + t('Filter') + '</button>' +
+          '<span class="page-tools__sep" aria-hidden="true">|</span>' +
+          '<label class="sort"><span>' + t('Sort') + ':</span><select id="sort-select">' + SORTS.map(function (s) { return '<option value="' + s.key + '"' + (s.key === sort ? ' selected' : '') + '>' + t(s.label) + '</option>'; }).join('') + '</select></label>' +
         '</div></div>' +
-      (list.length ? '<ul class="products" data-view="small">' + list.map(card).join('') + (q ? '' : promo) + '</ul>' : '<p class="prose muted">' + t('No products found.') + '</p>');
+      (list.length ? '<ul class="products">' + cards.join('') + '</ul>' : '<p class="prose muted">' + t('No products found.') + '</p>');
+    document.body.insertAdjacentHTML('beforeend', filterDrawer(cat, sizes));
+    document.getElementById('sort-select').addEventListener('change', function (e) {
+      var u = new URL(location.href);
+      if (e.target.value) u.searchParams.set('sort', e.target.value); else u.searchParams.delete('sort');
+      location.href = u.toString();
+    });
   }
 
   function pageProduct(main) {
@@ -258,11 +293,11 @@
         '<div class="zabihi-gallery woocommerce-product-gallery">' + p.images.map(function (n, i) {
           return '<figure class="zabihi-gallery__item"><img src="' + IMG + n + '.jpg" alt="' + esc(L(p.name)) + '"' + (i ? ' loading="lazy"' : ' fetchpriority="high"') + ' width="1333" height="2000"' + (p.pos && p.pos[i] ? ' style="object-position:' + p.pos[i] + '"' : '') + '></figure>';
         }).join('') + '</div>' +
+        // Info column, as on the reference: name, price, swatch, size, button, description, then accordions
         '<div class="summary entry-summary">' +
           '<h1 class="product_title entry-title">' + esc(L(p.name)) + '</h1>' +
           '<p class="price">' + money(p) + '</p>' +
-          '<p class="tax-note">' + t('Taxes included') + '</p>' +
-          '<div class="product-colour"><span class="swatch" style="--swatch:' + p.swatch + '"></span><span>' + esc(L(p.colour)) + '</span></div>' +
+          '<div class="product-colour"><span class="swatch" style="--swatch:' + p.swatch + '" title="' + esc(L(p.colour)) + '"></span><span>' + esc(L(p.colour)) + '</span></div>' +
           '<form class="cart variations_form" data-demo-cart>' +
             '<table class="variations" role="presentation"><tbody><tr><th class="label"><label for="pa_size">' + t('Size') + '</label></th><td class="value">' +
               '<select id="pa_size" name="attribute_pa_size"><option value="">—</option>' + p.sizes.map(function (s) { return '<option value="' + esc(s) + '">' + esc(sizeLabel(s)) + '</option>'; }).join('') + '</select>' +
@@ -270,14 +305,14 @@
             '<p class="form-hint" aria-live="polite"></p>' +
             '<button type="submit" class="single_add_to_cart_button button alt">' + t('Add to bag') + '</button>' +
           '</form>' +
-          '<p>' + esc(L(p.desc)) + '</p>' +
+          '<div class="product-desc"><p>' + esc(L(p.desc)) + '</p><p>' + t('Delivery to France and the United Arab Emirates.') + '</p></div>' +
+          '<div class="product-details">' +
+            '<details><summary>' + t('Composition & care') + '</summary><p>' + esc(L(p.care)) + '</p></details>' +
+            '<details><summary>' + t('Shipping & returns') + '</summary><p>' + t('Delivered to France and the UAE. Shipping costs and duties are shown at checkout. Returns are accepted within 14 days of delivery.') + '</p></details>' +
+            '<details><summary>' + t('Size guide') + '</summary><p>' + t('For orders and sizing questions, contact us on WhatsApp or Instagram.') + '</p></details>' +
+          '</div>' +
         '</div>' +
-        '<div class="product-details">' +
-          '<details><summary>' + t('Composition & care') + '</summary><p>' + esc(L(p.care)) + '</p></details>' +
-          '<details><summary>' + t('Shipping & returns') + '</summary><p>' + t('Delivered to France and the UAE. Shipping costs and duties are shown at checkout. Returns are accepted within 14 days of delivery.') + '</p></details>' +
-          '<details><summary>' + t('Size guide') + '</summary><p>' + t('For orders and sizing questions, contact us on WhatsApp or Instagram.') + '</p></details>' +
-        '</div>' +
-        (others.length ? '<section class="related products"><h2>' + t('You may also like') + '</h2><ul class="products products--row">' + others.map(card).join('') + '</ul></section>' : '') +
+        (others.length ? '<section class="related products"><h2>' + t('You may also like') + '</h2><ul class="products">' + others.map(card).join('') + '</ul></section>' : '') +
       '</div>';
 
     var form = main.querySelector('[data-demo-cart]');
@@ -293,7 +328,7 @@
     });
   }
 
-  // Like the reference's "Our story": a small centred text block, one link, then a full-width photograph.
+  // Like the reference's "About": a small centred text block, one link, then a full-width photograph.
   function pageAtelier(main) {
     main.innerHTML = '' +
       '<section class="story">' +
@@ -303,7 +338,7 @@
         '<a class="text-link" href="shop.html">' + t('Explore the collection') + '</a>' +
       '</section>' +
       // The work table: lilac fabric, the gold scissors, tape measure and camera.
-      '<figure class="story-image reveal"><img src="' + IMG + 'atelier-04.jpg" alt="" loading="lazy" width="1280" height="960"></figure>' +
+      '<figure class="story-image"><img src="' + IMG + 'atelier-04.jpg" alt="" loading="lazy" width="1280" height="960"></figure>' +
       '<section class="process-section" aria-labelledby="process-title">' +
         '<div class="section-head"><h2 id="process-title">' + t('Made by hand') + '</h2></div>' +
         processList() +
@@ -314,20 +349,23 @@
         '<div class="actions"><a class="text-link" href="https://wa.me/989367818770" target="_blank" rel="noopener">WhatsApp</a><a class="text-link" href="https://www.instagram.com/zabihistudio" target="_blank" rel="noopener">Instagram</a></div></section>';
   }
 
-  // Like the reference's journal ("Dialogues"): the Paris notes, then the lookbook.
+  // Like the reference's "Dialogues": a centred title, then one row per note — text top left
+  // (with the piece worn in the photograph, where there is one), the photograph on the other half.
   function pageJournal(main) {
-    var look = ['golestan-05', 'aseman-02', 'mahtab-01', 'golestan-03', 'aseman-03', 'golestan-01', 'mahtab-02', 'golestan-04'];
     main.innerHTML = '' +
-      '<div class="page-head"><h1 class="page-title">' + t('Notes from Paris') + '</h1></div>' +
-      '<ul class="journal-grid">' + JOURNAL.map(function (j, i) {
-        var fig = '<figure><div class="journal__img"><img src="' + IMG + j.img + '-sm.jpg" alt="' + esc(t(j.text)) + '" loading="lazy" width="676" height="900"' + (j.pos ? ' style="--pos:' + j.pos + '"' : '') + '></div>' +
-          '<figcaption><span>' + pad(i + 1) + '</span><span>' + t(j.text) + '</span></figcaption></figure>';
-        return '<li class="reveal">' + (j.href ? '<a href="' + j.href + '">' + fig + '</a>' : fig) + '</li>';
-      }).join('') + '</ul>' +
-      '<section id="lookbook"><div class="section-head"><h2>' + t('The Paris Edit') + '</h2></div>' +
-        '<ul class="journal-grid journal-grid--4">' + look.map(function (n) {
-          return '<li class="reveal"><div class="journal__img"><img src="' + IMG + n + '-sm.jpg" alt="" loading="lazy" width="600" height="900" style="--pos:50% 30%"></div></li>';
-        }).join('') + '</ul></section>';
+      '<div class="journal-intro"><h1 class="caps">' + t('Notes from Paris') + '</h1><p>' + t('Photographs from the Paris shoot') + '</p></div>' +
+      JOURNAL.map(function (j, i) {
+        var p = j.product && find(j.product);
+        return '<article class="entry">' +
+          '<div class="entry__text">' +
+            '<h2 class="caps">' + pad(i + 1) + ' — ' + t(j.text) + '</h2>' +
+            '<p>' + t(j.title) + '</p>' +
+            (p ? '<a class="entry__product" href="product.html?p=' + p.slug + '"><img src="' + IMG + p.images[0] + '-sm.jpg" alt="" loading="lazy" width="600" height="900"><span>' + esc(L(p.name)) + '</span></a>' +
+              '<a href="product.html?p=' + p.slug + '">' + t('Shop the look') + ' →</a>' : '') +
+          '</div>' +
+          '<div class="entry__media"><img src="' + IMG + j.img + '.jpg" alt="' + esc(t(j.title)) + '" loading="lazy" width="1500" height="2000"' + (j.pos ? ' style="--pos:' + j.pos + '"' : '') + '></div>' +
+        '</article>';
+      }).join('');
   }
 
   /* ---------- Bag (mirrors the WooCommerce mini-cart markup) ---------- */
@@ -342,25 +380,26 @@
   function renderBag() {
     var items = bagGet().filter(function (i) { return find(i.slug); });
     var count = items.reduce(function (n, i) { return n + i.qty; }, 0);
-    Array.prototype.forEach.call(document.querySelectorAll('.bag-count'), function (n) { n.textContent = new Intl.NumberFormat(lang.locale).format(count); });
+    Array.prototype.forEach.call(document.querySelectorAll('.bag-count'), function (n) { n.textContent = count ? new Intl.NumberFormat(lang.locale).format(count) : ''; });
     var box = document.querySelector('.widget_shopping_cart_content');
     if (!box) return;
-    if (!items.length) { box.innerHTML = '<p class="woocommerce-mini-cart__empty-message">' + t('Your bag is empty.') + '</p><a class="button" href="shop.html" style="width:100%">' + t('Continue shopping') + '</a>'; return; }
+    // Empty bag: one centred line, as on the reference
+    if (!items.length) { box.innerHTML = '<p class="woocommerce-mini-cart__empty-message">' + t('Your bag is empty.') + ' — <a href="shop.html">' + t('Continue shopping') + '</a></p>'; return; }
     var total = 0;
     box.innerHTML = '<ul class="woocommerce-mini-cart cart_list">' + items.map(function (i, idx) {
       var p = find(i.slug);
       total += p.price[currency] * i.qty;
       return '<li class="woocommerce-mini-cart-item mini_cart_item">' +
         '<a href="#" class="remove" data-remove="' + idx + '" aria-label="' + t('Remove') + '">×</a>' +
-        '<a href="product.html?p=' + p.slug + '"><img src="' + IMG + p.images[0] + '-sm.jpg" alt="" width="84" height="126">' + esc(L(p.name)) + '</a>' +
+        '<a href="product.html?p=' + p.slug + '"><img src="' + IMG + p.images[0] + '-sm.jpg" alt="" width="72" height="96">' + esc(L(p.name)) + '</a>' +
         '<dl class="variation"><dt>' + t('Size') + ': </dt><dd><p>' + esc(sizeLabel(i.size)) + '</p></dd></dl>' +
         '<span class="quantity">' + new Intl.NumberFormat(lang.locale).format(i.qty) + ' × ' + money(p) + '</span>' +
       '</li>';
     }).join('') + '</ul>' +
-    '<div class="drawer__foot" style="margin:24px calc(var(--gutter) * -1) 0">' +
-      '<p class="woocommerce-mini-cart__total total"><strong>' + t('Subtotal') + '</strong> <span>' + new Intl.NumberFormat(lang.locale, { style: 'currency', currency: currency, maximumFractionDigits: 0 }).format(total) + '</span></p>' +
+    '<div style="margin-top:auto;padding-top:24px">' +
+      '<p class="woocommerce-mini-cart__total total"><strong>' + t('Subtotal') + '</strong> <span>' + fmt(total) + '</span></p>' +
       '<p class="bag-note">' + t('Shipping and taxes are calculated at checkout.') + '</p>' +
-      '<p class="woocommerce-mini-cart__buttons buttons"><a href="#" class="button checkout wc-forward" data-demo-checkout>' + t('Checkout') + '</a><a href="#" class="button" data-close>' + t('Continue shopping') + '</a></p>' +
+      '<p class="woocommerce-mini-cart__buttons buttons"><a href="#" class="button checkout wc-forward" data-demo-checkout>' + t('Checkout') + '</a></p>' +
     '</div>';
   }
 
@@ -374,13 +413,16 @@
     if (c) { store('zabihi:cur', c.getAttribute('data-cur')); var u2 = new URL(location.href); u2.searchParams.delete('cur'); e.preventDefault(); location.href = u2.toString(); }
   });
 
-  /* ---------- Live search in the search panel ---------- */
+  /* ---------- Live search: a short list in the dark band ---------- */
+  function searchResults(q) {
+    var hits = q ? PRODUCTS.filter(function (p) { return Object.keys(p.name).some(function (k) { return p.name[k].toLowerCase().indexOf(q) > -1; }); }) : [];
+    return q && !hits.length ? '<li><p>' + t('No products found.') + '</p></li>' : hits.map(function (p) {
+      return '<li><a href="product.html?p=' + p.slug + '"><img src="' + IMG + p.images[0] + '-sm.jpg" alt="" width="40" height="53"><span>' + esc(L(p.name)) + '</span><span>' + money(p) + '</span></a></li>';
+    }).join('');
+  }
   document.addEventListener('input', function (e) {
     if (e.target.id !== 'search-field') return;
-    var q = e.target.value.trim().toLowerCase();
-    var out = document.querySelector('.search-panel__results');
-    var hits = q ? PRODUCTS.filter(function (p) { return Object.keys(p.name).some(function (k) { return p.name[k].toLowerCase().indexOf(q) > -1; }); }) : PRODUCTS;
-    out.innerHTML = hits.length ? '<ul class="products" data-view="small">' + hits.map(card).join('') + '</ul>' : '<p class="muted">' + t('No products found.') + '</p>';
+    document.querySelector('.search-results').innerHTML = searchResults(e.target.value.trim().toLowerCase());
   });
 
   /* ---------- Boot ---------- */
@@ -389,7 +431,4 @@
   ({ home: pageHome, shop: pageShop, product: pageProduct, atelier: pageAtelier, journal: pageJournal }[page] || function () {})(main);
   main.insertAdjacentHTML('afterend', footer());
   renderBag();
-  var results = document.querySelector('.search-panel__results');
-  if (results) results.innerHTML = '<ul class="products" data-view="small">' + PRODUCTS.map(card).join('') + '</ul>';
-  Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (n) { n.textContent = t(n.getAttribute('data-i18n')); });
 })();

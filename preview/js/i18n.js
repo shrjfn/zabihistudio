@@ -749,5 +749,65 @@ window.ZABIHI_I18N = {
   "fa": "دیدن شنل مهتاب",
   "ar": "اكتشف كاب Mahtab",
   "fr": "Découvrir la cape Mahtab"
+ },
+ "Account": {
+  "fa": "حساب",
+  "ar": "الحساب",
+  "fr": "Compte"
+ },
+ "Sort": {
+  "fa": "مرتب‌سازی",
+  "ar": "الترتيب",
+  "fr": "Trier"
+ },
+ "Featured": {
+  "fa": "پیشنهادی",
+  "ar": "المميّزة",
+  "fr": "En vedette"
+ },
+ "Price, low to high": {
+  "fa": "قیمت، کم به زیاد",
+  "ar": "السعر، من الأقل إلى الأعلى",
+  "fr": "Prix croissant"
+ },
+ "Price, high to low": {
+  "fa": "قیمت، زیاد به کم",
+  "ar": "السعر، من الأعلى إلى الأقل",
+  "fr": "Prix décroissant"
+ },
+ "Alphabetically, A–Z": {
+  "fa": "الفبایی",
+  "ar": "أبجدياً",
+  "fr": "Ordre alphabétique"
+ },
+ "Apply": {
+  "fa": "اعمال",
+  "ar": "تطبيق",
+  "fr": "Appliquer"
+ },
+ "Remove all": {
+  "fa": "حذف همه",
+  "ar": "إزالة الكل",
+  "fr": "Tout effacer"
+ },
+ "Category": {
+  "fa": "دسته",
+  "ar": "الفئة",
+  "fr": "Catégorie"
+ },
+ "Photographs from the Paris shoot": {
+  "fa": "عکس‌هایی از عکاسی در پاریس",
+  "ar": "صور من جلسة التصوير في باريس",
+  "fr": "Photographies de la séance à Paris"
+ },
+ "Previous image": {
+  "fa": "تصویر قبلی",
+  "ar": "الصورة السابقة",
+  "fr": "Image précédente"
+ },
+ "Next image": {
+  "fa": "تصویر بعدی",
+  "ar": "الصورة التالية",
+  "fr": "Image suivante"
  }
 };

@@ -22,7 +22,19 @@ $zabihi_alt_id  = $zabihi_gallery ? (int) reset( $zabihi_gallery ) : 0;
 $zabihi_sizes   = '(min-width: 1600px) 20vw, (min-width: 1100px) 25vw, (min-width: 600px) 34vw, 50vw';
 ?>
 <li <?php wc_product_class( 'product-card', $product ); ?>>
-	<a class="product-card__media" href="<?php echo esc_url( $zabihi_link ); ?>">
+	<?php
+	$zabihi_srcs = array_values(
+		array_filter(
+			array_map(
+				function ( $id ) {
+					return wp_get_attachment_image_url( $id, 'woocommerce_single' );
+				},
+				array_merge( array( (int) $product->get_image_id() ), array_map( 'intval', $zabihi_gallery ) )
+			)
+		)
+	);
+	?>
+	<a class="product-card__media" href="<?php echo esc_url( $zabihi_link ); ?>"<?php echo count( $zabihi_srcs ) > 1 ? " data-images='" . esc_attr( wp_json_encode( $zabihi_srcs ) ) . "'" : ''; ?>>
 		<?php if ( ! $product->is_in_stock() ) : ?>
 			<span class="product-card__badge ui"><?php esc_html_e( 'Sold out', 'zabihi' ); ?></span>
 		<?php elseif ( zabihi_is_new_product( $product ) ) : ?>

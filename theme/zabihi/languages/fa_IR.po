@@ -460,3 +460,39 @@ msgstr "معرفی کافتان آسمان"
 msgid "Discover Mahtab"
 msgstr "دیدن شنل مهتاب"
 
+msgid "Account"
+msgstr "حساب"
+
+msgid "Sort"
+msgstr "مرتب‌سازی"
+
+msgid "Featured"
+msgstr "پیشنهادی"
+
+msgid "Price, low to high"
+msgstr "قیمت، کم به زیاد"
+
+msgid "Price, high to low"
+msgstr "قیمت، زیاد به کم"
+
+msgid "Alphabetically, A–Z"
+msgstr "الفبایی"
+
+msgid "Apply"
+msgstr "اعمال"
+
+msgid "Remove all"
+msgstr "حذف همه"
+
+msgid "Category"
+msgstr "دسته"
+
+msgid "Photographs from the Paris shoot"
+msgstr "عکس‌هایی از عکاسی در پاریس"
+
+msgid "Previous image"
+msgstr "تصویر قبلی"
+
+msgid "Next image"
+msgstr "تصویر بعدی"
+

@@ -78,12 +78,11 @@ remove_action( 'woocommerce_before_shop_loop', 'woocommerce_catalog_ordering', 3
 add_action(
 	'woocommerce_before_shop_loop',
 	function () {
-		$total = (int) wc_get_loop_prop( 'total' );
 		echo '<div class="page-head"><h1 class="page-title">';
 		woocommerce_page_title();
-		echo '<span class="count">(' . esc_html( number_format_i18n( $total ) ) . ')</span></h1>';
-		zabihi_view_toggle();
-		echo '</div>';
+		echo '</h1><div class="page-tools"><span>' . esc_html__( 'Sort', 'zabihi' ) . ':</span>';
+		woocommerce_catalog_ordering();
+		echo '</div></div>';
 	},
 	15
 );
@@ -100,15 +99,6 @@ remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_p
 remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_meta', 40 );
 remove_action( 'woocommerce_single_product_summary', 'woocommerce_template_single_sharing', 50 );
 
-add_action(
-	'woocommerce_single_product_summary',
-	function () {
-		if ( wc_prices_include_tax() ) {
-			echo '<p class="tax-note">' . esc_html__( 'Taxes included', 'zabihi' ) . '</p>';
-		}
-	},
-	11
-);
 
 /**
  * Left column on desktop: description, attributes (e.g. Composition, Care) and shipping.
@@ -118,14 +108,12 @@ function zabihi_product_details() {
 	if ( ! $product instanceof WC_Product ) {
 		return;
 	}
-	echo '<div class="product-details">';
-
+	// As on the reference: the description as plain text under the button, then accordions.
 	$description = $product->get_description();
 	if ( $description ) {
-		echo '<section><h2>' . esc_html__( 'Description', 'zabihi' ) . '</h2>';
-		echo wp_kses_post( wpautop( do_shortcode( $description ) ) );
-		echo '</section>';
+		echo '<div class="product-desc">' . wp_kses_post( wpautop( do_shortcode( $description ) ) ) . '</div>';
 	}
+	echo '<div class="product-details">';
 
 	$has_attributes = array_filter(
 		$product->get_attributes(),
@@ -134,18 +122,18 @@ function zabihi_product_details() {
 		}
 	);
 	if ( $has_attributes || $product->has_weight() || $product->has_dimensions() ) {
-		echo '<section><h2>' . esc_html__( 'Composition & care', 'zabihi' ) . '</h2>';
+		echo '<details><summary>' . esc_html__( 'Composition & care', 'zabihi' ) . '</summary><div>';
 		wc_display_product_attributes( $product );
-		echo '</section>';
+		echo '</div></details>';
 	}
 
-	echo '<section id="shipping"><h2>' . esc_html__( 'Shipping & returns', 'zabihi' ) . '</h2><p>' .
+	echo '<details id="shipping"><summary>' . esc_html__( 'Shipping & returns', 'zabihi' ) . '</summary><p>' .
 		esc_html__( 'Delivered to France and the UAE. Shipping costs and duties are shown at checkout. Returns are accepted within 14 days of delivery.', 'zabihi' ) .
-		'</p></section>';
+		'</p></details>';
 
 	echo '</div>';
 }
-add_action( 'woocommerce_after_single_product_summary', 'zabihi_product_details', 5 );
+add_action( 'woocommerce_single_product_summary', 'zabihi_product_details', 45 );
 
 add_filter(
 	'woocommerce_product_single_add_to_cart_text',
@@ -176,7 +164,7 @@ add_filter(
  */
 function zabihi_bag_count() {
 	$count = WC()->cart ? WC()->cart->get_cart_contents_count() : 0;
-	return '<span class="bag-count">' . esc_html( number_format_i18n( $count ) ) . '</span>';
+	return '<span class="bag-count">' . ( $count ? esc_html( number_format_i18n( $count ) ) : '' ) . '</span>'; // empty when 0, as on the reference
 }
 add_filter(
 	'woocommerce_add_to_cart_fragments',
