@@ -37,6 +37,13 @@
   function num(n) { return new Intl.NumberFormat(lang.locale).format(n); }
   function pad(n) { return num(0) + num(n); }
   function money(v) { return new Intl.NumberFormat(lang.locale, { style: 'currency', currency: currency, maximumFractionDigits: 0 }).format(v); }
+  // Persian pages show the price in Toman, with the euro price alongside.
+  function priceOf(p) {
+    if (lang.code === 'fa' && p.price.IRT) return num(p.price.IRT) + ' ' + t('toman') + ' (' + money(p.price.EUR) + ')';
+    return money(p.price[currency]);
+  }
+  // Only product photos get a caption; atelier and Paris photos stand on their own.
+  function isProduct(n) { return ZS.pieces.some(function (p) { return p.images.some(function (im) { return im.n === n; }); }); }
   function piece(slug) { return ZS.pieces.filter(function (p) { return p.slug === slug; })[0]; }
   function img(n, o) {
     o = o || {};
@@ -132,9 +139,11 @@
     var media = o.video ? video(o.video, o.img) : img(o.img, { alt: o.title });
     var attrs = o.href ? ' href="' + o.href + '"' : (o.video ? '' : ' href="' + IMG + o.img + '.jpg" data-zoom="' + o.zoom + '"');
     var tag = o.href || !o.video ? 'a' : 'div';
+    var caption = !o.video && isProduct(o.img);
+    if (!caption && tag === 'a') attrs += ' aria-label="' + esc(o.title) + '"';
     return '<div class="c-card"><' + tag + ' class="c-card__link"' + attrs + '>' +
       '<div class="c-card__media" style="aspect-ratio:' + o.w + '/' + o.h + (o.bg ? ';background-color:' + o.bg : '') + '">' + media + '</div>' +
-      '<h3 class="c-card__title caps">' + esc(o.title) + '</h3></' + tag + '></div>';
+      (caption ? '<h3 class="c-card__title caps">' + esc(o.title) + '</h3>' : '') + '</' + tag + '></div>';
   }
   function journalCards(list) {
     return list.map(function (e) { return { img: e.img, video: e.video, w: e.w, h: e.h, bg: e.bg, href: e.href, title: L(e.title) }; });
@@ -155,9 +164,9 @@
       [{ href: 'journal.html', img: 'golestan-louvre', name: L(ZS.journal[0].title) }, { href: 'piece.html?p=aseman', img: 'aseman-03', name: L(A.short) }]
     ];
     function item(o, k) {
-      return '<a class="c-home__gallery-item" href="' + o.href + '"><div class="c-home__gallery-media-wrap">' +
+      return '<a class="c-home__gallery-item" href="' + o.href + '"' + (o.video || !isProduct(o.img) ? ' aria-label="' + esc(o.name) + '"' : '') + '><div class="c-home__gallery-media-wrap">' +
         (o.video ? video(o.video, o.poster, 'c-home__gallery-media') : img(o.img, { cls: 'c-home__gallery-media', alt: o.name, sizes: '(min-width: 992px) 33vw, 50vw', eager: k === 0 })) +
-        '</div><p class="c-home__gallery-item-name">' + esc(o.name) + '</p></a>';
+        '</div>' + (!o.video && isProduct(o.img) ? '<p class="c-home__gallery-item-name">' + esc(o.name) + '</p>' : '') + '</a>';
     }
     var words = t('strap').split(' ').map(function (w, i) { return '<span class="w"><span style="--i:' + i + '">' + esc(w) + '</span></span>'; }).join(' ');
     main.innerHTML = '' +
@@ -286,7 +295,7 @@
       L(p.colour) + '.',
       L(p.care),
       t('sizes') + ': ' + p.sizes.map(function (s) { return s === 'One size' ? t('oneSize') : s; }).join(', ') + '.',
-      money(p.price[currency]) + ', ' + t('taxes') + '.',
+      priceOf(p) + ', ' + t('taxes') + '.',
       t('shipShort')
     ].join('\n');
     var GRID_ICON = '<svg viewBox="0 0 20 9" aria-hidden="true"><rect x="0" y="0" width="5" height="9"/><rect x="7.5" y="0" width="5" height="9"/><rect x="15" y="0" width="5" height="9"/></svg>';

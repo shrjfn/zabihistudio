@@ -1,5 +1,6 @@
 /* Content for the v4 static site: pieces, journal entries and interface text in four languages.
    Prices, sizes and composition are PLACEHOLDERS: replace them with the real values before launch.
+   IRT = Toman, shown on Persian pages (placeholder amounts at 1 EUR = 100,000 Toman).
    Image names refer to web/assets/img/<name>.jpg (full) and <name>-sm.jpg (900px). */
 window.ZS = window.ZS || {};
 
@@ -8,7 +9,7 @@ ZS.pieces = [
     slug: 'golestan',
     type: 'kaftan',
     color: '#B1C3CE', // hover tint: reference palette, nearest to the turquoise
-    price: { EUR: 480, AED: 1950 },
+    price: { EUR: 480, AED: 1950, IRT: 48000000 },
     sizes: ['S', 'M', 'L'],
     short: { fa: 'گلستان', en: 'Golestan', ar: 'Golestan', fr: 'Golestan' },
     name: { fa: 'کافتان گلستان', en: 'Golestan Kaftan', ar: 'قفطان Golestan', fr: 'Caftan Golestan' },
@@ -38,7 +39,7 @@ ZS.pieces = [
     slug: 'aseman',
     type: 'kaftan',
     color: '#B1BDCA', // hover tint: reference palette, nearest to sky blue
-    price: { EUR: 460, AED: 1850 },
+    price: { EUR: 460, AED: 1850, IRT: 46000000 },
     sizes: ['S', 'M', 'L'],
     short: { fa: 'آسمان', en: 'Aseman', ar: 'Aseman', fr: 'Aseman' },
     name: { fa: 'کافتان آسمان', en: 'Aseman Kaftan', ar: 'قفطان Aseman', fr: 'Caftan Aseman' },
@@ -65,7 +66,7 @@ ZS.pieces = [
     slug: 'mahtab',
     type: 'cape',
     color: '#CEB5AC', // hover tint: reference palette, soft neutral for ivory
-    price: { EUR: 420, AED: 1700 },
+    price: { EUR: 420, AED: 1700, IRT: 42000000 },
     sizes: ['One size'],
     short: { fa: 'مهتاب', en: 'Mahtab', ar: 'Mahtab', fr: 'Mahtab' },
     name: { fa: 'شنل مهتاب', en: 'Mahtab Cape', ar: 'كاب Mahtab', fr: 'Cape Mahtab' },
@@ -168,6 +169,7 @@ ZS.t = {
   description: { en: 'Description', fa: 'توضیحات', ar: 'الوصف', fr: 'Description' },
   oneSize: { en: 'One size', fa: 'فری‌سایز', ar: 'مقاس واحد', fr: 'Taille unique' },
   sizes: { en: 'Sizes', fa: 'سایزها', ar: 'المقاسات', fr: 'Tailles' },
+  toman: { en: 'Toman', fa: 'تومان', ar: 'تومان', fr: 'tomans' },
   taxes: { en: 'taxes included', fa: 'شامل مالیات', ar: 'شامل الضريبة', fr: 'TVA incluse' },
   shipShort: { en: 'Delivered to France and the UAE.', fa: 'ارسال به فرانسه و امارات.', ar: 'التوصيل إلى فرنسا والإمارات.', fr: 'Livraison en France et aux Émirats.' },
   inquiry: { en: 'Hello, I have a question about', fa: 'سلام، درباره‌ی این تکه سؤال دارم:', ar: 'مرحباً، لديّ سؤال عن', fr: 'Bonjour, j’ai une question sur' },
