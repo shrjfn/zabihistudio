@@ -77,6 +77,9 @@ function zabihi_assets() {
 			'i18n'     => array(
 				'playVideo'  => __( 'Play video', 'zabihi' ),
 				'pauseVideo' => __( 'Pause video', 'zabihi' ),
+				'previous'   => __( 'Previous image', 'zabihi' ),
+				'next'       => __( 'Next image', 'zabihi' ),
+				'discover'   => __( 'Discover', 'zabihi' ),
 			),
 		)
 	);

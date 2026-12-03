@@ -160,6 +160,79 @@
     });
   }
 
+
+  /* ---------- Motion: words and letters (CSS does the animating; see "Motion" in main.css) ---------- */
+  // Titles are split into words, each in its own clipping line, so they can climb out one by one.
+  // Persian and Arabic are split by word only, never by letter, so the letters stay joined.
+  function splitWords(el) {
+    if (el.hasAttribute('data-split')) return;
+    var words = el.textContent.trim().split(/\s+/);
+    if (!words[0]) return;
+    el.setAttribute('data-split', '');
+    el.innerHTML = words.map(function (w, i) {
+      var span = doc.createElement('span');
+      span.textContent = w;
+      return '<span class="w"><span style="--i:' + i + '">' + span.innerHTML + '</span></span>';
+    }).join(' ');
+  }
+  // The footer wordmark is Latin: split by letter, timed from the centre outwards.
+  function splitLetters(el) {
+    if (el.hasAttribute('data-letters')) return;
+    var letters = el.textContent.trim().split('');
+    var mid = (letters.length - 1) / 2;
+    el.setAttribute('data-letters', '');
+    el.innerHTML = letters.map(function (c, i) {
+      return '<span class="l"><span style="--i:' + Math.round(Math.abs(i - mid)) + '">' + c + '</span></span>';
+    }).join('');
+  }
+  function initMotion() {
+    $$('.cap__title, .page-title, .journal-intro h1').forEach(splitWords);
+    $$('.footer-wordmark').forEach(splitLetters);
+    var targets = $$('[data-split], .footer-wordmark');
+    function reveal(el) {
+      el.classList.add('is-in');
+      var cap = el.closest('.cap');
+      if (cap) cap.classList.add('is-in');
+    }
+    if (!('IntersectionObserver' in window)) { targets.forEach(reveal); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        reveal(entry.target);
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 });
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- Motion: a "Discover" label that follows the mouse over linked photographs ---------- */
+  function initCursor() {
+    if (reduceMotion || !window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    var SEL = '.hero, .split, .full, .product-card__media, .promo-tile a, .entry__product';
+    var el = doc.createElement('div');
+    el.className = 'cursor';
+    el.setAttribute('aria-hidden', 'true');
+    el.textContent = t('discover', 'Discover');
+    body.appendChild(el);
+    var x = 0, y = 0, tx = 0, ty = 0, raf = 0, on = false;
+    function tick() {
+      // ease towards the pointer, so the label trails it a little
+      x += (tx - x) * 0.2;
+      y += (ty - y) * 0.2;
+      el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+      raf = (on || Math.abs(tx - x) + Math.abs(ty - y) > 0.5) ? requestAnimationFrame(tick) : 0;
+    }
+    doc.addEventListener('pointermove', function (e) {
+      tx = e.clientX; ty = e.clientY;
+      var hit = !openPanel && e.target.closest && e.target.closest(SEL) && !e.target.closest('button, .cap, .card-nav, .video-toggle');
+      if (hit && !on) { if (!raf) { x = tx; y = ty; } }
+      on = !!hit;
+      el.classList.toggle('is-on', on);
+      if (!raf) raf = requestAnimationFrame(tick);
+    }, { passive: true });
+    doc.addEventListener('pointerleave', function () { on = false; el.classList.remove('is-on'); });
+  }
+
   /* ---------- Product cards: ‹ › through the photographs (data-images) ---------- */
   function initCards(ctx) {
     $$('.product-card__media[data-images]', ctx).forEach(function (media) {
@@ -214,6 +287,17 @@
         thumbs.appendChild(b);
       });
       gallery.insertAdjacentElement('afterend', thumbs);
+      if ('IntersectionObserver' in window) {
+        var buttons = $$('button', thumbs);
+        var seen = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var idx = items.indexOf(entry.target);
+            buttons.forEach(function (b, j) { b.setAttribute('aria-current', j === idx ? 'true' : 'false'); });
+          });
+        }, { threshold: 0.55 });
+        items.forEach(function (n) { seen.observe(n); });
+      }
       // phones: counter under the swipeable photographs
       var count = doc.createElement('div');
       count.className = 'gallery-count';
@@ -296,6 +380,8 @@
     initCards(doc);
     initGallery();
     enhanceVariations(doc);
+    initMotion();
+    initCursor();
   }
 
   window.Zabihi = { open: open, close: close, toast: toast, init: init, initCards: initCards, enhanceVariations: enhanceVariations };

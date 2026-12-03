@@ -50,7 +50,7 @@
   function sizeLabel(s) { return s === 'One size' ? t('One size') : s; }
 
   window.zabihiData = {
-    i18n: { playVideo: t('Play video'), pauseVideo: t('Pause video'), previous: t('Previous image'), next: t('Next image') }
+    i18n: { playVideo: t('Play video'), pauseVideo: t('Pause video'), previous: t('Previous image'), next: t('Next image'), discover: t('Discover') }
   };
 
   var ICON_SEARCH = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.4"/></svg>';
