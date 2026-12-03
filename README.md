@@ -34,6 +34,7 @@ The earlier shop design (bag, currency switch, add-to-bag, price boxes) is not u
 | `all.html` | All | Draggable canvas of every image, with zoom out / in |
 
 - Content and interface text: `web/assets/js/content.js`. Layout and behaviour: `web/assets/js/site.js`, `web/assets/css/site.css`.
+- Motion (`web/assets/js/motion.js` + the "Motion layer" in `site.css`): black curtain between pages, letter-by-letter wordmark and headings (word-by-word in Persian/Arabic), clip reveals on photos, scroll-velocity skew, a round "View / Drag / +" cursor, footer photo that follows the pointer, scattered entrance on All, and button fill wipes. All of it is off under `prefers-reduced-motion`.
 - Images in `web/assets/img/` were exported from `images/` with the camera rotation applied (`<name>.jpg` 1800px, `<name>-sm.jpg` 900px). The two `.MOV` clips were converted to H.264 `.mp4` (540×960).
 - Colours are the reference's: `#ffffff` / `#000000`, `#e8e8e8` placeholders, `#ebebeb` buttons, `#878787` secondary text, `#201d1d` footer shade, black loader; hover tints reuse its tint values. No logo colours.
 - Type: Cormorant Garamond stands in for the reference's Garamond Narrow; the sans is Helvetica (Hanken Grotesk as fallback); Noto Naskh Arabic and Vazirmatn for Persian/Arabic.

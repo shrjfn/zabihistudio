@@ -179,6 +179,7 @@ ZS.t = {
   gridLayout: { en: 'Grid layout', fa: 'نمای شبکه‌ای', ar: 'عرض شبكي', fr: 'Vue grille' },
   editorialLayout: { en: 'Editorial layout', fa: 'نمای تک‌ستونی', ar: 'عرض تحريري', fr: 'Vue éditoriale' },
   loadMore: { en: 'Load more', fa: 'بیشتر', ar: 'المزيد', fr: 'Voir plus' },
+  drag: { en: 'Drag', fa: 'بکشید', ar: 'اسحب', fr: 'Glisser' },
   view: { en: 'View', fa: 'دیدن', ar: 'عرض', fr: 'Voir' },
   image: { en: 'image', fa: 'تصویر', ar: 'صورة', fr: 'image' },
   prev: { en: 'Previous', fa: 'قبلی', ar: 'السابق', fr: 'Précédent' },

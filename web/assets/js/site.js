@@ -176,14 +176,16 @@
       '<div class="c-home">' +
         '<h1 class="u-visually-hide">Zabihi Studio — ' + esc(t('tagline')) + '</h1>' +
         '<div class="c-home__logo-row">' +
-          '<svg class="c-home__logo" viewBox="0 0 1000 380" aria-hidden="true"><text x="0" y="168" textLength="1000" lengthAdjust="spacing" font-size="200">ZABIHI</text><text x="0" y="362" textLength="1000" lengthAdjust="spacing" font-size="200">STUDIO</text></svg>' +
+          '<div class="c-home__logo" aria-hidden="true" lang="en" dir="ltr">' + ['ZABIHI', 'STUDIO'].map(function (w, r) {
+            return '<span class="c-home__logo-line" style="--row:' + r + '">' + Array.from(w).map(function (c, k) { return '<span class="ch"><span style="--i:' + k + '">' + c + '</span></span>'; }).join('') + '</span>';
+          }).join('') + '</div>' +
           '<p class="c-home__tagline">' + esc(t('tagline')) + '</p>' +
         '</div>' +
         '<div class="c-home__parallax" data-parallax><div class="c-home__parallax-inner" data-parallax-inner><section class="c-home__gallery" aria-label="' + t('collection') + '">' +
           cols.map(function (c, i) { return '<div class="c-home__gallery-col" data-col="' + (i + 1) + '">' + c.map(function (o, j) { return item(o, i + j); }).join('') + '</div>'; }).join('') +
         '</section></div></div>' +
         '<div class="c-home__strapline t-display" data-split><span class="u-visually-hide">' + esc(t('strap')) + '</span><span aria-hidden="true">' + words + '</span></div>' +
-        '<section class="c-home__news"><h2 class="c-home__news-title t-display">' + t('journal') + '</h2>' +
+        '<section class="c-home__news"><h2 class="c-home__news-title t-display" data-letters>' + t('journal') + '</h2>' +
           '<div class="c-grid3" data-masonry></div>' +
           '<div class="c-home__news-all"><a class="c-btn" href="journal.html">' + t('allEntries') + '</a></div>' +
         '</section>' +
@@ -193,13 +195,13 @@
 
   function pageJournal(main) {
     document.title = t('journal') + ' — Zabihi Studio';
-    main.innerHTML = '<div class="c-page"><h1 class="c-page__title t-display">' + t('journal') + '</h1><div class="c-grid3" data-masonry></div></div>';
+    main.innerHTML = '<div class="c-page"><h1 class="c-page__title t-display" data-letters>' + t('journal') + '</h1><div class="c-grid3" data-masonry></div></div>';
     drawMasonry(main.querySelector('[data-masonry]'), journalCards(ZS.journal));
   }
 
   function pageAtelier(main) {
     document.title = t('atelier') + ' — Zabihi Studio';
-    main.innerHTML = '<div class="c-page"><h1 class="c-page__title c-page__title--end t-display">' + t('atelier') + '</h1><div class="c-grid3" data-masonry></div></div>';
+    main.innerHTML = '<div class="c-page"><h1 class="c-page__title c-page__title--end t-display" data-letters>' + t('atelier') + '</h1><div class="c-grid3" data-masonry></div></div>';
     var zoomList = ZS.atelier.filter(function (a) { return !a.video && !a.href; }).map(function (a) { return a.img; });
     var cards = ZS.atelier.map(function (a) {
       return { img: a.img, video: a.video, w: a.w, h: a.h, href: a.href, zoom: zoomList.indexOf(a.img), title: pad(a.step) + ' — ' + L(a.title) };
@@ -307,7 +309,7 @@
       '<div class="c-artist">' +
         '<div class="c-artist__header">' +
           '<div class="c-artist__header-row">' +
-            '<h1 class="c-artist__name t-display">' + esc(L(p.short)) + '</h1>' +
+            '<h1 class="c-artist__name t-display" data-letters>' + esc(L(p.short)) + '</h1>' +
             '<button type="button" class="c-artist__filter-btn t-display" data-filter-btn aria-expanded="false"><span class="c-artist__count" data-filter-count>(' + pad(count('all')) + ') </span><span data-filter-label>' + t('all') + '</span></button>' +
           '</div>' +
           '<div class="c-artist__filters t-display" data-filters><div class="c-artist__filters-items">' +
@@ -512,9 +514,8 @@
     document.querySelector('[data-menu]').setAttribute('aria-expanded', String(open));
   }
   function go(href) {
-    if (reduced) { location.href = href; return; }
-    root.classList.add('is-changing');
-    setTimeout(function () { location.href = href; }, 380);
+    if (window.ZSMotion) { window.ZSMotion.leave(href); return; }
+    location.href = href;
   }
   document.addEventListener('click', function (e) {
     var x;
@@ -570,6 +571,7 @@
       if (vo) vo.observe(v);
     });
     Array.prototype.forEach.call(scope.querySelectorAll('[data-split]'), function (el) { if (ro) ro.observe(el); else el.classList.add('is-in'); });
+    if (window.ZSMotion) window.ZSMotion.scan(scope);
   }
 
   /* ---------- Scroll motion (home parallax, footer parallax, navbar logo) ---------- */
@@ -636,4 +638,5 @@
   bindFooter();
   scrollMotion();
   intro();
+  if (window.ZSMotion) window.ZSMotion.init({ view: t('view'), zoom: '+', drag: t('drag') });
 })();

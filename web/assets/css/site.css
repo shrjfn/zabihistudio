@@ -146,8 +146,8 @@ html.is-changing .main, html.is-changing .c-footer { opacity: 0; transition: opa
 .c-home { position: relative; padding-top: 1px; }
 .c-home__logo-row { position: absolute; top: 90px; left: 18vw; display: flex; gap: 2vw; align-items: flex-start; }
 :root[dir="rtl"] .c-home__logo-row { left: auto; right: 18vw; }
-.c-home__logo { width: 40vw; flex-shrink: 0; direction: ltr; overflow: visible; }
-.c-home__logo text { font-family: "Cormorant Garamond", serif; font-weight: 500; fill: currentColor; }
+.c-home__logo { width: 40vw; flex-shrink: 0; direction: ltr; font-family: "Cormorant Garamond", serif; font-weight: 500; font-size: 8.4vw; line-height: .9; }
+.c-home__logo-line { display: flex; justify-content: space-between; }
 .c-home__tagline { width: 300px; font-size: 24px; letter-spacing: .01em; line-height: 130%; margin-top: -6px; opacity: 0; transition: opacity 1s .4s; }
 html.is-ready .c-home__tagline { opacity: 1; }
 .c-home__parallax { position: relative; overflow: hidden; width: 100%; margin-top: calc(90px + 30vh); margin-bottom: -22vw; }
@@ -171,7 +171,7 @@ html.is-ready .c-home__tagline { opacity: 1; }
 @media (max-width: 991.98px) {
   .c-home { padding-top: 90px; }
   .c-home__logo-row, :root[dir="rtl"] .c-home__logo-row { position: relative; left: auto; right: auto; top: 0; flex-direction: column; gap: 12px; padding: 0 15px; width: 100%; }
-  .c-home__logo { order: 2; width: 100%; }
+  .c-home__logo { order: 2; width: 100%; font-size: 20vw; }
   .c-home__tagline { order: 1; margin: 0 0 10px; width: 100%; }
   .c-home__parallax { margin: 0 0 30vh; padding-top: 21vw; }
   .c-home__parallax-inner, :root[dir="rtl"] .c-home__parallax-inner { width: 100%; margin: 0; transform: none !important; }
@@ -362,12 +362,101 @@ html.is-ready .c-home__tagline { opacity: 1; }
 .c-footer__logo text { font-family: "Cormorant Garamond", serif; font-weight: 500; fill: currentColor; }
 .c-footer__copyright { display: flex; justify-content: flex-end; align-items: flex-end; font-size: 14px; letter-spacing: .01em; line-height: 150%; font-weight: 500; }
 .c-footer__bg { position: absolute; inset: 0; background: var(--shade); opacity: var(--o, .1); pointer-events: none; z-index: 1; }
-.c-footer__preview { --po: 1.5em; position: absolute; z-index: 1; left: 50%; top: 50%; width: min(22.5vw, 340px); aspect-ratio: 3/4; overflow: hidden; pointer-events: none; opacity: 0; transform: translate(-50%, -50%); clip-path: polygon(var(--po) var(--po), calc(100% - var(--po)) var(--po), calc(100% - var(--po)) calc(100% - var(--po)), var(--po) calc(100% - var(--po))); transition: clip-path 1.2s var(--ease-out), opacity .3s; }
+.c-footer__preview { --po: 1.5em; --rot: 0deg; position: absolute; z-index: 1; left: 50%; top: 50%; width: min(22.5vw, 340px); aspect-ratio: 3/4; overflow: hidden; pointer-events: none; opacity: 0; transform: translate(-50%, -50%) rotate(var(--rot)); clip-path: polygon(var(--po) var(--po), calc(100% - var(--po)) var(--po), calc(100% - var(--po)) calc(100% - var(--po)), var(--po) calc(100% - var(--po))); transition: clip-path 1.2s var(--ease-out), opacity .3s; }
 .c-footer__preview.is-on { opacity: 1; clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); }
 .c-footer__preview img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 991.98px) { .c-footer__preview { display: none; } }
 
+/* =====================================================================
+   Motion layer (html.motion is set by motion.js unless reduced motion is on)
+   ===================================================================== */
+
+/* Curtain between pages: the loader's black panel sweeping up */
+html::after { content: ""; position: fixed; inset: 0; z-index: 9999; background: #000; pointer-events: none; transform: translateY(100%); transition: transform .65s cubic-bezier(.76, 0, .24, 1); }
+html.is-changing::after { transform: translateY(0); }
+html.curtain-cover::after { transform: translateY(0); transition: none; }
+html.curtain-cover.curtain-out::after { transform: translateY(-100%); transition: transform .95s cubic-bezier(.76, 0, .24, 1); }
+html.curtain-reset::after { transition: none !important; }
+html.is-changing .main, html.is-changing .c-footer { opacity: 1; }
+.motion.is-changing .main { transform: translateY(-6vh); transition: transform .65s cubic-bezier(.76, 0, .24, 1); }
+.motion.curtain-cover .main { transform: translateY(8vh); }
+.motion.curtain-out .main { transform: none; transition: transform 1.2s var(--ease-out); }
+
+/* Letters / words that rise out of a mask */
+.ch { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.ch > span { display: inline-block; }
+.motion [data-letters] .ch > span { transform: translateY(110%) rotate(7deg); transform-origin: 0 100%; transition: transform 1.25s var(--ease-out); transition-delay: calc(var(--i) * 45ms + 150ms); }
+.motion [data-letters].is-in .ch > span { transform: none; }
+.motion .c-home__logo .ch > span { transform: translateY(115%) rotate(10deg); transform-origin: 0 100%; transition: transform 1.5s var(--ease-out); transition-delay: calc(var(--i) * 60ms + var(--row) * 160ms + 250ms); }
+.motion.is-ready .c-home__logo .ch > span { transform: none; }
+.motion .c-home__tagline { transform: translateY(14px); transition: opacity 1s 1s, transform 1.4s 1s var(--ease-out); }
+.motion.is-ready .c-home__tagline { transform: none; }
+
+/* Strapline: words tumble up with a skew */
+.motion .c-home__strapline .w > span { transform: translateY(115%) skewY(9deg); transform-origin: 0 100%; transition: transform 1.2s var(--ease-out); transition-delay: calc(var(--i) * 35ms); }
+.motion .c-home__strapline.is-in .w > span { transform: none; }
+
+/* Photos open from a clipped edge while the image settles from a zoom */
+.motion .rv { clip-path: inset(100% 0 0 0); transition: clip-path 1.4s cubic-bezier(.77, 0, .175, 1) var(--d, 0ms); }
+.motion .rv img, .motion .rv video { transform: scale(1.25); transition: transform 2s var(--ease-out) var(--d, 0ms), opacity .5s ease; }
+.motion .rv.is-in { clip-path: inset(0 0 0 0); }
+.motion .rv.is-in img, .motion .rv.is-in video { transform: scale(1); }
+.motion .c-about__strapline.rv, .motion .c-about__introduction.rv { clip-path: none; opacity: 0; transform: translateY(40px); transition: opacity 1.2s ease var(--d, 0ms), transform 1.4s var(--ease-out) var(--d, 0ms); }
+.motion .c-about__introduction.rv { --d: 250ms; }
+.motion .c-about__strapline.rv.is-in, .motion .c-about__introduction.rv.is-in { opacity: 1; transform: none; }
+@media (hover: hover) {
+  .motion .rv.is-in img, .motion .rv.is-in video { transition: transform 1.2s var(--ease-out), opacity .5s ease; }
+  .motion a:hover > .rv.is-in img, .motion a:hover > .rv.is-in video, .motion .c-artist__item-link.rv.is-in:hover img { transform: scale(1.06); }
+}
+
+/* Velocity skew: grids and the collection names lean into fast scrolling */
+.motion .c-grid3, .motion .c-artist__grid { transform: skewY(var(--skew, 0deg)); transform-origin: 50% 0; will-change: transform; }
+.motion .c-artists__heading { transform: skewX(calc(var(--skew, 0deg) * -2.2)); }
+
+/* Collection: the active photo lands with a slight zoom and tilt */
+.motion .c-artists__media img { transform: scale(1.3) rotate(-3deg); transition: transform 1.4s var(--ease-out); }
+.motion .c-artists__item.is-active .c-artists__media img { transform: none; }
+.motion .c-artists__item:not(.is-active) .c-artists__heading { opacity: .9; }
+
+/* Footer: the giant wordmark rises from the bottom edge, the strapline lines slide in */
+.c-footer__footer { overflow: hidden; }
+.motion .c-footer__logo { transform: translateY(105%); transition: transform 1.6s var(--ease-out) .15s; }
+.motion .c-footer.is-in .c-footer__logo { transform: none; }
+.motion .c-footer__strapline p { opacity: 0; transform: translateX(-4vw); transition: opacity 1s ease, transform 1.3s var(--ease-out); }
+:root[dir="rtl"].motion .c-footer__strapline p { transform: translateX(4vw); }
+.motion .c-footer.is-in .c-footer__strapline p { opacity: 1; transform: none; }
+.motion .c-footer.is-in .c-footer__strapline p:nth-child(2) { transition-delay: .1s; }
+.motion .c-footer.is-in .c-footer__strapline p:nth-child(3) { transition-delay: .2s; }
+.motion .c-footer.is-in .c-footer__strapline p:nth-child(4) { transition-delay: .3s; }
+.motion .c-footer__preview { transition: clip-path 1.2s var(--ease-out), opacity .3s, transform 1s var(--ease-out); transform: translate(-50%, -50%) rotate(var(--rot)) scale(.85); }
+.motion .c-footer__preview.is-on { transform: translate(-50%, -50%) rotate(var(--rot)) scale(1); }
+
+/* All canvas: every image flies in from a scattered position */
+.motion .c-all__media { opacity: 0; transform: translate(var(--tx, 0), var(--ty, 0)) rotate(var(--r, 0deg)) scale(.35); transition: transform 1.6s var(--ease-out) var(--d, 0ms), opacity .7s ease var(--d, 0ms); }
+.motion .c-all__media.is-in { opacity: 1; transform: none; }
+.motion .c-all__media.is-settled { transition: transform .6s var(--ease-out), opacity .3s; }
+@media (hover: hover) { .motion .c-all__media.is-settled:hover { transform: scale(1.12) rotate(-1.5deg); z-index: 2; position: relative; } }
+
+/* Zoom viewer: the photo opens from a clip and settles */
+.motion .c-zoom__stage img { clip-path: inset(10% 10% 10% 10%); transform: scale(.94); transition: clip-path 1s cubic-bezier(.77, 0, .175, 1), transform 1.2s var(--ease-out); }
+.motion .c-zoom.is-open .c-zoom__stage img { clip-path: inset(0 0 0 0); transform: none; }
+
+/* Buttons: a black fill wipes up on hover */
+.c-btn { position: relative; overflow: hidden; isolation: isolate; transition: color .45s cubic-bezier(.76, 0, .24, 1); }
+.c-btn::after { content: ""; position: absolute; inset: 0; z-index: -1; background: #000; transform: translateY(101%); transition: transform .55s cubic-bezier(.76, 0, .24, 1); }
+@media (hover: hover) { .c-btn:hover { color: #fff; } .c-btn:hover::after { transform: none; } }
+
+/* Black bottom bar on the piece page springs in */
+.motion .c-artist__nav { transition: bottom .9s cubic-bezier(.34, 1.56, .64, 1), padding .3s ease-out; }
+
+/* Custom cursor: a round label over images */
+.cursor { position: fixed; left: 0; top: 0; z-index: 10001; pointer-events: none; mix-blend-mode: difference; }
+.cursor span { position: absolute; left: 0; top: 0; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; background: #fff; color: #000; display: grid; place-items: center; font-family: var(--sans); font-size: 12px; font-weight: 500; letter-spacing: .02em; transform: scale(0); transition: transform .45s cubic-bezier(.34, 1.56, .64, 1); }
+.cursor.is-on span { transform: scale(1); }
+.motion [data-cursor], .motion .c-all { cursor: none; }
+
 @media (prefers-reduced-motion: reduce) {
+  html::after { display: none; }
   *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
   .c-home__strapline .w > span { transform: none !important; }
 }
