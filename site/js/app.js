@@ -9,7 +9,7 @@
   var IG = 'https://www.instagram.com/zabihistudio';
   var WA = 'https://wa.me/989367818770';
   var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var CUR = I.lang === 'ar' ? 'AED' : 'EUR';
+  var CUR = I.lang === 'fa' ? 'IRT' : I.lang === 'ar' ? 'AED' : 'EUR';
 
   function load(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -18,6 +18,8 @@
   function find(slug) { for (var i = 0; i < P.length; i++) if (P[i].slug === slug) return P[i]; return null; }
   var cart = load('z3:cart', []).filter(function (l) { return find(l.slug); });
   function money(n) {
+    // Persian: toman, written out (Intl has no toman currency)
+    if (CUR === 'IRT') { try { return new Intl.NumberFormat('fa-IR').format(n) + ' تومان'; } catch (e) { return n + ' تومان'; } }
     try { return new Intl.NumberFormat(I.lang === 'fa' ? 'fa-IR' : I.lang === 'ar' ? 'ar-AE' : I.lang === 'fr' ? 'fr-FR' : 'en-GB', { style: 'currency', currency: CUR, minimumFractionDigits: 2 }).format(n); }
     catch (e) { return n + ' ' + CUR; }
   }
@@ -157,7 +159,6 @@
   function teaser(sizes) {
     return '<div class="tile"><div style="position:relative"><div class="media">' + img('atelier-camera', t('teaserName'), sizes || TILE) + '</div>' +
       '<div class="media alt" style="position:absolute;inset:0">' + img('atelier-table', '', sizes || TILE) + '</div><span class="badge">' + t('soon') + '</span></div>' +
-      '<div class="tile-meta"><p class="label">' + t('teaserName') + '</p><p class="body-xs gray">' + t('teaserSub') + '</p></div>' +
       '<a class="tile-link" href="atelier.html"><span class="sr-only">' + t('teaserName') + '</span></a></div>';
   }
   function allTiles(sizes) { return P.map(function (p) { return tile(p, sizes); }).concat([teaser(sizes)]); }
@@ -275,26 +276,26 @@
       spacer + productRow('discover', t('discoverNew'), allTiles(), ['shop.html', t('viewAll')]) +
       spacer +
       '<div class="section-head"><h2 class="h-md">' + t('theMark') + '</h2><p class="wys">' + t('theMarkText') + '</p></div>' +
-      '<div class="marks"><figure><img src="assets/img/monogram.png" alt="Zabihi Studio monogram"><figcaption class="label">' + t('monogram') + '</figcaption></figure>' +
-        '<figure><span class="wm" lang="en">Zabihi Studio</span><figcaption class="label">' + t('wordmark') + '</figcaption></figure></div>' +
+      '<div class="marks"><figure><img src="assets/img/monogram.png" alt="Zabihi Studio monogram"></figure>' +
+        '<figure><span class="wm" lang="en">Zabihi Studio</span></figure></div>' +
       spacer +
       '<div class="duo"><a class="media" href="product.html?p=aseman">' + img('aseman-03', L(find('aseman').name), '50vw') + '</a><a class="media" href="product.html?p=golestan">' + img('golestan-06', L(find('golestan').name), '50vw') + '</a></div>' +
       joinBlock();
   }
 
   function atelier() {
-    function fig(media, title, text) { return '<figure><div class="media">' + media + '</div><figcaption><p class="label">' + title + '</p><p class="body-xs gray">' + text + '</p></figcaption></figure>'; }
+    function fig(media) { return '<figure><div class="media">' + media + '</div></figure>'; }
     var S = '(min-width:1000px) 25vw, 50vw';
     return '<div class="page-intro"><h1 class="h-md">' + t('atelierTitle') + '</h1><p class="wys">' + t('atelierIntro') + '</p></div>' +
       '<div style="height:var(--f-md)"></div>' +
       callout({ hid: 'from', ratioM: '4/5', video: ['atelier-cut', 'atelier-cut-hd', 'atelier-cut'], label: t('step2t'), title: t('fromAtelier'), text: t('fromAtelierText') }) +
       spacer +
       '<div class="section-head"><h2 class="h-md">' + t('howMade') + '</h2><p class="wys">' + t('aboutP2') + '</p></div>' +
-      '<div class="steps">' + fig(img('atelier-pattern', t('step1t'), S), t('step1'), t('step1t')) + fig(img('atelier-table', t('step2t'), S), t('step2'), t('step2t')) +
-        fig(vid('atelier-sew', 'atelier-sew', t('step3t')), t('step3'), t('step3t')) + fig(img('atelier-labels', t('step4t'), S), t('step4'), t('step4t')) + '</div>' +
+      '<div class="steps">' + fig(img('atelier-pattern', t('step1t'), S)) + fig(img('atelier-table', t('step2t'), S)) +
+        fig(vid('atelier-sew', 'atelier-sew', t('step3t'))) + fig(img('atelier-labels', t('step4t'), S)) + '</div>' +
       spacer +
       '<div class="section-head" id="notes"><h2 class="h-md">' + t('parisTitle') + '</h2><p class="wys">' + t('parisText') + '</p></div>' +
-      '<div class="steps">' + fig(img('paris-books', t('note1'), S), t('note1'), '') + fig(img('paris-psyche', t('note2'), S), t('note2'), '') + fig(img('paris-dusk', t('note3'), S), t('note3'), '') + fig(img('satin-flower', t('note4'), S), t('note4'), '') + '</div>' +
+      '<div class="steps">' + fig(img('paris-books', t('note1'), S)) + fig(img('paris-psyche', t('note2'), S)) + fig(img('paris-dusk', t('note3'), S)) + fig(img('satin-flower', t('note4'), S)) + '</div>' +
       spacer +
       '<div class="section-head" id="contact"><h2 class="h-md">' + t('writeUs') + '</h2><div style="display:flex;flex-direction:column;gap:20px"><p class="wys">' + t('ordersText') + '</p><div class="contact-row"><a class="btn" href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-tertiary" href="' + IG + '" target="_blank" rel="noopener">Instagram</a></div></div></div>' +
       joinBlock();

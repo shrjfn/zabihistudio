@@ -1,11 +1,11 @@
-// Catalogue for the v3 preview. Prices, sizes and composition are PLACEHOLDERS —
+// Catalogue for the v3 preview. Prices (EUR, AED and IRT = toman), sizes and composition are PLACEHOLDERS —
 // replace them with the real values before launch (see site/README.md).
 window.Z_PRODUCTS = [
   {
     slug: 'aseman',
     cat: 'kaftans',
     isNew: true,
-    price: { EUR: 460, AED: 1850 },
+    price: { EUR: 460, AED: 1850, IRT: 46000000 },
     images: ['aseman-01', 'aseman-03', 'aseman-02'],
     swatches: ['#bcd3ea', '#f4f1ea'],
     sizes: ['S', 'M', 'L'],
@@ -28,7 +28,7 @@ window.Z_PRODUCTS = [
     slug: 'golestan',
     cat: 'kaftans',
     isNew: true,
-    price: { EUR: 480, AED: 1950 },
+    price: { EUR: 480, AED: 1950, IRT: 48000000 },
     images: ['golestan-01', 'golestan-06', 'golestan-05', 'golestan-02', 'golestan-03', 'golestan-04'],
     swatches: ['#141414', '#2fb0c2', '#d4962a'],
     sizes: ['S', 'M', 'L'],
@@ -51,7 +51,7 @@ window.Z_PRODUCTS = [
     slug: 'mahtab',
     cat: 'capes',
     isNew: false,
-    price: { EUR: 420, AED: 1700 },
+    price: { EUR: 420, AED: 1700, IRT: 42000000 },
     images: ['mahtab-01', 'mahtab-02'],
     swatches: ['#f3efe2', '#cfae6a'],
     sizes: ['one'],

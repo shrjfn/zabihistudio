@@ -21,7 +21,8 @@ v3 copies the reference store's structure and design system as closely as possib
   8. "Join the list" sign-up.
   9. 12-column footer.
 - **Product tile:** 5:7, gray placeholder, the second image shown on hover, a tiny white badge, and the name as a label above the price.
-- **Pages:** `index.html`, `shop.html` (`?cat=new|kaftans|capes`), `product.html?p=aseman|golestan|mahtab`, `about.html` and `atelier.html` (the reference's "Projects"). English is the default; Français, فارسی and العربية are in the language select. Arabic shows prices in AED.
+- **Pages:** `index.html`, `shop.html` (`?cat=new|kaftans|capes`), `product.html?p=aseman|golestan|mahtab`, `about.html` and `atelier.html` (the reference's "Projects"). English is the default; Français, فارسی and العربية are in the language select. Prices show in euros, in tomans (تومان) for Persian, and in AED for Arabic.
+- **Captions:** only product tiles have text under them (name and price). Images that are not products (atelier steps, Paris notes, the lilac-crepe tile, the brand marks) have no caption; their description stays in the alt text.
 
 The reference shows 8 products per row on desktop. With only four tiles, rows show at least 4 per row instead, and switch to 8 automatically once the catalogue grows.
 
@@ -45,8 +46,8 @@ Images were resized, and all EXIF data (including GPS) was stripped. The videos 
 
 ## Placeholders to replace before launch
 
-- **Aseman Kaftan:** its name, price (€460 / AED 1,850) and composition are placeholders.
-- **All products:** prices, sizes and care text are placeholders.
+- **Aseman Kaftan:** its name, price (€460 / AED 1,850 / 46,000,000 tomans) and composition are placeholders.
+- **All products:** prices, including the toman prices, sizes and care text are placeholders. Edit them in `js/data.js` (`price.IRT` is the toman price).
 - **Links:** Shipping, Returns, Size guide, Privacy and Terms point to `#`.
 - **Cart:** the cart is stored in the browser only, and checkout shows a preview notice.
 - **Sign-up form:** it validates the email address but sends nothing.
