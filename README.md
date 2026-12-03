@@ -38,7 +38,7 @@ The earlier shop design (bag, currency switch, add-to-bag, price boxes) is not u
 - Colours are the reference's: `#ffffff` / `#000000`, `#e8e8e8` placeholders, `#ebebeb` buttons, `#878787` secondary text, `#201d1d` footer shade, black loader; hover tints reuse its tint values. No logo colours.
 - Type: Cormorant Garamond stands in for the reference's Garamond Narrow; the sans is Helvetica (Hanken Grotesk as fallback); Noto Naskh Arabic and Vazirmatn for Persian/Arabic.
 - Vercel serves `web/` as is (no build step), see `vercel.json`. Preview locally with `npx serve web`.
-- Prices: Persian pages show the price in Toman with the euro price in brackets; Arabic shows AED; English and French show EUR. Only product photos carry a caption; atelier and Paris photos have none.
+- Prices: Persian pages show the price in Toman with the euro price in brackets; Arabic shows AED; English and French show EUR. Only product photos carry a caption, and it is just the product name; every other photo or video has no caption or description.
 - **Placeholders:** prices (EUR, AED and the Toman amounts, set at 1 EUR = 100,000 Toman), sizes and composition, including all of Aseman's details, are placeholders to replace before launch.
 
 ## View the preview

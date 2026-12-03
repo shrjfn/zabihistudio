@@ -43,7 +43,10 @@
     return money(p.price[currency]);
   }
   // Only product photos get a caption; atelier and Paris photos stand on their own.
-  function isProduct(n) { return ZS.pieces.some(function (p) { return p.images.some(function (im) { return im.n === n; }); }); }
+  function productOf(n) { return ZS.pieces.filter(function (p) { return p.images.some(function (im) { return im.n === n; }); })[0]; }
+  function isProduct(n) { return !!productOf(n); }
+  // Caption under a photo: the product's name, and nothing for any other photo.
+  function captionOf(n, isVideo) { var p = !isVideo && productOf(n); return p ? L(p.short) : ''; }
   function piece(slug) { return ZS.pieces.filter(function (p) { return p.slug === slug; })[0]; }
   function img(n, o) {
     o = o || {};
@@ -139,11 +142,11 @@
     var media = o.video ? video(o.video, o.img) : img(o.img, { alt: o.title });
     var attrs = o.href ? ' href="' + o.href + '"' : (o.video ? '' : ' href="' + IMG + o.img + '.jpg" data-zoom="' + o.zoom + '"');
     var tag = o.href || !o.video ? 'a' : 'div';
-    var caption = !o.video && isProduct(o.img);
+    var caption = captionOf(o.img, o.video);
     if (!caption && tag === 'a') attrs += ' aria-label="' + esc(o.title) + '"';
     return '<div class="c-card"><' + tag + ' class="c-card__link"' + attrs + '>' +
       '<div class="c-card__media" style="aspect-ratio:' + o.w + '/' + o.h + (o.bg ? ';background-color:' + o.bg : '') + '">' + media + '</div>' +
-      (caption ? '<h3 class="c-card__title caps">' + esc(o.title) + '</h3>' : '') + '</' + tag + '></div>';
+      (caption ? '<h3 class="c-card__title caps">' + esc(caption) + '</h3>' : '') + '</' + tag + '></div>';
   }
   function journalCards(list) {
     return list.map(function (e) { return { img: e.img, video: e.video, w: e.w, h: e.h, bg: e.bg, href: e.href, title: L(e.title) }; });
@@ -166,7 +169,7 @@
     function item(o, k) {
       return '<a class="c-home__gallery-item" href="' + o.href + '"' + (o.video || !isProduct(o.img) ? ' aria-label="' + esc(o.name) + '"' : '') + '><div class="c-home__gallery-media-wrap">' +
         (o.video ? video(o.video, o.poster, 'c-home__gallery-media') : img(o.img, { cls: 'c-home__gallery-media', alt: o.name, sizes: '(min-width: 992px) 33vw, 50vw', eager: k === 0 })) +
-        '</div>' + (!o.video && isProduct(o.img) ? '<p class="c-home__gallery-item-name">' + esc(o.name) + '</p>' : '') + '</a>';
+        '</div>' + (captionOf(o.img, o.video) ? '<p class="c-home__gallery-item-name">' + esc(captionOf(o.img, o.video)) + '</p>' : '') + '</a>';
     }
     var words = t('strap').split(' ').map(function (w, i) { return '<span class="w"><span style="--i:' + i + '">' + esc(w) + '</span></span>'; }).join(' ');
     main.innerHTML = '' +
