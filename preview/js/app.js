@@ -346,10 +346,8 @@
       '</section>' +
       // The work table: lilac fabric, the gold scissors, tape measure and camera.
       '<figure class="story-image"><img src="' + IMG + 'atelier-04.jpg" alt="" loading="lazy" width="1280" height="960"></figure>' +
-      '<section class="process-section" aria-labelledby="process-title">' +
-        '<div class="section-head"><h2 id="process-title">' + t('Made by hand') + '</h2></div>' +
-        processList() +
-      '</section>' +
+      // The atelier steps: photographs and videos only, no heading or caption
+      '<section class="process-section" aria-label="' + esc(t('Made by hand')) + '">' + processList() + '</section>' +
       split({ href: 'shop.html', mediaStart: true, media: img('mahtab-01', '', '50% 30%'), title: t('Photographed at the Louvre'), link: t('Shop all') }) +
       '<section class="statement" id="contact"><p>' + t('Write to us') + '</p>' +
         '<p class="muted">' + t('For orders and sizing questions, contact us on WhatsApp or Instagram.') + '</p>' +
@@ -360,7 +358,7 @@
   // (with the piece worn in the photograph, where there is one), the photograph on the other half.
   function pageJournal(main) {
     main.innerHTML = '' +
-      '<div class="journal-intro"><h1 class="caps">' + t('Notes from Paris') + '</h1><p>' + t('Photographs from the Paris shoot') + '</p></div>' +
+      '<div class="journal-intro"><h1 class="caps">' + t('Notes from Paris') + '</h1></div>' +
       (function () {
         var p = find(JOURNAL_PRODUCT.product);
         return '<article class="entry">' +
