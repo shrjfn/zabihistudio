@@ -324,7 +324,7 @@ ul { list-style: none; margin: 0; padding: 0; }
 .steps figcaption { padding: 6px var(--unit) 0; }
 .steps figcaption .label { margin-bottom: 4px; }
 .section-head { display: grid; gap: 12px; padding-inline: var(--unit); margin-bottom: var(--f-md); }
-@media (min-width: 1000px) { .section-head { grid-template-columns: repeat(12, 1fr); gap: var(--unit); align-items: end; } .section-head > :first-child { grid-column: 1 / 7; } .section-head > :last-child { grid-column: 7 / 11; } }
+@media (min-width: 1000px) { .section-head { grid-template-columns: repeat(12, 1fr); gap: var(--unit); align-items: end; } .section-head > :first-child { grid-column: 1 / 7; } .section-head > :last-child { grid-column: 7 / 11; } .section-head > :only-child { grid-column: 1 / -1; } }
 .contact-row { display: flex; gap: var(--g); flex-wrap: wrap; }
 
 /* ---------- cart drawer ---------- */

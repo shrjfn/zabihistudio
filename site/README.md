@@ -22,7 +22,7 @@ v3 copies the reference store's structure and design system as closely as possib
   9. 12-column footer.
 - **Product tile:** 5:7, gray placeholder, the second image shown on hover, a tiny white badge, and the name as a label above the price.
 - **Pages:** `index.html`, `shop.html` (`?cat=new|kaftans|capes`), `product.html?p=aseman|golestan|mahtab`, `about.html` and `atelier.html` (the reference's "Projects"). English is the default; Français, فارسی and العربية are in the language select. Prices show in euros, in tomans (تومان) for Persian, and in AED for Arabic.
-- **Captions:** only product tiles have text under them (name and price). Images that are not products (atelier steps, Paris notes, the lilac-crepe tile, the brand marks) have no caption; their description stays in the alt text.
+- **Text on images:** only products carry text (tile name and price, product page, look-block copy). Images that are not products have no caption, subtitle or description. This covers the atelier steps, Paris notes, lilac-crepe tile, brand marks and the product-page monogram card. The video and photo callouts keep just a title and a button. Descriptions stay in the alt text for screen readers.
 
 The reference shows 8 products per row on desktop. With only four tiles, rows show at least 4 per row instead, and switch to 8 automatically once the catalogue grows.
 

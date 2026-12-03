@@ -158,7 +158,7 @@
   }
   function teaser(sizes) {
     return '<div class="tile"><div style="position:relative"><div class="media">' + img('atelier-camera', t('teaserName'), sizes || TILE) + '</div>' +
-      '<div class="media alt" style="position:absolute;inset:0">' + img('atelier-table', '', sizes || TILE) + '</div><span class="badge">' + t('soon') + '</span></div>' +
+      '<div class="media alt" style="position:absolute;inset:0">' + img('atelier-table', '', sizes || TILE) + '</div></div>' +
       '<a class="tile-link" href="atelier.html"><span class="sr-only">' + t('teaserName') + '</span></a></div>';
   }
   function allTiles(sizes) { return P.map(function (p) { return tile(p, sizes); }).concat([teaser(sizes)]); }
@@ -198,7 +198,7 @@
   /* ---------- pages ---------- */
   function home() {
     var tilesSmall = '(min-width:1000px) 12vw, 50vw';
-    return callout({ h1: 1, hid: 'hero', fullM: 1, video: ['atelier-cut', 'atelier-cut-hd', 'atelier-cut'], label: t('step2t'), title: t('heroTitle'), text: t('heroText'), cta: ['shop.html?cat=new', t('shopAllNew')] }) +
+    return callout({ h1: 1, hid: 'hero', fullM: 1, video: ['atelier-cut', 'atelier-cut-hd', 'atelier-cut'], label: t('step2t'), title: t('heroTitle'), cta: ['shop.html?cat=new', t('shopAllNew')] }) +
       spacer +
       productRow('new', t('newArrivals'), allTiles(), ['shop.html?cat=new', t('shopNew')]) +
       spacer +
@@ -210,11 +210,11 @@
         '<a href="atelier.html"><span class="media">' + img('atelier-table', t('atelier'), '(min-width:700px) 33vw, 100vw') + '</span><span class="btn">' + t('visitAtelier') + '</span></a>' +
       '</div>' +
       spacer +
-      callout({ hid: 'atelier', ratioM: '4/5', video: ['atelier-sew', 'atelier-sew', 'atelier-sew'], label: t('step3t'), title: t('fromAtelier'), text: t('fromAtelierText'), cta: ['atelier.html', t('exploreAtelier')] }) +
+      callout({ hid: 'atelier', ratioM: '4/5', video: ['atelier-sew', 'atelier-sew', 'atelier-sew'], label: t('step3t'), title: t('fromAtelier'), cta: ['atelier.html', t('exploreAtelier')] }) +
       spacer +
       look({ hid: 'look-b', flip: 1, img: 'golestan-05', alt: L(find('golestan').name), href: 'product.html?p=golestan', title: t('lookB'), text: t('lookBText'), tiles: [tile(find('golestan'), tilesSmall), tile(find('mahtab'), tilesSmall)] }) +
       spacer +
-      callout({ hid: 'paris', ratioM: '4/5', img: 'paris-books', pos: '50% 30%', label: t('note1'), title: t('parisTitle'), text: t('parisText'), cta: ['atelier.html#notes', t('readNotes')] }) +
+      callout({ hid: 'paris', ratioM: '4/5', img: 'paris-books', pos: '50% 30%', label: t('note1'), title: t('parisTitle'), cta: ['atelier.html#notes', t('readNotes')] }) +
       joinBlock();
   }
 
@@ -249,7 +249,7 @@
       '<div class="pdp-gallery-wrap"><div class="pdp-gallery" data-gallery>' + p.images.map(function (n, i) {
         return '<div class="media">' + img(n, i ? '' : L(p.name), '(min-width:1000px) 33vw, 100vw', { eager: i < 2 }) + '</div>';
       }).join('') +
-      (p.images.length % 2 ? '<div class="media pdp-note"><img src="assets/img/monogram.png" alt="" loading="lazy"><p class="label">' + t('madeIn') + '</p></div>' : '') +
+      (p.images.length % 2 ? '<div class="media pdp-note"><img src="assets/img/monogram.png" alt="" loading="lazy"></div>' : '') +
       '</div><div class="pdp-count label" data-gallery-count>' + I.num(1) + ' / ' + I.num(p.images.length) + '</div></div>' +
       '<div class="pdp-info">' +
         '<div class="crumbs label"><a href="shop.html">' + t('shop') + '</a><span>/</span><a href="shop.html?cat=' + p.cat + '">' + t(p.cat) + '</a></div>' +
@@ -275,7 +275,7 @@
         '<div class="wys"><p>' + t('aboutP1') + '</p><p>' + t('aboutP2') + '</p><p>' + t('aboutP3') + '</p></div></section>' +
       spacer + productRow('discover', t('discoverNew'), allTiles(), ['shop.html', t('viewAll')]) +
       spacer +
-      '<div class="section-head"><h2 class="h-md">' + t('theMark') + '</h2><p class="wys">' + t('theMarkText') + '</p></div>' +
+      '<div class="section-head"><h2 class="h-md">' + t('theMark') + '</h2></div>' +
       '<div class="marks"><figure><img src="assets/img/monogram.png" alt="Zabihi Studio monogram"></figure>' +
         '<figure><span class="wm" lang="en">Zabihi Studio</span></figure></div>' +
       spacer +
@@ -286,15 +286,15 @@
   function atelier() {
     function fig(media) { return '<figure><div class="media">' + media + '</div></figure>'; }
     var S = '(min-width:1000px) 25vw, 50vw';
-    return '<div class="page-intro"><h1 class="h-md">' + t('atelierTitle') + '</h1><p class="wys">' + t('atelierIntro') + '</p></div>' +
+    return '<div class="page-intro"><h1 class="h-md">' + t('atelierTitle') + '</h1></div>' +
       '<div style="height:var(--f-md)"></div>' +
-      callout({ hid: 'from', ratioM: '4/5', video: ['atelier-cut', 'atelier-cut-hd', 'atelier-cut'], label: t('step2t'), title: t('fromAtelier'), text: t('fromAtelierText') }) +
+      callout({ hid: 'from', ratioM: '4/5', video: ['atelier-cut', 'atelier-cut-hd', 'atelier-cut'], label: t('step2t'), title: t('fromAtelier') }) +
       spacer +
-      '<div class="section-head"><h2 class="h-md">' + t('howMade') + '</h2><p class="wys">' + t('aboutP2') + '</p></div>' +
+      '<div class="section-head"><h2 class="h-md">' + t('howMade') + '</h2></div>' +
       '<div class="steps">' + fig(img('atelier-pattern', t('step1t'), S)) + fig(img('atelier-table', t('step2t'), S)) +
         fig(vid('atelier-sew', 'atelier-sew', t('step3t'))) + fig(img('atelier-labels', t('step4t'), S)) + '</div>' +
       spacer +
-      '<div class="section-head" id="notes"><h2 class="h-md">' + t('parisTitle') + '</h2><p class="wys">' + t('parisText') + '</p></div>' +
+      '<div class="section-head" id="notes"><h2 class="h-md">' + t('parisTitle') + '</h2></div>' +
       '<div class="steps">' + fig(img('paris-books', t('note1'), S)) + fig(img('paris-psyche', t('note2'), S)) + fig(img('paris-dusk', t('note3'), S)) + fig(img('satin-flower', t('note4'), S)) + '</div>' +
       spacer +
       '<div class="section-head" id="contact"><h2 class="h-md">' + t('writeUs') + '</h2><div style="display:flex;flex-direction:column;gap:20px"><p class="wys">' + t('ordersText') + '</p><div class="contact-row"><a class="btn" href="' + WA + '" target="_blank" rel="noopener">WhatsApp</a><a class="btn btn-tertiary" href="' + IG + '" target="_blank" rel="noopener">Instagram</a></div></div></div>' +
