@@ -19,23 +19,26 @@ A new WordPress + WooCommerce theme for [zabihistudio.com](https://zabihistudio.
 
 ## v4 site (`web/`), deployed from this branch
 
-A static, four-language site (Persian default, English, Arabic, French) in an editorial "atelier index" style:
-a staggered parallax gallery, a narrow serif display face, small sans labels with drawn underlines, a collection
-overlay and a full-height footer that tint the page and preview a photo when you hover a piece name.
+A static, four-language site (Persian default, English, Arabic, French) that follows the reference site
+(vivmgmt.com) as closely as possible: its palette, spacing scale, type roles, components and page layouts.
+The earlier shop design (bag, currency switch, add-to-bag, price boxes) is not used here; enquiries go to WhatsApp.
 
-| Page | What it shows |
-|---|---|
-| `index.html` | Wordmark hero, 4-column parallax gallery, strapline, latest journal entries |
-| `collection.html` | The three pieces (Golestan, Aseman, Mahtab) |
-| `piece.html?p=<slug>` | Gallery with Look / Detail filters, lightbox, details, add to bag, WhatsApp inquiry |
-| `atelier.html` | How a piece is made: fabric → pattern → cutting (video) → sewing (video) → worn; the mark; contact |
-| `journal.html` | All journal entries (Paris shoot, atelier, inspiration) |
+| Page | Reference page it follows | What it shows |
+|---|---|---|
+| `index.html` | Home | Wordmark + tagline, 4-column parallax gallery, strapline, latest journal, footer |
+| `collection.html` | Artists | Endless list of piece names; the one in the middle shows its photo |
+| `piece.html?p=<slug>` | Artist profile | Name + "(06) All" filter, masonry gallery with zoom, Instagram / WhatsApp / details, description, black Work · Bio · Contact bar with grid/editorial layouts |
+| `journal.html` | News | Masonry grid of journal entries |
+| `atelier.html` | Production | Right-aligned title, grid of the making-of images and videos |
+| `about.html` | About | Italic strapline, indented introduction, sticky contact column |
+| `all.html` | All | Draggable canvas of every image, with zoom out / in |
 
-- All content and interface text lives in `web/assets/js/content.js`; layout and behaviour in `web/assets/js/site.js` and `web/assets/css/site.css`.
-- Images in `web/assets/img/` were exported from `images/` with the camera rotation applied (`<name>.jpg` 1800px, `<name>-sm.jpg` 900px). The two `.MOV` clips were converted to H.264 `.mp4` (540×960) so they play in every browser.
-- Colours follow the reference site, not the logo: white `#ffffff` / black `#000000`, `#e8e8e8` image placeholders, `#ebebeb` buttons, `#878787` secondary text, `#201d1d` footer shade, black loader, and yellow `#fac43a` only for the Atelier masthead. Hover tints reuse the reference's own tint values (`#B1C3CE`, `#B1BDCA`, `#CEB5AC`, `#D3B6AA`, `#CE8EAC`, `#B4D0A7`).
+- Content and interface text: `web/assets/js/content.js`. Layout and behaviour: `web/assets/js/site.js`, `web/assets/css/site.css`.
+- Images in `web/assets/img/` were exported from `images/` with the camera rotation applied (`<name>.jpg` 1800px, `<name>-sm.jpg` 900px). The two `.MOV` clips were converted to H.264 `.mp4` (540×960).
+- Colours are the reference's: `#ffffff` / `#000000`, `#e8e8e8` placeholders, `#ebebeb` buttons, `#878787` secondary text, `#201d1d` footer shade, black loader; hover tints reuse its tint values. No logo colours.
+- Type: Cormorant Garamond stands in for the reference's Garamond Narrow; the sans is Helvetica (Hanken Grotesk as fallback); Noto Naskh Arabic and Vazirmatn for Persian/Arabic.
 - Vercel serves `web/` as is (no build step), see `vercel.json`. Preview locally with `npx serve web`.
-- **Placeholders:** Aseman's price (€460 / AED 1850), sizes and composition, like the other pieces' prices and care text, are placeholders to replace before launch.
+- **Placeholders:** prices, sizes and composition (including all of Aseman's details) are placeholders to replace before launch.
 
 ## View the preview
 
