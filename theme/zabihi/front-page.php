@@ -101,7 +101,15 @@ if ( function_exists( 'wc_get_products' ) ) {
 				printf( '<img class="home-hero__fill" src="%s" alt="" aria-hidden="true">', esc_url( preg_replace( '/(-xl)?\.jpg$/', '-sm.jpg', $zabihi_hero['src'] ) ) );
 			}
 			?>
-			<?php $zabihi_photo( $zabihi_hero, true, '100vw' ); ?>
+			<?php if ( empty( $zabihi_hero['image'] ) && ! empty( $zabihi_hero['crop'] ) ) : ?>
+				<picture>
+					<source media="(min-aspect-ratio: 1/1)" sizes="max(100vw, 200vh)" srcset="<?php echo esc_url( $zabihi_hero['crop'] . '-wide-sm.jpg' ); ?> 1600w, <?php echo esc_url( $zabihi_hero['crop'] . '-wide.jpg' ); ?> 3200w">
+					<source media="(min-aspect-ratio: 3/5)" srcset="<?php echo esc_url( $zabihi_hero['crop'] . '.jpg' ); ?>">
+					<?php $zabihi_photo( $zabihi_hero, true, '100vw' ); ?>
+				</picture>
+			<?php else : ?>
+				<?php $zabihi_photo( $zabihi_hero, true, '100vw' ); ?>
+			<?php endif; ?>
 		</a>
 	<?php endif; ?>
 

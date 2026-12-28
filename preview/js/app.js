@@ -147,7 +147,7 @@
   // Mirrors front-page.php / zabihi_get_slides(): the first entry is the full-width hero,
   // then: first split, the two-up, second split, the three-up.
   var HOME = [
-    { title: 'Mahtab', href: 'product.html?p=mahtab', img: 'mahtab-03', pos: '50% 30%' },
+    { title: 'Mahtab', href: 'product.html?p=mahtab', img: 'mahtab-03', crop: 'mahtab-hero', pos: '25% 30%' },
     { title: 'Golestan', slug: 'golestan', caption: true, href: 'product.html?p=golestan', img: 'golestan-07', pos: '30% 50%' }, // category, name and Discover instead of a line
     { title: 'Aseman', slug: 'aseman', caption: true, href: 'product.html?p=aseman', img: 'aseman-05', pos: '50% 50%' }
   ];
@@ -156,9 +156,11 @@
     var hero = HOME[0];
     main.innerHTML = '' +
       '<a class="home-hero" href="' + hero.href + '" aria-label="' + esc(t(hero.title)) + '">' +
-        // landscape screens: the untouched photo in the middle, its sides extended (AI) to 16:9
+        // landscape: close crop (head to hem), sides extended (AI) to 2:1; tablets: the same crop of the photo itself;
+        // phones: the full-height photo, so both hands stay in frame
         '<picture>' +
-          '<source media="(min-aspect-ratio: 1/1)" sizes="max(100vw, 175vh)" srcset="' + IMG + hero.img + '-wide-sm.jpg 1600w, ' + IMG + hero.img + '-wide.jpg 2880w">' +
+          '<source media="(min-aspect-ratio: 1/1)" sizes="max(100vw, 200vh)" srcset="' + IMG + hero.crop + '-wide-sm.jpg 1600w, ' + IMG + hero.crop + '-wide.jpg 3200w">' +
+          '<source media="(min-aspect-ratio: 3/5)" srcset="' + IMG + hero.crop + '.jpg">' +
           '<img src="' + IMG + hero.img + '.jpg" srcset="' + IMG + hero.img + '.jpg 2133w, ' + IMG + hero.img + '-xl.jpg 3000w" sizes="100vw" style="--pos:' + hero.pos + '" alt="' + esc(t(hero.title)) + '" width="1333" height="2000" fetchpriority="high">' +
         '</picture>' +
       '</a>' +

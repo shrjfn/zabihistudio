@@ -192,7 +192,8 @@ function zabihi_get_slides() {
 			'cta'   => '',
 			'link'  => $link( 'ZS-MAHTAB' ),
 			'src'   => $img . 'mahtab-03-xl.jpg',
-			'pos'   => '50% 30%',
+			'crop'  => $img . 'mahtab-hero', // Close crop: .jpg (tablets), -wide.jpg and -wide-sm.jpg (landscape).
+			'pos'   => '25% 30%',
 		),
 		array(
 			'title' => __( 'Golestan', 'zabihi' ),

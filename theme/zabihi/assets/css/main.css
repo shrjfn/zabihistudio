@@ -331,11 +331,11 @@ body.is-search .overlay { background: transparent; }
   position: relative; width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 40%);
   transition: transform 2.4s var(--ease-out);
 }
-/* Landscape screens get a 16:9 version of the hero (the untouched photo, sides extended);
-   portrait screens get the photo itself. No blurred copy at the sides. */
+/* Landscape screens get a 2:1 close crop of the hero, head to hem (the photo, sides extended);
+   tablets the same crop of the photo itself; phones the full-height photo. No blurred copy at the sides. */
 .home-hero picture { display: block; height: 100%; }
 .home-hero__fill { display: none; }
-@media (min-aspect-ratio: 1/1) { .home-hero img { object-position: 50% 80%; } }
+@media (min-aspect-ratio: 1/1) { .home-hero img { object-position: 50% 80%; } .home-hero picture img { object-position: 50% 30%; } }
 /* One space for everything below the hero: sides, gaps between columns, and above/between rows. */
 :root { --home-pad: clamp(16px, 3.6vw, 56px); }
 .home-split, .home-duo, .home-quad__grid { padding-inline: var(--home-pad); }
