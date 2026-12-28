@@ -47,7 +47,15 @@
   window.zabihiData = { i18n: { goToSlide: t('Go to slide %s'), slides: t('Menu') } };
 
   var ICON_SEARCH = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.2"/></svg>';
+  var ICON_ACCOUNT = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4.5 21c.6-4.2 3.6-6.5 7.5-6.5s6.9 2.3 7.5 6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
   var ICON_BAG = '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 13H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>';
+
+  /* ---------- Demo account: only a "logged in" flag for this tab; what is typed is never kept ---------- */
+  function isLoggedIn() { try { return sessionStorage.getItem('zabihi:demo-account') === '1'; } catch (e) { return false; } }
+  function setLoggedIn(on) {
+    try { if (on) sessionStorage.setItem('zabihi:demo-account', '1'); else sessionStorage.removeItem('zabihi:demo-account'); } catch (e) { /* private mode */ }
+    location.href = 'account.html';
+  }
 
   /* ---------- Shell ---------- */
   function langLinks(cls) {
@@ -78,7 +86,7 @@
         '</div>' +
         '<div class="site-header__end">' +
           '<button class="search-trigger" type="button" data-open="search-panel" aria-controls="search-panel" aria-expanded="false"><span class="label">' + t('Search') + '</span>' + ICON_SEARCH + '</button>' +
-          '<a class="header-link header-link--account" href="#">' + t('Log in') + '</a>' +
+          '<a class="header-link header-link--account" href="account.html" aria-label="' + t(isLoggedIn() ? 'My account' : 'Log in') + '"><span class="label">' + t(isLoggedIn() ? 'My account' : 'Log in') + '</span>' + ICON_ACCOUNT + '</a>' +
           '<a class="header-link bag-link" href="#" data-open="bag-drawer" aria-controls="bag-drawer" aria-expanded="false"><span class="label">' + t('Bag') + '</span>' + ICON_BAG + ' <span class="bag-count">0</span></a>' +
         '</div>' +
       '</header>' +
@@ -93,6 +101,10 @@
             '<li><a href="contact.html">' + t('About us') + '</a></li>' +
             '<li><a href="contact.html">' + t('Contact') + '</a></li>' +
           '</ul>' +
+          '<div class="option-group"><span class="option-group__label ui">' + t('My account') + '</span><ul class="option-list">' +
+            (isLoggedIn() ?
+              '<li><a href="account.html">' + t('Orders') + '</a></li><li><a href="#" data-demo-logout>' + t('Log out') + '</a></li>' :
+              '<li><a href="account.html">' + t('Log in') + '</a></li><li><a href="account.html?view=register">' + t('Create account') + '</a></li>') + '</ul></div>' +
           '<div class="option-group"><span class="option-group__label ui">' + t('Language') + '</span><ul class="option-list">' + langLinks() + '</ul></div>' +
           '<div class="option-group"><span class="option-group__label ui">' + t('Currency') + '</span><ul class="option-list">' + curLinks() + '</ul></div>' +
         '</div>' +
@@ -147,7 +159,7 @@
   // Mirrors front-page.php / zabihi_get_slides(): the first entry is the full-width hero,
   // then: first split, the two-up, second split, the three-up.
   var HOME = [
-    { title: 'Mahtab', href: 'product.html?p=mahtab', img: 'mahtab-03', crop: 'mahtab-hero', pos: '25% 30%' },
+    { title: 'Mahtab', href: 'product.html?p=mahtab', cutout: 'mahtab-figure' },
     { title: 'Golestan', slug: 'golestan', caption: true, href: 'product.html?p=golestan', img: 'golestan-07', pos: '30% 50%' }, // category, name and Discover instead of a line
     { title: 'Aseman', slug: 'aseman', caption: true, href: 'product.html?p=aseman', img: 'aseman-05', pos: '50% 50%' }
   ];
@@ -155,14 +167,10 @@
   function pageHome(main) {
     var hero = HOME[0];
     main.innerHTML = '' +
-      '<a class="home-hero" href="' + hero.href + '" aria-label="' + esc(t(hero.title)) + '">' +
-        // landscape: close crop (head to hem), sides extended (AI) to 2:1; tablets: the same crop of the photo itself;
-        // phones: the full-height photo, so both hands stay in frame
-        '<picture>' +
-          '<source media="(min-aspect-ratio: 1/1)" sizes="max(100vw, 200vh)" srcset="' + IMG + hero.crop + '-wide-sm.jpg 1600w, ' + IMG + hero.crop + '-wide.jpg 3200w">' +
-          '<source media="(min-aspect-ratio: 3/5)" srcset="' + IMG + hero.crop + '.jpg">' +
-          '<img src="' + IMG + hero.img + '.jpg" srcset="' + IMG + hero.img + '.jpg 2133w, ' + IMG + hero.img + '-xl.jpg 3000w" sizes="100vw" style="--pos:' + hero.pos + '" alt="' + esc(t(hero.title)) + '" width="1333" height="2000" fetchpriority="high">' +
-        '</picture>' +
+      // a still figure against a moving sky (hero-sky.js; without it the sky stands still too)
+      '<a class="home-hero home-hero--sky" href="' + hero.href + '" aria-label="' + esc(t(hero.title)) + '">' +
+        '<span class="home-hero__sky" aria-hidden="true"></span>' +
+        '<img class="home-hero__figure" src="' + IMG + hero.cutout + '.webp" srcset="' + IMG + hero.cutout + '-sm.webp 880w, ' + IMG + hero.cutout + '.webp 1759w" sizes="min(100vw, 52vh)" alt="' + esc(t(hero.title)) + '" width="1759" height="2991" fetchpriority="high">' +
       '</a>' +
       homeSplit(HOME[1], 0) + homeDuo() + homeSplit(HOME[2], 1) + homeQuad();
   }
@@ -289,6 +297,61 @@
         '<div class="statement__actions"><a class="btn btn--solid" href="https://wa.me/989367818770" target="_blank" rel="noopener">WhatsApp</a> <a class="btn" href="https://www.instagram.com/zabihistudio" target="_blank" rel="noopener">Instagram</a></div></section>';
   }
 
+  /* ---------- Account (mirrors woocommerce/myaccount/form-login.php; account.js runs the tabs) ---------- */
+  function pageAccount(main) {
+    document.title = t(isLoggedIn() ? 'My account' : 'Log in') + ' — Zabihi Studio';
+    document.body.classList.toggle('logged-in', isLoggedIn());
+    if (isLoggedIn()) {
+      main.innerHTML = '<article class="page-wide"><h1 class="page-title">' + t('My account') + '</h1><div class="woocommerce">' +
+        '<nav class="woocommerce-MyAccount-navigation" aria-label="' + t('My account') + '"><ul>' +
+          '<li class="is-active"><a href="account.html" aria-current="page">' + t('Orders') + '</a></li>' +
+          '<li><a href="#" data-demo-account>' + t('Addresses') + '</a></li>' +
+          '<li><a href="#" data-demo-account>' + t('Account details') + '</a></li>' +
+          '<li><a href="#" data-demo-logout>' + t('Log out') + '</a></li>' +
+        '</ul></nav>' +
+        '<div class="woocommerce-MyAccount-content"><p>' + t('You have no orders yet.') + '</p><a class="button" href="shop.html">' + t('Continue shopping') + '</a></div>' +
+      '</div></article>';
+      return;
+    }
+    var reg = params.get('view') === 'register';
+    function field(id, label, type, autocomplete) {
+      var input = '<input type="' + type + '" class="input-text" id="' + id + '" autocomplete="' + autocomplete + '" autocapitalize="none" spellcheck="false" dir="ltr" required>';
+      if (type === 'password') input = '<span class="password-input">' + input + '<button type="button" class="show-password-input" aria-label="' + t('Show password') + '" aria-pressed="false"></button></span>';
+      return '<p class="form-row"><label for="' + id + '">' + t(label) + '</label>' + input + '</p>';
+    }
+    main.innerHTML = '<article class="page-wide page-auth"><h1 class="screen-reader-text">' + t('My account') + '</h1><div class="woocommerce"><div class="auth">' +
+      '<div class="auth__panel">' +
+        '<div class="auth__tabs">' +
+          '<a href="account.html" data-auth="login"' + (reg ? '' : ' aria-current="true"') + '>' + t('Log in') + '</a>' +
+          '<a href="account.html?view=register" data-auth="register"' + (reg ? ' aria-current="true"' : '') + '>' + t('Create account') + '</a>' +
+        '</div>' +
+        '<div id="auth-login"' + (reg ? ' hidden' : '') + '><form class="login" data-demo-auth>' +
+          field('username', 'Email or username', 'text', 'off') + field('password', 'Password', 'password', 'off') +
+          '<div class="auth__row"><label class="woocommerce-form-login__rememberme"><input type="checkbox"> <span>' + t('Remember me') + '</span></label>' +
+            '<a href="#" data-demo-account>' + t('Forgot your password?') + '</a></div>' +
+          '<button type="submit" class="button alt">' + t('Log in') + '</button></form></div>' +
+        '<div id="auth-register"' + (reg ? '' : ' hidden') + '><form class="register" data-demo-auth>' +
+          '<p class="auth__intro">' + t('Follow your orders and check out faster.') + '</p>' +
+          field('reg_email', 'Email address', 'email', 'off') + field('reg_password', 'Password', 'password', 'off') +
+          '<button type="submit" class="button alt">' + t('Create account') + '</button></form></div>' +
+      '</div>' +
+      '<div class="auth__media" aria-hidden="true"><img src="' + IMG + 'golestan-04.jpg" alt="" width="1333" height="2000"></div>' +
+    '</div></div></article>';
+
+    main.addEventListener('submit', function (e) {
+      if (!e.target.closest('[data-demo-auth]')) return;
+      e.preventDefault();
+      setLoggedIn(true);
+    });
+    main.addEventListener('click', function (e) { // WooCommerce's own script does this in WordPress
+      var eye = e.target.closest('.show-password-input');
+      if (!eye) return;
+      var on = eye.classList.toggle('display-password');
+      eye.setAttribute('aria-pressed', on ? 'true' : 'false');
+      eye.previousElementSibling.type = on ? 'text' : 'password';
+    });
+  }
+
   /* ---------- Bag (mirrors the WooCommerce mini-cart markup) ---------- */
   function bagGet() { try { return JSON.parse(store('zabihi:bag') || '[]'); } catch (e) { return []; } }
   function bagSet(items) { store('zabihi:bag', JSON.stringify(items)); renderBag(); }
@@ -327,6 +390,8 @@
     var rm = e.target.closest('[data-remove]');
     if (rm) { e.preventDefault(); var items = bagGet(); items.splice(+rm.getAttribute('data-remove'), 1); bagSet(items); return; }
     if (e.target.closest('[data-demo-checkout]')) { e.preventDefault(); window.Zabihi && window.Zabihi.toast(t('Demo preview — in WordPress this button opens the secure WooCommerce checkout.')); return; }
+    if (e.target.closest('[data-demo-logout]')) { e.preventDefault(); setLoggedIn(false); return; }
+    if (e.target.closest('[data-demo-account]')) { e.preventDefault(); window.Zabihi && window.Zabihi.toast(t('Demo preview — nothing you type here is sent or saved. Real accounts work on the WordPress site.')); return; }
     var l = e.target.closest('[data-lang]');
     if (l) { store('zabihi:lang', l.getAttribute('data-lang')); var u = new URL(location.href); u.searchParams.delete('lang'); e.preventDefault(); location.href = u.toString(); return; }
     var c = e.target.closest('[data-cur]');
@@ -347,7 +412,7 @@
   var page = document.body.getAttribute('data-page');
   document.body.insertAdjacentHTML('afterbegin', header());
   var main = document.getElementById('main');
-  ({ home: pageHome, shop: pageShop, product: pageProduct, contact: pageContact }[page] || function () {})(main);
+  ({ home: pageHome, shop: pageShop, product: pageProduct, contact: pageContact, account: pageAccount }[page] || function () {})(main);
   main.insertAdjacentHTML('afterend', footer());
   renderBag();
   Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (n) { n.textContent = t(n.getAttribute('data-i18n')); });

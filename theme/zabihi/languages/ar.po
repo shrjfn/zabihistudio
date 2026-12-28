@@ -28,6 +28,57 @@ msgstr "تسجيل الدخول"
 msgid "My account"
 msgstr "حسابي"
 
+msgid "Create account"
+msgstr "إنشاء حساب"
+
+msgid "Log out"
+msgstr "تسجيل الخروج"
+
+msgid "Email or username"
+msgstr "البريد الإلكتروني أو اسم المستخدم"
+
+msgid "Email address"
+msgstr "البريد الإلكتروني"
+
+msgid "Username"
+msgstr "اسم المستخدم"
+
+msgid "Password"
+msgstr "كلمة المرور"
+
+msgid "Remember me"
+msgstr "تذكّرني"
+
+msgid "Forgot your password?"
+msgstr "هل نسيت كلمة المرور؟"
+
+msgid "Follow your orders and check out faster."
+msgstr "متابعة الطلبات وإتمام الشراء بسرعة أكبر."
+
+msgid "A link to set a password will be sent to your email address."
+msgstr "سيُرسل رابط تعيين كلمة المرور إلى بريدك الإلكتروني."
+
+msgid "Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our %s."
+msgstr "ستُستخدم بياناتك الشخصية لدعم تجربتك في هذا الموقع، ولإدارة الوصول إلى حسابك، ولأغراض أخرى موضحة في %s."
+
+msgid "Orders"
+msgstr "الطلبات"
+
+msgid "Addresses"
+msgstr "العناوين"
+
+msgid "Account details"
+msgstr "بيانات الحساب"
+
+msgid "You have no orders yet."
+msgstr "لا توجد طلبات بعد."
+
+msgid "Show password"
+msgstr "إظهار كلمة المرور"
+
+msgid "Demo preview — nothing you type here is sent or saved. Real accounts work on the WordPress site."
+msgstr "معاينة تجريبية — لا يُرسل ما تكتبه هنا ولا يُحفظ. الحسابات الحقيقية تعمل في موقع ووردبريس."
+
 msgid "Bag"
 msgstr "الحقيبة"
 

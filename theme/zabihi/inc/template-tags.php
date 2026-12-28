@@ -10,12 +10,13 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Inline SVG icons (decorative).
  *
- * @param string $name search|bag.
+ * @param string $name search|account|bag.
  * @return string
  */
 function zabihi_icon( $name ) {
 	$icons = array(
 		'search' => '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.2"/></svg>',
+		'account' => '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M4.5 21c.6-4.2 3.6-6.5 7.5-6.5s6.9 2.3 7.5 6.5" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>',
 		'bag'    => '<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 8h14l-1 13H6L5 8Z" fill="none" stroke="currentColor" stroke-width="1.2"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>',
 	);
 	return isset( $icons[ $name ] ) ? $icons[ $name ] : '';
@@ -92,4 +93,13 @@ function zabihi_view_toggle() {
  */
 function zabihi_is_shop_utility_page() {
 	return function_exists( 'is_cart' ) && ( is_cart() || is_checkout() || is_account_page() );
+}
+
+/**
+ * Whether the current page shows the log-in / create-account forms (woocommerce/myaccount/form-login.php).
+ *
+ * @return bool
+ */
+function zabihi_is_auth_page() {
+	return function_exists( 'is_account_page' ) && is_account_page() && ! is_user_logged_in() && ! is_lost_password_page();
 }

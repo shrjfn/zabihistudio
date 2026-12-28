@@ -187,6 +187,56 @@ add_filter(
 	}
 );
 
+/* ---------- Accounts: log in and create account (woocommerce/myaccount/form-login.php) ---------- */
+/**
+ * Switch on "create account" with a password the customer chooses; WooCommerce ships with both off.
+ * Runs once, so the shop can still change it in WooCommerce → Settings → Accounts & Privacy.
+ */
+function zabihi_enable_registration() {
+	if ( get_option( 'zabihi_registration_set' ) ) {
+		return;
+	}
+	update_option( 'woocommerce_enable_myaccount_registration', 'yes' );
+	update_option( 'woocommerce_registration_generate_password', 'no' );
+	update_option( 'zabihi_registration_set', '1' );
+}
+add_action( 'init', 'zabihi_enable_registration' );
+
+/* The privacy line under "create account" can stay in English on a translated site. Translate WooCommerce's
+   default wording; a text written in the settings is left as it is. */
+add_filter(
+	'woocommerce_get_privacy_policy_text',
+	function ( $text, $type ) {
+		$default = 'Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our %s.';
+		if ( 'registration' === $type && sprintf( $default, '[privacy_policy]' ) === trim( $text ) ) {
+			/* translators: %s: link to the privacy policy */
+			return sprintf( __( 'Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our %s.', 'zabihi' ), '[privacy_policy]' );
+		}
+		return $text;
+	},
+	10,
+	2
+);
+
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		if ( ! zabihi_is_auth_page() ) {
+			return;
+		}
+		wp_enqueue_script(
+			'zabihi-account',
+			ZABIHI_URI . '/assets/js/account.js',
+			array(),
+			ZABIHI_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
+);
+
 /* ---------- Bag count in the header (updated by cart fragments) ---------- */
 /**
  * Bag count markup.

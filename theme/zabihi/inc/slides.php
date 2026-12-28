@@ -187,13 +187,13 @@ function zabihi_get_slides() {
 	};
 	return array(
 		array(
-			'title' => __( 'Mahtab', 'zabihi' ),
-			'text'  => '',
-			'cta'   => '',
-			'link'  => $link( 'ZS-MAHTAB' ),
-			'src'   => $img . 'mahtab-03-xl.jpg',
-			'crop'  => $img . 'mahtab-hero', // Close crop: .jpg (tablets), -wide.jpg and -wide-sm.jpg (landscape).
-			'pos'   => '25% 30%',
+			'title'  => __( 'Mahtab', 'zabihi' ),
+			'text'   => '',
+			'cta'    => '',
+			'link'   => $link( 'ZS-MAHTAB' ),
+			'src'    => $img . 'mahtab-03-xl.jpg',
+			'cutout' => $img . 'mahtab-figure', // Figure for the sky hero: .webp and -sm.webp.
+			'pos'    => '25% 30%',
 		),
 		array(
 			'title' => __( 'Golestan', 'zabihi' ),

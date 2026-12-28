@@ -97,7 +97,7 @@ Go to **Homepage slides → Add slide**. For each slide:
 - Small line above the title, link and button label
 - **Order** (Page attributes): sets the slide order
 
-Translate each slide with WPML. Once at least one slide exists, the bundled default slides disappear.
+Translate each slide with WPML. Once at least one slide exists, the bundled default slides disappear. That includes the opening with the moving sky: the first slide you create is shown as its photo instead.
 
 ## 7. Payments
 
@@ -114,6 +114,15 @@ If you use WPML multi-currency, leave WooPayments' own *Multi-Currency* feature 
 - **Tabby** (buy now, pay later; very common in the UAE)
 
 Run test orders in test mode before going live, in each currency and on a phone with Apple Pay.
+
+## 7b. Customer accounts (log in / create account)
+
+The theme adds the log-in and create-account page, a link in the header and links in the menu drawer. They use WooCommerce's own accounts, so there is nothing extra to install.
+
+- The page is the one set under **WooCommerce → Settings → Advanced → My account page** (created by WooCommerce, usually `/my-account/`).
+- The first time the theme runs with WooCommerce, it switches on *account creation on the "My account" page* and lets customers choose their own password. You can change both later under **WooCommerce → Settings → Accounts & Privacy**.
+- "Forgot your password?" sends an email. Check that the site can send mail; if messages don't arrive, install an SMTP plugin, for example *WP Mail SMTP*.
+- Set a privacy policy page under **Settings → Privacy**. The create-account form links to it.
 
 ## 8. Shipping and tax
 
@@ -145,6 +154,7 @@ Run test orders in test mode before going live, in each currency and on a phone 
 
 - [ ] Real prices, sizes and descriptions in all 4 languages
 - [ ] Test order paid by card, Apple Pay and Google Pay (EUR and AED)
+- [ ] Create an account, log out, and reset the password by email
 - [ ] Order emails received (WooCommerce → Settings → Emails)
 - [ ] Legal pages linked in the Legal menu
 - [ ] "Coming soon" mode off

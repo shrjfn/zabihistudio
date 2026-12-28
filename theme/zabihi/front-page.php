@@ -1,6 +1,7 @@
 <?php
 /**
- * Front page: the first homepage slide as one full-width photo; then the second slide as photo
+ * Front page: the first homepage slide full width (the bundled one as a figure against a moving
+ * sky, one from wp-admin as its photo); then the second slide as photo
  * and text side by side; a two-up with two photos of one featured piece; the remaining slides,
  * alternating sides (Appearance → Homepage slides); and a three-up: two more pieces as photos and
  * a film from the atelier.
@@ -91,7 +92,13 @@ if ( function_exists( 'wc_get_products' ) ) {
 }
 ?>
 <main id="main" class="site-main" tabindex="-1">
-	<?php if ( $zabihi_hero ) : ?>
+	<?php if ( $zabihi_hero && empty( $zabihi_hero['image'] ) && ! empty( $zabihi_hero['cutout'] ) ) : ?>
+		<?php // Bundled hero: a still figure against a moving sky (hero-sky.js; without it the sky stands still too). ?>
+		<a class="home-hero home-hero--sky" href="<?php echo esc_url( $zabihi_hero['link'] ? $zabihi_hero['link'] : zabihi_home_url() ); ?>" aria-label="<?php echo esc_attr( $zabihi_hero['title'] ); ?>">
+			<span class="home-hero__sky" aria-hidden="true"></span>
+			<img class="home-hero__figure" src="<?php echo esc_url( $zabihi_hero['cutout'] . '.webp' ); ?>" srcset="<?php echo esc_url( $zabihi_hero['cutout'] . '-sm.webp' ); ?> 880w, <?php echo esc_url( $zabihi_hero['cutout'] . '.webp' ); ?> 1759w" sizes="min(100vw, 52vh)" alt="<?php echo esc_attr( $zabihi_hero['title'] ); ?>" width="1759" height="2991" fetchpriority="high">
+		</a>
+	<?php elseif ( $zabihi_hero ) : ?>
 		<a class="home-hero" href="<?php echo esc_url( $zabihi_hero['link'] ? $zabihi_hero['link'] : zabihi_home_url() ); ?>" aria-label="<?php echo esc_attr( $zabihi_hero['title'] ); ?>">
 			<?php
 			// Soft blurred copy behind the whole photo (fills the sides on wide screens).
@@ -100,16 +107,8 @@ if ( function_exists( 'wc_get_products' ) ) {
 			} else {
 				printf( '<img class="home-hero__fill" src="%s" alt="" aria-hidden="true">', esc_url( preg_replace( '/(-xl)?\.jpg$/', '-sm.jpg', $zabihi_hero['src'] ) ) );
 			}
+			$zabihi_photo( $zabihi_hero, true, '100vw' );
 			?>
-			<?php if ( empty( $zabihi_hero['image'] ) && ! empty( $zabihi_hero['crop'] ) ) : ?>
-				<picture>
-					<source media="(min-aspect-ratio: 1/1)" sizes="max(100vw, 200vh)" srcset="<?php echo esc_url( $zabihi_hero['crop'] . '-wide-sm.jpg' ); ?> 1600w, <?php echo esc_url( $zabihi_hero['crop'] . '-wide.jpg' ); ?> 3200w">
-					<source media="(min-aspect-ratio: 3/5)" srcset="<?php echo esc_url( $zabihi_hero['crop'] . '.jpg' ); ?>">
-					<?php $zabihi_photo( $zabihi_hero, true, '100vw' ); ?>
-				</picture>
-			<?php else : ?>
-				<?php $zabihi_photo( $zabihi_hero, true, '100vw' ); ?>
-			<?php endif; ?>
 		</a>
 	<?php endif; ?>
 

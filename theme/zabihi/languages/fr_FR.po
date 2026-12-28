@@ -28,6 +28,57 @@ msgstr "Se connecter"
 msgid "My account"
 msgstr "Mon compte"
 
+msgid "Create account"
+msgstr "Créer un compte"
+
+msgid "Log out"
+msgstr "Se déconnecter"
+
+msgid "Email or username"
+msgstr "E-mail ou identifiant"
+
+msgid "Email address"
+msgstr "Adresse e-mail"
+
+msgid "Username"
+msgstr "Identifiant"
+
+msgid "Password"
+msgstr "Mot de passe"
+
+msgid "Remember me"
+msgstr "Se souvenir de moi"
+
+msgid "Forgot your password?"
+msgstr "Mot de passe oublié ?"
+
+msgid "Follow your orders and check out faster."
+msgstr "Suivez vos commandes et payez plus rapidement."
+
+msgid "A link to set a password will be sent to your email address."
+msgstr "Un lien pour définir votre mot de passe vous sera envoyé par e-mail."
+
+msgid "Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our %s."
+msgstr "Vos données personnelles seront utilisées pour améliorer votre expérience sur ce site, gérer l’accès à votre compte et à d’autres fins décrites dans notre %s."
+
+msgid "Orders"
+msgstr "Commandes"
+
+msgid "Addresses"
+msgstr "Adresses"
+
+msgid "Account details"
+msgstr "Détails du compte"
+
+msgid "You have no orders yet."
+msgstr "Vous n’avez pas encore de commande."
+
+msgid "Show password"
+msgstr "Afficher le mot de passe"
+
+msgid "Demo preview — nothing you type here is sent or saved. Real accounts work on the WordPress site."
+msgstr "Aperçu de démonstration — rien de ce que vous saisissez ici n’est envoyé ni enregistré. Les vrais comptes fonctionnent sur le site WordPress."
+
 msgid "Bag"
 msgstr "Panier"
 

@@ -28,6 +28,57 @@ msgstr "ورود"
 msgid "My account"
 msgstr "حساب من"
 
+msgid "Create account"
+msgstr "ساخت حساب"
+
+msgid "Log out"
+msgstr "خروج"
+
+msgid "Email or username"
+msgstr "ایمیل یا نام کاربری"
+
+msgid "Email address"
+msgstr "ایمیل"
+
+msgid "Username"
+msgstr "نام کاربری"
+
+msgid "Password"
+msgstr "رمز عبور"
+
+msgid "Remember me"
+msgstr "مرا به خاطر بسپار"
+
+msgid "Forgot your password?"
+msgstr "رمز عبور را فراموش کرده‌اید؟"
+
+msgid "Follow your orders and check out faster."
+msgstr "سفارش‌هایتان را دنبال کنید و سریع‌تر خرید کنید."
+
+msgid "A link to set a password will be sent to your email address."
+msgstr "پیوند تعیین رمز عبور به ایمیل شما فرستاده می‌شود."
+
+msgid "Your personal data will be used to support your experience throughout this website, to manage access to your account, and for other purposes described in our %s."
+msgstr "از اطلاعات شخصی شما برای بهبود تجربه‌تان در این وب‌سایت، مدیریت دسترسی به حساب و اهداف دیگری که در %s آمده استفاده می‌شود."
+
+msgid "Orders"
+msgstr "سفارش‌ها"
+
+msgid "Addresses"
+msgstr "نشانی‌ها"
+
+msgid "Account details"
+msgstr "مشخصات حساب"
+
+msgid "You have no orders yet."
+msgstr "هنوز سفارشی ثبت نکرده‌اید."
+
+msgid "Show password"
+msgstr "نمایش رمز عبور"
+
+msgid "Demo preview — nothing you type here is sent or saved. Real accounts work on the WordPress site."
+msgstr "پیش‌نمایش آزمایشی — چیزی که اینجا می‌نویسید فرستاده یا ذخیره نمی‌شود. حساب واقعی در سایت وردپرس کار می‌کند."
+
 msgid "Bag"
 msgstr "سبد"
 

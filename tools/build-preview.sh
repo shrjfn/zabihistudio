@@ -8,8 +8,8 @@ OUT=dist/preview-site
 # keep the Vercel project link (.vercel) so redeploys update the same URL
 find "$OUT" -mindepth 1 -maxdepth 1 ! -name .vercel -exec rm -rf {} + 2>/dev/null || true
 mkdir -p "$OUT/assets/css" "$OUT/assets/js" "$OUT/js"
-cp theme/zabihi/assets/css/main.css "$OUT/assets/css/"
-cp theme/zabihi/assets/js/main.js "$OUT/assets/js/"
+cp theme/zabihi/assets/css/main.css theme/zabihi/assets/css/woocommerce.css "$OUT/assets/css/"
+cp theme/zabihi/assets/js/main.js theme/zabihi/assets/js/hero-sky.js theme/zabihi/assets/js/account.js "$OUT/assets/js/"
 cp -R theme/zabihi/assets/img theme/zabihi/assets/fonts theme/zabihi/assets/video "$OUT/assets/"
 cp preview/js/*.js "$OUT/js/"
 cp preview/*.html "$OUT/"

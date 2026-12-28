@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'ZABIHI_VERSION', '1.1.0' );
+define( 'ZABIHI_VERSION', '1.2.0' );
 define( 'ZABIHI_DIR', get_template_directory() );
 define( 'ZABIHI_URI', get_template_directory_uri() );
 
@@ -79,6 +79,19 @@ function zabihi_assets() {
 			),
 		)
 	);
+
+	if ( is_front_page() ) {
+		wp_enqueue_script(
+			'zabihi-hero-sky',
+			ZABIHI_URI . '/assets/js/hero-sky.js',
+			array( 'zabihi-main' ),
+			ZABIHI_VERSION,
+			array(
+				'in_footer' => true,
+				'strategy'  => 'defer',
+			)
+		);
+	}
 }
 add_action( 'wp_enqueue_scripts', 'zabihi_assets' );
 

@@ -60,8 +60,9 @@ $zabihi_has_wc = class_exists( 'WooCommerce' );
 			<span class="label"><?php esc_html_e( 'Search', 'zabihi' ); ?></span><?php echo zabihi_icon( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?>
 		</button>
 		<?php if ( $zabihi_has_wc ) : ?>
-			<a class="header-link header-link--account" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>">
-				<?php is_user_logged_in() ? esc_html_e( 'My account', 'zabihi' ) : esc_html_e( 'Log in', 'zabihi' ); ?>
+			<?php $zabihi_account_label = is_user_logged_in() ? __( 'My account', 'zabihi' ) : __( 'Log in', 'zabihi' ); ?>
+			<a class="header-link header-link--account" href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>" aria-label="<?php echo esc_attr( $zabihi_account_label ); ?>">
+				<span class="label"><?php echo esc_html( $zabihi_account_label ); ?></span><?php echo zabihi_icon( 'account' ); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?>
 			</a>
 			<a class="header-link bag-link" href="<?php echo esc_url( wc_get_cart_url() ); ?>" data-open="bag-drawer" aria-controls="bag-drawer" aria-expanded="false">
 				<span class="label"><?php esc_html_e( 'Bag', 'zabihi' ); ?></span><?php echo zabihi_icon( 'bag' ); // phpcs:ignore WordPress.Security.EscapeOutput -- static SVG. ?>
@@ -92,6 +93,23 @@ $zabihi_has_wc = class_exists( 'WooCommerce' );
 			);
 			?>
 		</nav>
+		<?php if ( $zabihi_has_wc ) : ?>
+			<div class="option-group">
+				<span class="option-group__label ui"><?php esc_html_e( 'My account', 'zabihi' ); ?></span>
+				<ul class="option-list">
+					<?php if ( is_user_logged_in() ) : ?>
+						<li><a href="<?php echo esc_url( wc_get_account_endpoint_url( 'orders' ) ); ?>"><?php esc_html_e( 'Orders', 'zabihi' ); ?></a></li>
+						<li><a href="<?php echo esc_url( wc_get_account_endpoint_url( 'edit-account' ) ); ?>"><?php esc_html_e( 'Account details', 'zabihi' ); ?></a></li>
+						<li><a href="<?php echo esc_url( wc_logout_url() ); ?>"><?php esc_html_e( 'Log out', 'zabihi' ); ?></a></li>
+					<?php else : ?>
+						<li><a href="<?php echo esc_url( wc_get_page_permalink( 'myaccount' ) ); ?>"><?php esc_html_e( 'Log in', 'zabihi' ); ?></a></li>
+						<?php if ( 'yes' === get_option( 'woocommerce_enable_myaccount_registration' ) ) : ?>
+							<li><a href="<?php echo esc_url( add_query_arg( 'view', 'register', wc_get_page_permalink( 'myaccount' ) ) ); ?>"><?php esc_html_e( 'Create account', 'zabihi' ); ?></a></li>
+						<?php endif; ?>
+					<?php endif; ?>
+				</ul>
+			</div>
+		<?php endif; ?>
 		<?php if ( count( zabihi_languages() ) > 1 ) : ?>
 			<div class="option-group">
 				<span class="option-group__label ui"><?php esc_html_e( 'Language', 'zabihi' ); ?></span>

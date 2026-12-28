@@ -56,7 +56,7 @@
   --body-lh: 1.6;
 
   --gutter: clamp(16px, 2.2vw, 32px);
-  --logo-size: clamp(56px, 10.5vw, 164px);
+  --logo-size: clamp(45px, 8.5vw, 133px);
   --logo-size-compact: clamp(34px, 3.4vw, 48px);
   --header-pad: clamp(14px, 1.6vw, 22px);
   --content-top: calc(var(--logo-size) * .78 + var(--header-pad) * 2 + 28px);
@@ -226,15 +226,15 @@ ul { margin: 0; padding: 0; }
 .icon { width: 22px; height: 22px; display: none; }
 
 @media (max-width: 899px) {
-  :root { --logo-size: clamp(40px, 12.5vw, 72px); }
-  .search-trigger .label, .bag-link .label { display: none; }
-  .search-trigger .icon, .bag-link .icon { display: block; }
+  :root { --logo-size: clamp(32px, 10.1vw, 59px); }
+  .search-trigger .label, .bag-link .label, .header-link--account .label { display: none; }
+  .search-trigger .icon, .bag-link .icon, .header-link--account .icon { display: block; }
   .bag-link { display: inline-flex; align-items: center; gap: 2px; }
   .bag-count { font-size: 10px; }
-  .header-link--account { display: none; }
   .site-header__end { gap: 12px; padding-block-start: 2px; }
   .site-header__start { gap: 12px; }
 }
+@media (max-width: 359px) { .header-link--account { display: none; } } /* no room beside the logo; the menu has it */
 
 /* ---------- Drawers (menu, bag) & search overlay ---------- */
 .overlay {
@@ -336,6 +336,29 @@ body.is-search .overlay { background: transparent; }
 .home-hero picture { display: block; height: 100%; }
 .home-hero__fill { display: none; }
 @media (min-aspect-ratio: 1/1) { .home-hero img { object-position: 50% 80%; } .home-hero picture img { object-position: 50% 30%; } }
+/* The bundled hero: a hazy sky, then the cut-out figure in front of it. The figure stands still; the sky
+   moves (hero-sky.js draws it on a canvas over .home-hero__sky, which shows where the script can't run).
+   Sky colours come from the photo: the kaftan's grey-green shade, its
+   ivory, and its gold thread at the horizon; keep them in step with SKY in hero-sky.js. */
+.home-hero--sky { background: #e6dfd3; }
+/* Over the hero the wordmark takes the soft black of the figure's shoe (sampled from the photo). */
+body:has(.home-hero--sky) .site-header:not(.is-bar) .logo { color: #1e1d1d; }
+.home-hero__sky, .home-hero__canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; animation: fade-in 1200ms ease both; }
+.home-hero__sky {
+  background:
+    radial-gradient(90% 70% at 24% 84%, rgba(232, 214, 186, .34), transparent),
+    linear-gradient(#8f989f, #a5aaa9 34%, #b9b5ab 68%, #ccc0ad);
+}
+.home-hero .home-hero__figure {
+  position: absolute; inset-block: auto 0; inset-inline: 0; margin-inline: auto;
+  width: auto; height: min(88vh, 170vw); height: min(88svh, 170vw); /* 170vw: as wide as the screen, both hands in frame */
+  aspect-ratio: 1759 / 2991; object-fit: contain;
+  transition: none; animation: hero-arrive 2400ms var(--ease-out) 1000ms both;
+}
+@keyframes hero-arrive { from { opacity: 0; transform: translateY(1.6%); } }
+.is-intro .home-hero .home-hero__figure,
+.home-hero.is-pending .home-hero__figure { animation: none; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .home-hero .home-hero__figure { animation: none; } }
 /* One space for everything below the hero: sides, gaps between columns, and above/between rows. */
 :root { --home-pad: clamp(16px, 3.6vw, 56px); }
 .home-split, .home-duo, .home-quad__grid { padding-inline: var(--home-pad); }

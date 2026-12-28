@@ -71,6 +71,52 @@ table.shop_table .product-remove a { font-size: 20px; color: var(--muted); }
 .wc-block-components-radio-control__option { border-radius: 0 !important; }
 .wc-block-components-panel, .wc-block-components-totals-wrapper { border-color: var(--line) !important; }
 
+/* ---------- Log in / create account ----------
+   Form on one side, a photo on the other; phones get the form only. */
+.page-auth { max-width: none; }
+.auth__panel { width: 100%; max-width: 400px; margin-inline: auto; }
+.auth [hidden] { display: none; }
+.auth__tabs { display: flex; flex-wrap: wrap; gap: 8px clamp(18px, 5vw, 28px); margin-block-end: 36px; white-space: nowrap; }
+.auth__tabs a { padding-block: 4px; font-size: clamp(20px, 1.8vw, 24px); font-weight: 300; line-height: 1.4; color: var(--muted); transition: color var(--t-fast) ease; }
+.auth__tabs a:hover { color: var(--ink); text-decoration: none; }
+.auth__tabs a[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 9px; }
+:lang(fa) .auth__tabs a, :lang(ar) .auth__tabs a { font-weight: 400; }
+.auth__intro { color: var(--muted); margin-block-end: 22px; }
+.auth__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; margin-block: 4px 26px; font-size: 13px; }
+.auth__row a, .woocommerce-privacy-policy-text a, .woocommerce-error a:not(.button), .woocommerce-MyAccount-content p a:not(.button) { text-decoration: underline; text-underline-offset: 3px; }
+.auth .woocommerce-form-login__rememberme { margin: 0; cursor: pointer; }
+.auth input[type="checkbox"] { width: 16px; height: 16px; margin: 0; accent-color: var(--ink); }
+.auth .button { width: 100%; min-height: 50px; }
+.auth .button:disabled { opacity: .4; cursor: not-allowed; }
+/* the fields hold emails and passwords (left to right) but line up with the page's own direction */
+[dir="rtl"] .auth .input-text { text-align: right; }
+.woocommerce-privacy-policy-text { font-size: 12px; color: var(--muted); }
+.auth__media { display: none; }
+@media (min-width: 900px) {
+  .auth { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); align-items: start; }
+  .auth__panel { padding-block: clamp(24px, 10vh, 110px) 40px; } /* from the top, so the tabs stay put when the forms swap */
+  .auth__media { display: block; background: var(--soft); }
+  .auth__media img { width: 100%; height: max(560px, calc(100vh - var(--content-top) - var(--gutter))); object-fit: cover; object-position: 50% 78%; }
+}
+/* Show/hide password: WooCommerce's script wraps the field and adds the button */
+.password-input { position: relative; display: block; }
+.woocommerce form .password-input .input-text { padding-inline: 12px 48px; }
+[dir="rtl"] .woocommerce form .password-input .input-text[dir="ltr"] { padding-inline: 48px 12px; }
+.show-password-input { position: absolute; inset-block: 0; inset-inline-end: 0; width: 46px; display: grid; place-items: center; }
+.show-password-input::before {
+  content: ""; width: 20px; height: 20px; background: currentColor; --eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E");
+  -webkit-mask: var(--eye) center / contain no-repeat; mask: var(--eye) center / contain no-repeat;
+}
+.show-password-input.display-password::before { --eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12ZM4 20 20 4'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
+.woocommerce-password-strength, .woocommerce-password-hint { display: block; margin-block-start: 8px; font-size: 12px; color: var(--muted); }
+.woocommerce-password-strength:empty { display: none; }
+.woocommerce-password-strength.short, .woocommerce-password-strength.bad { color: #a1281f; }
+/* Lost / reset password */
+.woocommerce-ResetPassword { max-width: 400px; }
+.woocommerce form.woocommerce-ResetPassword .form-row { float: none; width: 100%; }
+.woocommerce-ResetPassword .button { width: 100%; min-height: 50px; background: var(--ink); color: var(--paper); }
+.woocommerce-ResetPassword .button:hover { background: #333; }
+
 /* ---------- My account ---------- */
 .woocommerce-account .woocommerce { display: grid; gap: 40px; }
 @media (min-width: 900px) { .woocommerce-account.logged-in .woocommerce { grid-template-columns: 220px 1fr; } }
