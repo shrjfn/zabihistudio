@@ -95,8 +95,8 @@ table.shop_table .product-remove a { font-size: 20px; color: var(--muted); }
 @media (min-width: 900px) {
   .auth { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gutter); align-items: start; }
   .auth__panel { padding-block: clamp(24px, 10vh, 110px) 40px; } /* from the top, so the tabs stay put when the forms swap */
-  .auth__media { display: block; background: var(--soft); }
-  .auth__media img { width: 100%; height: max(560px, calc(100vh - var(--content-top) - var(--gutter))); object-fit: cover; object-position: 50% 78%; }
+  .auth__media { display: block; background: #f2deb9; } /* the card's own colour, so it fills the column and the name is never cropped */
+  .auth__media img { width: 100%; height: max(560px, calc(100vh - var(--content-top) - var(--gutter))); object-fit: contain; }
 }
 /* Show/hide password: WooCommerce's script wraps the field and adds the button */
 .password-input { position: relative; display: block; }

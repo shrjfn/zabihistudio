@@ -447,7 +447,7 @@
           field('reg_email', 'Email address', 'email', 'off') + field('reg_password', 'Password', 'password', 'off') +
           '<button type="submit" class="button alt">' + t('Create account') + '</button></form></div>' +
       '</div>' +
-      '<div class="auth__media" aria-hidden="true"><img src="' + IMG + 'golestan-04.jpg" alt="" width="1333" height="2000"></div>' +
+      '<div class="auth__media" aria-hidden="true"><img src="' + IMG + 'wordmark-card.jpg" alt="" width="1800" height="1391"></div>' +
     '</div></div></article>';
 
     main.addEventListener('submit', function (e) {

@@ -1,6 +1,6 @@
 <?php
 /**
- * Log in / create account: one form at a time with two tabs, beside a photo.
+ * Log in / create account: one form at a time with two tabs, beside the studio's card.
  *
  * Overrides woocommerce/templates/myaccount/form-login.php. The field names, nonces and hooks are
  * WooCommerce's own, so it does the actual log-in, registration and error messages.
@@ -105,6 +105,6 @@ $zabihi_email       = ! empty( $_POST['email'] ) && is_string( $_POST['email'] )
 	</div>
 
 	<div class="auth__media" aria-hidden="true">
-		<img src="<?php echo esc_url( ZABIHI_URI . '/assets/img/golestan-04.jpg' ); ?>" alt="" width="1333" height="2000">
+		<img src="<?php echo esc_url( ZABIHI_URI . '/assets/img/wordmark-card.jpg' ); ?>" alt="" width="1800" height="1391">
 	</div>
 </div>
