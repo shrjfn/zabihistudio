@@ -1,7 +1,7 @@
 <?php
 /**
  * Product loop start. Adds data-view on the main archive grid so the
- * large/small grid toggle can target it.
+ * toggle (one, two or four products per row) can target it.
  *
  * Overrides woocommerce/templates/loop/loop-start.php
  *
@@ -10,7 +10,5 @@
  */
 
 defined( 'ABSPATH' ) || exit;
-
-$zabihi_main_loop = ( is_shop() || is_product_taxonomy() || is_search() ) && '' === (string) wc_get_loop_prop( 'name' );
 ?>
-<ul class="products columns-<?php echo esc_attr( wc_get_loop_prop( 'columns' ) ); ?>"<?php echo $zabihi_main_loop ? ' data-view="small"' : ''; ?>>
+<ul class="products columns-<?php echo esc_attr( wc_get_loop_prop( 'columns' ) ); ?>"<?php echo zabihi_is_main_product_loop() ? ' data-view="4"' : ''; ?>>

@@ -153,7 +153,11 @@ if ( function_exists( 'wc_get_products' ) ) {
 
 	<?php if ( function_exists( 'wc_get_products' ) ) : ?>
 		<?php
+		// The film leads to the About page (slug: atelier or about, as in header.php).
 		$zabihi_atelier = get_page_by_path( 'atelier' );
+		if ( ! $zabihi_atelier ) {
+			$zabihi_atelier = get_page_by_path( 'about' );
+		}
 		$zabihi_atelier = $zabihi_atelier ? get_permalink( $zabihi_atelier ) : zabihi_home_url();
 		$zabihi_video   = ZABIHI_URI . '/assets/video/';
 		?>
@@ -171,7 +175,7 @@ if ( function_exists( 'wc_get_products' ) ) {
 						<video muted loop playsinline preload="metadata" data-autoplay poster="<?php echo esc_url( $zabihi_video . 'atelier-cut.jpg' ); ?>" aria-label="<?php esc_attr_e( 'Cutting fabric in the atelier', 'zabihi' ); ?>">
 							<source src="<?php echo esc_url( $zabihi_video . 'atelier-cut.mp4' ); ?>" type="video/mp4">
 						</video>
-						<span class="home-film__caption"><span class="home-film__link"><?php esc_html_e( 'In the atelier', 'zabihi' ); ?></span></span>
+						<span class="home-film__caption"><span class="home-film__link"><?php esc_html_e( 'About us', 'zabihi' ); ?></span></span>
 					</a>
 				</li>
 			</ul>

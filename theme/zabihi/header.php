@@ -33,8 +33,11 @@ $zabihi_has_wc = class_exists( 'WooCommerce' );
 			$zabihi_about = get_page_by_path( 'about' );
 		}
 		$zabihi_about = $zabihi_about ? get_permalink( $zabihi_about ) : zabihi_home_url();
-		$zabihi_shop  = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : zabihi_home_url();
-		$zabihi_cat   = function ( $slug ) use ( $zabihi_shop ) {
+		// Contact is a page of its own (slug: contact).
+		$zabihi_contact = get_page_by_path( 'contact' );
+		$zabihi_contact = $zabihi_contact ? get_permalink( $zabihi_contact ) : $zabihi_about . '#contact';
+		$zabihi_shop    = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_permalink( 'shop' ) : zabihi_home_url();
+		$zabihi_cat     = function ( $slug ) use ( $zabihi_shop ) {
 			$term = get_term_by( 'slug', $slug, 'product_cat' );
 			$link = $term ? get_term_link( $term ) : '';
 			return $link && ! is_wp_error( $link ) ? $link : $zabihi_shop;
@@ -44,7 +47,7 @@ $zabihi_has_wc = class_exists( 'WooCommerce' );
 			array( $zabihi_cat( 'kaftans' ), __( 'Kaftans', 'zabihi' ) ),
 			array( $zabihi_cat( 'capes' ), __( 'Capes', 'zabihi' ) ),
 			array( $zabihi_about, __( 'About us', 'zabihi' ) ),
-			array( $zabihi_about . '#contact', __( 'Contact', 'zabihi' ) ),
+			array( $zabihi_contact, __( 'Contact', 'zabihi' ) ),
 		);
 		?>
 		<nav class="header-nav" aria-label="<?php esc_attr_e( 'Menu', 'zabihi' ); ?>">

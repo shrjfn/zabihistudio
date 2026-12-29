@@ -1,13 +1,13 @@
 <?php
 /**
- * Creates the two sample products (with photos), categories and menus.
+ * Creates the sample products (with photos), categories, the customer care and legal pages, and menus.
  * Prices / sizes / composition are PLACEHOLDERS — edit them in WooCommerce afterwards.
  *
  * Run on a site with the Zabihi theme + WooCommerce active:
  *   wp eval-file tools/demo-content.php
  * (Also used by tools/playground/blueprint.json for local testing.)
  *
- * Safe to re-run: existing products with the same SKU are skipped.
+ * Safe to re-run: existing products (same SKU) and pages (same slug) are skipped.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -88,7 +88,7 @@ $zabihi_products = array(
 		'cat'    => 'Kaftans',
 		'price'  => '480',
 		'sizes'  => array( 'S', 'M', 'L' ),
-		'images' => array( 'golestan-03', 'golestan-04', 'golestan-06', 'golestan-08', 'golestan-09' ),
+		'images' => array( 'golestan-03', 'golestan-04', 'golestan-08', 'golestan-09' ),
 		'featured' => true, // the homepage two-up shows its last two gallery photos
 		'short'  => 'Black jacquard with oversized turquoise and gold blooms.',
 		'desc'   => 'A floor-length kaftan in black jacquard with oversized blooms in turquoise and gold. Sheer panels at the yoke and sleeves let the light through; the batwing cut moves freely.',
@@ -192,6 +192,169 @@ if ( empty( $locations['primary'] ) ) {
 		$locations['primary'] = $menu_id;
 		set_theme_mod( 'nav_menu_locations', $locations );
 	}
+}
+
+/*
+ * Customer care and legal pages: headings only, in the site language, waiting for the client's text.
+ * Fill them in under Pages (the preview shows the same skeleton, see INFO in preview/js/app.js).
+ */
+$zabihi_size_chart = function () {
+	$cols = array( __( 'Bust', 'zabihi' ), __( 'Waist', 'zabihi' ), __( 'Hips', 'zabihi' ), __( 'Length', 'zabihi' ) );
+	$html = '<thead><tr><th>' . esc_html__( 'Size', 'zabihi' ) . '</th>';
+	foreach ( $cols as $col ) {
+		$html .= '<th>' . esc_html( $col ) . '</th>';
+	}
+	$html .= '</tr></thead><tbody>';
+	foreach ( array( 'S', 'M', 'L', __( 'One size', 'zabihi' ) ) as $size ) {
+		$html .= '<tr><td>' . esc_html( $size ) . '</td>' . str_repeat( '<td>–</td>', count( $cols ) ) . '</tr>';
+	}
+	return "<!-- wp:table {\"hasFixedLayout\":false} -->\n<figure class=\"wp-block-table\"><table>" . $html . "</tbody></table></figure>\n<!-- /wp:table -->\n\n";
+};
+
+$zabihi_todo = "<!-- wp:paragraph -->\n<p>" . esc_html__( 'Text coming soon.', 'zabihi' ) . "</p>\n<!-- /wp:paragraph -->\n\n";
+
+/* Menu location => page slug => title and sections (heading => content). '' = no menu: footer.php links the payment page itself. */
+$zabihi_pages = array(
+	'footer' => array(
+		'shipping'   => array(
+			'title'    => __( 'Shipping', 'zabihi' ),
+			'sections' => array(
+				__( 'Where we deliver', 'zabihi' )          => $zabihi_todo,
+				__( 'Delivery time', 'zabihi' )             => $zabihi_todo,
+				__( 'Shipping costs and duties', 'zabihi' ) => $zabihi_todo,
+			),
+		),
+		'returns'    => array(
+			'title'    => __( 'Returns', 'zabihi' ),
+			'sections' => array(
+				__( 'Return conditions', 'zabihi' )     => $zabihi_todo,
+				__( 'How to return an item', 'zabihi' ) => $zabihi_todo,
+				__( 'Refunds', 'zabihi' )               => $zabihi_todo,
+			),
+		),
+		'size-guide' => array(
+			'title'    => __( 'Size guide', 'zabihi' ),
+			'sections' => array(
+				__( 'Size chart (cm)', 'zabihi' ) => $zabihi_size_chart(),
+				__( 'How to measure', 'zabihi' )  => $zabihi_todo,
+			),
+		),
+	),
+	''       => array(
+		'payment' => array(
+			'title'    => __( 'Payment', 'zabihi' ),
+			'sections' => array(
+				__( 'Accepted payment methods', 'zabihi' ) => $zabihi_todo,
+				__( 'Currencies', 'zabihi' )               => $zabihi_todo,
+				__( 'Payment security', 'zabihi' )         => $zabihi_todo,
+			),
+		),
+	),
+	'legal'  => array(
+		'legal-notice'   => array(
+			'title'    => __( 'Legal notice', 'zabihi' ),
+			'sections' => array(
+				__( 'Company details', 'zabihi' ) => $zabihi_todo,
+				__( 'Contact', 'zabihi' )         => $zabihi_todo,
+				__( 'Website hosting', 'zabihi' ) => $zabihi_todo,
+			),
+		),
+		'privacy-policy' => array(
+			'title'    => __( 'Privacy policy', 'zabihi' ),
+			'sections' => array(
+				__( 'Data we collect', 'zabihi' )      => $zabihi_todo,
+				__( 'How we use your data', 'zabihi' ) => $zabihi_todo,
+				__( 'Cookies', 'zabihi' )              => $zabihi_todo,
+				__( 'Your rights', 'zabihi' )          => $zabihi_todo,
+			),
+		),
+		'terms-of-sale'  => array(
+			'title'    => __( 'Terms of sale', 'zabihi' ),
+			'sections' => array(
+				__( 'Orders and prices', 'zabihi' )   => $zabihi_todo,
+				__( 'Payment', 'zabihi' )             => $zabihi_todo,
+				__( 'Delivery', 'zabihi' )            => $zabihi_todo,
+				__( 'Right of withdrawal', 'zabihi' ) => $zabihi_todo,
+			),
+		),
+	),
+);
+
+/**
+ * Get or create a page. Returns its ID, or 0 if it can't go in a menu yet (error, or an existing draft).
+ */
+$zabihi_page = function ( $slug, $data ) {
+	$existing = get_page_by_path( $slug );
+	// A new WordPress comes with a sample "Privacy Policy" draft: replace it, but only if nobody has edited it.
+	$is_sample = $existing && 'draft' === $existing->post_status
+		&& (int) get_option( 'wp_page_for_privacy_policy' ) === $existing->ID
+		&& $existing->post_date === $existing->post_modified;
+
+	if ( $existing && ! $is_sample ) {
+		echo "Skip page {$slug} (exists, {$existing->post_status})\n";
+		return 'publish' === $existing->post_status ? $existing->ID : 0;
+	}
+
+	$content = '';
+	foreach ( $data['sections'] as $heading => $body ) {
+		$content .= "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . esc_html( $heading ) . "</h2>\n<!-- /wp:heading -->\n\n" . $body;
+	}
+	$page_id = wp_insert_post(
+		wp_slash(
+			array(
+				'ID'           => $is_sample ? $existing->ID : 0,
+				'post_type'    => 'page',
+				'post_status'  => 'publish',
+				'post_name'    => $slug,
+				'post_title'   => $data['title'],
+				'post_content' => trim( $content ),
+			)
+		),
+		true
+	);
+	if ( is_wp_error( $page_id ) ) {
+		echo "Page error ({$slug}): " . $page_id->get_error_message() . "\n";
+		return 0;
+	}
+	echo "Created page {$slug} (#{$page_id})\n";
+	return $page_id;
+};
+
+/* Create the pages, and a footer and a legal menu with them (only where no menu is assigned yet). */
+foreach ( $zabihi_pages as $location => $pages ) {
+	$page_ids = array();
+	foreach ( $pages as $slug => $data ) {
+		$page_ids[ $slug ] = $zabihi_page( $slug, $data );
+	}
+	$page_ids = array_filter( $page_ids );
+
+	// The create-account form and the checkout link to this page.
+	if ( ! empty( $page_ids['privacy-policy'] ) && ! get_option( 'wp_page_for_privacy_policy' ) ) {
+		update_option( 'wp_page_for_privacy_policy', $page_ids['privacy-policy'] );
+	}
+
+	$locations = get_theme_mod( 'nav_menu_locations', array() );
+	if ( '' === $location || ! empty( $locations[ $location ] ) || ! $page_ids ) {
+		continue;
+	}
+	$menu_id = wp_create_nav_menu( ucfirst( $location ) . ' menu ' . wp_generate_password( 4, false ) );
+	if ( is_wp_error( $menu_id ) ) {
+		continue;
+	}
+	foreach ( $page_ids as $page_id ) {
+		wp_update_nav_menu_item(
+			$menu_id,
+			0,
+			array(
+				'menu-item-object'    => 'page',
+				'menu-item-object-id' => $page_id,
+				'menu-item-type'      => 'post_type',
+				'menu-item-status'    => 'publish',
+			)
+		);
+	}
+	$locations[ $location ] = $menu_id;
+	set_theme_mod( 'nav_menu_locations', $locations );
 }
 
 /* Prices are entered including VAT (required for consumer prices in France). */

@@ -190,6 +190,81 @@ msgstr "Retours"
 msgid "Size guide"
 msgstr "Guide des tailles"
 
+msgid "Text coming soon."
+msgstr "Texte à venir."
+
+msgid "Where we deliver"
+msgstr "Où nous livrons"
+
+msgid "Delivery time"
+msgstr "Délais de livraison"
+
+msgid "Shipping costs and duties"
+msgstr "Frais de port et droits de douane"
+
+msgid "Return conditions"
+msgstr "Conditions de retour"
+
+msgid "How to return an item"
+msgstr "Comment retourner un article"
+
+msgid "Refunds"
+msgstr "Remboursements"
+
+msgid "Size chart (cm)"
+msgstr "Tableau des tailles (cm)"
+
+msgid "How to measure"
+msgstr "Comment prendre vos mesures"
+
+msgid "Bust"
+msgstr "Tour de poitrine"
+
+msgid "Waist"
+msgstr "Tour de taille"
+
+msgid "Hips"
+msgstr "Tour de hanches"
+
+msgid "Length"
+msgstr "Longueur"
+
+msgid "Accepted payment methods"
+msgstr "Moyens de paiement acceptés"
+
+msgid "Currencies"
+msgstr "Devises"
+
+msgid "Payment security"
+msgstr "Sécurité des paiements"
+
+msgid "Company details"
+msgstr "Éditeur du site"
+
+msgid "Website hosting"
+msgstr "Hébergement du site"
+
+msgid "Data we collect"
+msgstr "Données que nous collectons"
+
+msgid "How we use your data"
+msgstr "Utilisation de vos données"
+
+msgid "Cookies"
+msgstr "Cookies"
+
+msgid "Your rights"
+msgstr "Vos droits"
+
+msgid "Orders and prices"
+msgstr "Commandes et prix"
+
+msgid "Delivery"
+msgstr "Livraison"
+
+msgid "Right of withdrawal"
+msgstr "Droit de rétractation"
+
 msgid "Payment"
 msgstr "Paiement"
 
@@ -202,8 +277,8 @@ msgstr "Politique de confidentialité"
 msgid "Terms of sale"
 msgstr "Conditions générales de vente"
 
-msgid "Secure payment by bank card."
-msgstr "Paiement sécurisé par carte bancaire."
+msgid "Secure payment by bank card"
+msgstr "Paiement sécurisé par carte bancaire"
 
 msgid "All rights reserved."
 msgstr "Tous droits réservés."
@@ -211,11 +286,20 @@ msgstr "Tous droits réservés."
 msgid "Products"
 msgstr "Produits"
 
-msgid "Large grid"
-msgstr "Grande grille"
+msgid "One per row"
+msgstr "Un par ligne"
 
-msgid "Small grid"
-msgstr "Petite grille"
+msgid "Two per row"
+msgstr "Deux par ligne"
+
+msgid "Four per row"
+msgstr "Quatre par ligne"
+
+msgid "photo %s"
+msgstr "photo %s"
+
+msgid "Shop now"
+msgstr "Acheter"
 
 msgid "Add"
 msgstr "Ajouter"
@@ -292,8 +376,14 @@ msgstr "Frais de port et taxes calculés au paiement."
 msgid "Demo preview — in WordPress this button opens the secure WooCommerce checkout."
 msgstr "Aperçu de démonstration — dans WordPress, ce bouton ouvre le paiement sécurisé WooCommerce."
 
+msgid "Tehran-based design studio, since 2022"
+msgstr "Studio de design basé à Téhéran, depuis 2022"
+
 msgid "Statement kaftans and capes — generous silhouettes in jacquard and embroidered organza, made to move."
 msgstr "Des caftans et des capes forts — silhouettes amples en jacquard et organza brodé, pensées pour le mouvement."
+
+msgid "Every piece is produced in small numbers, with attention to fabric, colour and drape."
+msgstr "Chaque pièce est produite en petite série, avec une attention portée à la matière, à la couleur et au tombé."
 
 msgid "Every piece is produced in small numbers, with attention to fabric, colour and drape. The current collection was photographed in Paris, around the Louvre."
 msgstr "Chaque pièce est produite en petite série, avec une attention portée à la matière, à la couleur et au tombé. La collection actuelle a été photographiée à Paris, autour du Louvre."

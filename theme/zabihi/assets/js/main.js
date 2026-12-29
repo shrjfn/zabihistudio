@@ -229,7 +229,7 @@
   }
 
   /* ---------- Loading: fade images in as they arrive ---------- */
-  var FADE_IMG_SEL = '.slide__img, .product-card__media img, .zabihi-gallery__item img, .editorial__grid img, .split__media img';
+  var FADE_IMG_SEL = '.slide__img, .product-card__media img, .product-card__thumb img, .zabihi-gallery__item img, .editorial__grid img, .split__media img';
   function initImages(ctx) {
     $$(FADE_IMG_SEL, ctx).forEach(function (img) {
       if (!img.complete) img.classList.add('is-pending');
@@ -267,12 +267,40 @@
     function layout() {
       // the logo artwork is drawn 1:1, one image pixel per device pixel, on whole device pixels
       var LOGO = 720, dpr = window.devicePixelRatio || 1;
-      el.style.setProperty('--logo', LOGO / dpr + 'px');
-      el.style.setProperty('--x', Math.round((innerWidth * dpr - LOGO) / 2) / dpr + 'px');
-      el.style.setProperty('--y', Math.round((innerHeight * dpr - LOGO) / 2) / dpr + 'px');
+      var size = LOGO / dpr;
+      var x = Math.round((innerWidth * dpr - LOGO) / 2) / dpr;
+      var y = Math.round((innerHeight * dpr - LOGO) / 2) / dpr;
+      el.style.setProperty('--logo', size + 'px');
+      el.style.setProperty('--x', x + 'px');
+      el.style.setProperty('--y', y + 'px');
+      var tall = innerHeight > innerWidth;
+      el.classList.toggle('intro--stem', tall);
+      if (tall) { layoutStem(size, x, y); return; }
       // the hairline runs from the top-right corner to the bottom-left one
       cutLine.style.width = Math.ceil(Math.hypot(innerWidth, innerHeight)) + 'px';
       el.style.setProperty('--a', (180 - Math.atan2(innerHeight, innerWidth) * 180 / Math.PI) + 'deg');
+    }
+    // On a tall screen the corner-to-corner line is almost parallel to the Z's stem and only shaves
+    // its edge, so there the cut runs down the middle of the stem, splitting the letter in two.
+    function layoutStem(size, x, y) {
+      // measured on the artwork: a point on the stem's axis, and how far the axis leans per px of height
+      var cx = x + size * .447, cy = y + size * .506, LEAN = .669;
+      var len = Math.hypot(1, LEAN); // line length per px of height
+      var bottom = innerHeight + 200; // the cover reaches below the viewport (see .intro--stem)
+      var top = cx + LEAN * cy;
+      var set = function (name, value) { el.style.setProperty(name, value + 'px'); };
+      set('--cut-top', top);
+      set('--cut-bottom', top - LEAN * bottom);
+      set('--cut-h', bottom);
+      cutLine.style.width = Math.ceil(bottom * len) + 'px';
+      el.style.setProperty('--a', (90 + Math.atan(LEAN) * 180 / Math.PI) + 'deg');
+      // where the line is inside the ink, top to bottom of the stem
+      set('--ink-from', (y + size * .211) * len);
+      set('--ink-to', (y + size * .802) * len);
+      // the halves part at right angles to the cut, just far enough to clear the farther corner
+      var away = Math.max(cx + LEAN * cy, innerWidth - cx + LEAN * (bottom - cy)) / len + 8;
+      set('--part-x', away / len);
+      set('--part-y', away * LEAN / len);
     }
     layout();
     window.addEventListener('resize', layout);
@@ -330,16 +358,28 @@
     }
   }
 
-  /* ---------- Product grid view toggle ---------- */
+  /* ---------- Product grid view toggle: one, two or four products per row ---------- */
   var VIEW_KEY = 'zabihi:view';
+  // how wide the big photo is in each view, so the browser picks a sharp enough file
+  var VIEW_SIZES = {
+    '1': '(min-width: 900px) 40vw, 72vw',
+    '2': '(min-width: 600px) 45vw, 50vw',
+    '4': '(min-width: 744px) 23vw, (min-width: 600px) 31vw, 50vw'
+  };
   function storedView() { try { return localStorage.getItem(VIEW_KEY); } catch (e) { return null; } }
   function initViewToggle() {
     var grid = $('#main ul.products[data-view]');
     var toggle = $('.view-toggle');
     if (!grid) return;
     var count = $$('li.product', grid).length;
-    var view = storedView() || (count <= 3 ? 'large' : 'small');
+    // a few products get a row each, more of them four per row; phones start with two, like the home page
+    var view = storedView();
+    if (!VIEW_SIZES[view]) view = window.matchMedia('(max-width: 599px)').matches ? '2' : (count <= 3 ? '1' : '4');
     applyView(grid, view);
+    grid.addEventListener('click', function (e) {
+      var thumb = e.target.closest('.product-card__thumb');
+      if (thumb) swapPhoto(thumb);
+    });
     if (!toggle) return;
     toggle.addEventListener('click', function (e) {
       var b = e.target.closest('button[data-view]');
@@ -351,8 +391,42 @@
   }
   function applyView(grid, view) {
     grid.setAttribute('data-view', view);
+    resetPhotos(grid);
+    $$('.product-card__media img', grid).forEach(function (img) { img.sizes = VIEW_SIZES[view]; });
     $$('.view-toggle button[data-view]').forEach(function (b) {
       b.setAttribute('aria-pressed', b.getAttribute('data-view') === view ? 'true' : 'false');
+    });
+  }
+
+  /* ---------- Product cards, one per row: a small photo trades places with the big one ---------- */
+  function getPhoto(img) {
+    return { src: img.getAttribute('src'), srcset: img.getAttribute('srcset'), alt: img.getAttribute('alt') };
+  }
+  function setPhoto(img, photo) {
+    Object.keys(photo).forEach(function (name) {
+      if (photo[name] === null) img.removeAttribute(name);
+      else img.setAttribute(name, photo[name]);
+    });
+  }
+  function swapPhoto(thumb) {
+    var card = thumb.closest('.product-card');
+    var big = $('.product-card__img', card), small = $('img', thumb);
+    if (!big || !small) return;
+    if (!card._photos) card._photos = $$('.product-card__img, .product-card__thumb img', card).map(function (img) { return [img, getPhoto(img)]; });
+    // the old photo stays behind the new one while that loads and fades in (see "Loading" above)
+    big.parentNode.style.background = 'url("' + (big.currentSrc || big.src) + '") center / cover';
+    big.classList.remove('is-loaded');
+    big.classList.add('is-pending');
+    var photo = getPhoto(big);
+    setPhoto(big, getPhoto(small));
+    setPhoto(small, photo);
+  }
+  function resetPhotos(grid) {
+    $$('.product-card', grid).forEach(function (card) {
+      if (!card._photos) return;
+      card._photos.forEach(function (entry) { setPhoto(entry[0], entry[1]); });
+      card._photos = null;
+      $('.product-card__media', card).style.background = '';
     });
   }
 

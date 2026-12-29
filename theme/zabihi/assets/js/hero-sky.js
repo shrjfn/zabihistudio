@@ -78,7 +78,8 @@
   var canvas = document.createElement('canvas');
   canvas.className = 'home-hero__canvas';
   canvas.setAttribute('aria-hidden', 'true');
-  var gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
+  // alpha: a frame the browser shows before it is drawn is see-through (the CSS sky), never black.
+  var gl = canvas.getContext('webgl2', { alpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' });
   if (!gl) return;
 
   function program(fs) {
@@ -120,10 +121,12 @@
 
   /* ---------- Drawing ---------- */
   var w = 1, h = 1;
-  function layout() { // one canvas pixel per CSS pixel is plenty: nothing in the sky is sharp
+  // One canvas pixel per CSS pixel is plenty: nothing in the sky is sharp. Only measured here: resizing
+  // a canvas empties it, so draw() does that right before it paints. (Phones resize the hero while
+  // scrolling, as the browser's toolbars fold away; until the next frame CSS stretches the last one.)
+  function layout() {
     w = Math.max(1, hero.clientWidth);
     h = Math.max(1, hero.clientHeight);
-    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
   }
 
   var time = 0, light = 0, last = 0, raf = 0, onScreen = true;
@@ -148,6 +151,7 @@
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     gl.viewport(0, 0, w, h);
     gl.useProgram(sky.p);
     gl.uniform1f(sky.u.aspect, w / h);
@@ -170,7 +174,7 @@
   if ('ResizeObserver' in window) new ResizeObserver(layout).observe(hero);
   else window.addEventListener('resize', layout);
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (e) { onScreen = e[e.length - 1].isIntersecting; run(); }).observe(hero);
+    new IntersectionObserver(function (e) { onScreen = e[e.length - 1].isIntersecting; run(); }, { rootMargin: '25% 0px' }).observe(hero); // moving again just before it scrolls back in
   }
   document.addEventListener('visibilitychange', run);
   if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {

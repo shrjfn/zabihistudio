@@ -69,18 +69,22 @@ function zabihi_menu_fallback() {
 }
 
 /**
- * Grid density toggle used on product archives.
+ * Toggle on product archives: one, two or four products per row.
  */
 function zabihi_view_toggle() {
 	?>
 	<div class="view-toggle" role="group">
-		<button type="button" data-view="large" aria-pressed="false">
-			<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1" y="1" width="6" height="14"/><rect x="9" y="1" width="6" height="14"/></svg>
-			<span class="screen-reader-text"><?php esc_html_e( 'Large grid', 'zabihi' ); ?></span>
+		<button type="button" data-view="1" aria-pressed="false">
+			<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1" y="1" width="9" height="14"/><rect x="12" y="1" width="3" height="4"/><rect x="12" y="6" width="3" height="4"/><rect x="12" y="11" width="3" height="4"/></svg>
+			<span class="screen-reader-text"><?php esc_html_e( 'One per row', 'zabihi' ); ?></span>
 		</button>
-		<button type="button" data-view="small" aria-pressed="false">
+		<button type="button" data-view="2" aria-pressed="false">
+			<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1" y="1" width="6" height="14"/><rect x="9" y="1" width="6" height="14"/></svg>
+			<span class="screen-reader-text"><?php esc_html_e( 'Two per row', 'zabihi' ); ?></span>
+		</button>
+		<button type="button" data-view="4" aria-pressed="false">
 			<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="1" y="1" width="2" height="14"/><rect x="5" y="1" width="2" height="14"/><rect x="9" y="1" width="2" height="14"/><rect x="13" y="1" width="2" height="14"/></svg>
-			<span class="screen-reader-text"><?php esc_html_e( 'Small grid', 'zabihi' ); ?></span>
+			<span class="screen-reader-text"><?php esc_html_e( 'Four per row', 'zabihi' ); ?></span>
 		</button>
 	</div>
 	<?php

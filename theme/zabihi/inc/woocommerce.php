@@ -88,6 +88,16 @@ add_action(
 	15
 );
 
+/**
+ * Whether the current product loop is the main grid of the shop, a category or a search
+ * (not related products, upsells or a shortcode).
+ *
+ * @return bool
+ */
+function zabihi_is_main_product_loop() {
+	return ( is_shop() || is_product_taxonomy() || is_search() ) && '' === (string) wc_get_loop_prop( 'name' );
+}
+
 add_filter(
 	'loop_shop_per_page',
 	function () {

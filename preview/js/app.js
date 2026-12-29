@@ -21,14 +21,61 @@
     try {
       if (val === undefined) return localStorage.getItem(key);
       localStorage.setItem(key, val);
-    } catch (e) { return null; }
+      return val;
+    } catch (e) { /* storage blocked: window.name lasts as long as the tab */ }
+    var box;
+    try { box = JSON.parse(window.name); } catch (e) { /* empty, or not ours */ }
+    if (!box || typeof box !== 'object') box = {};
+    if (val === undefined) return box[key] || null;
+    box[key] = val;
+    window.name = JSON.stringify(box);
+    return val;
   }
   var params = new URLSearchParams(location.search);
-  var langCode = params.get('lang') || store('zabihi:lang') || 'fa';
-  var lang = LANGS.filter(function (l) { return l.code === langCode; })[0] || LANGS[0];
-  if (params.get('lang')) store('zabihi:lang', lang.code);
-  var currency = params.get('cur') || store('zabihi:cur') || (lang.code === 'fa' ? 'IRT' : lang.code === 'ar' ? 'AED' : 'EUR');
-  if (CURRENCIES.indexOf(currency) < 0) currency = lang.code === 'fa' ? 'IRT' : 'EUR';
+
+  /* ---------- Language and currency ----------
+     The choice lives in storage. ?lang= / ?cur= only set it: they are saved, then taken out of the
+     address, so an old address (Back button) can't bring the previous language back. */
+  var LANG_CODES = LANGS.map(function (l) { return l.code; });
+  function setting(name, allowed) {
+    var fromUrl = params.get(name);
+    if (allowed.indexOf(fromUrl) > -1) store('zabihi:' + name, fromUrl);
+    var saved = store('zabihi:' + name);
+    return allowed.indexOf(saved) > -1 ? saved : null;
+  }
+  function readLang() { return setting('lang', LANG_CODES) || 'fa'; }
+  function readCurrency(code) { return setting('cur', CURRENCIES) || (code === 'fa' ? 'IRT' : code === 'ar' ? 'AED' : 'EUR'); }
+  function cleanUrl() {
+    var u = new URL(location.href);
+    u.searchParams.delete('lang');
+    u.searchParams.delete('cur');
+    return u;
+  }
+  var langCode = readLang();
+  var lang = LANGS.filter(function (l) { return l.code === langCode; })[0];
+  var currency = readCurrency(langCode);
+  if (params.has('lang') || params.has('cur')) {
+    params.delete('lang');
+    params.delete('cur');
+    try { history.replaceState(history.state, '', cleanUrl()); } catch (e) { /* not allowed on file:// in some browsers */ }
+  }
+
+  function choose(name, value) {
+    store('zabihi:' + name, value);
+    var u = cleanUrl();
+    u.hash = ''; // with a #hash the browser would only scroll, not load the page again
+    location.replace(u.href);
+  }
+  // Link for opening the same page (product, category…) in another language or currency in a new tab
+  function settingHref(name, value) {
+    var q = new URLSearchParams(params);
+    q.set(name, value);
+    return esc('?' + q);
+  }
+  // Back/Forward can show a frozen copy of a page made before the switch
+  window.addEventListener('pageshow', function (e) {
+    if (e.persisted && (readLang() !== lang.code || readCurrency(readLang()) !== currency)) location.reload();
+  });
 
   document.documentElement.lang = lang.code;
   document.documentElement.dir = lang.dir;
@@ -60,13 +107,13 @@
   /* ---------- Shell ---------- */
   function langLinks(cls) {
     return LANGS.map(function (l) {
-      return '<li><a href="?lang=' + l.code + '" data-lang="' + l.code + '" hreflang="' + l.code + '" lang="' + l.code + '"' +
+      return '<li><a href="' + settingHref('lang', l.code) + '" data-lang="' + l.code + '" hreflang="' + l.code + '" lang="' + l.code + '"' +
         (l.code === lang.code ? ' aria-current="true"' : '') + '>' + (cls === 'codes' ? l.code.toUpperCase() : esc(l.name)) + '</a></li>';
     }).join('');
   }
 
   function curLinks() {
-    return CURRENCIES.map(function (c) { return '<li><a href="?cur=' + c + '" data-cur="' + c + '"' + (c === currency ? ' aria-current="true"' : '') + '>' + (c === 'IRT' ? t('Toman') : c) + '</a></li>'; }).join('');
+    return CURRENCIES.map(function (c) { return '<li><a href="' + settingHref('cur', c) + '" data-cur="' + c + '"' + (c === currency ? ' aria-current="true"' : '') + '>' + (c === 'IRT' ? t('Toman') : c) + '</a></li>'; }).join('');
   }
 
   function header() {
@@ -80,7 +127,7 @@
             '<li><a class="header-link" href="shop.html">' + t('New in') + '</a></li>' +
             '<li><a class="header-link" href="shop.html?cat=Kaftans">' + t('Kaftans') + '</a></li>' +
             '<li><a class="header-link" href="shop.html?cat=Capes">' + t('Capes') + '</a></li>' +
-            '<li><a class="header-link" href="contact.html">' + t('About us') + '</a></li>' +
+            '<li><a class="header-link" href="about.html">' + t('About us') + '</a></li>' +
             '<li><a class="header-link" href="contact.html">' + t('Contact') + '</a></li>' +
           '</ul></nav>' +
         '</div>' +
@@ -98,7 +145,7 @@
             '<li><a href="shop.html">' + t('New in') + '</a></li>' +
             '<li><a href="shop.html?cat=Kaftans">' + t('Kaftans') + '</a></li>' +
             '<li><a href="shop.html?cat=Capes">' + t('Capes') + '</a></li>' +
-            '<li><a href="contact.html">' + t('About us') + '</a></li>' +
+            '<li><a href="about.html">' + t('About us') + '</a></li>' +
             '<li><a href="contact.html">' + t('Contact') + '</a></li>' +
           '</ul>' +
           '<div class="option-group"><span class="option-group__label ui">' + t('My account') + '</span><ul class="option-list">' +
@@ -126,32 +173,43 @@
     return '' +
       '<footer class="site-footer">' +
         '<div class="footer-cols">' +
-          '<div><h3 class="ui">' + t('Customer care') + '</h3><ul><li><a href="#">' + t('Shipping') + '</a></li><li><a href="#">' + t('Returns') + '</a></li><li><a href="#">' + t('Size guide') + '</a></li><li><a href="contact.html">' + t('Contact') + '</a></li></ul></div>' +
+          '<div><h3 class="ui">' + t('Customer care') + '</h3><ul><li><a href="shipping.html">' + t('Shipping') + '</a></li><li><a href="returns.html">' + t('Returns') + '</a></li><li><a href="size-guide.html">' + t('Size guide') + '</a></li><li><a href="about.html">' + t('About us') + '</a></li><li><a href="contact.html">' + t('Contact') + '</a></li></ul></div>' +
           '<div><h3 class="ui">' + t('Follow us') + '</h3><ul><li><a href="https://www.instagram.com/zabihistudio" rel="noopener" target="_blank">Instagram</a></li><li><a href="https://wa.me/989367818770" rel="noopener" target="_blank">WhatsApp</a></li></ul></div>' +
-          '<div><h3 class="ui">' + t('Payment') + '</h3><p>' + t('Secure payment by bank card.') + '</p></div>' +
+          '<div><h3 class="ui">' + t('Payment') + '</h3><p><a href="payment.html">' + t('Secure payment by bank card') + '</a></p></div>' +
           '<div class="footer-options"><h3 class="ui">' + t('Language') + '</h3><ul class="option-list">' + langLinks() + '</ul>' +
             '<h3 class="ui">' + t('Currency') + '</h3><ul class="option-list">' + curLinks() + '</ul></div>' +
         '</div>' +
-        '<div class="footer-legal"><ul><li><a href="#">' + t('Legal notice') + '</a></li><li><a href="#">' + t('Privacy policy') + '</a></li><li><a href="#">' + t('Terms of sale') + '</a></li></ul>' +
+        '<div class="footer-legal"><ul><li><a href="legal-notice.html">' + t('Legal notice') + '</a></li><li><a href="privacy-policy.html">' + t('Privacy policy') + '</a></li><li><a href="terms-of-sale.html">' + t('Terms of sale') + '</a></li></ul>' +
           '<span>© ' + year + ' Zabihi Studio. ' + t('All rights reserved.') + '</span></div>' +
         '<div class="footer-wordmark" aria-hidden="true">ZABIHI</div>' +
       '</footer>';
   }
 
   /* ---------- Product markup (mirrors woocommerce/content-product.php) ---------- */
-  function card(p) {
+  // cta: the shop grid gets a black button beside the price, and up to three more photos for the view
+  // with one product per row; related products keep the small "+"
+  function card(p, cta) {
     var url = 'product.html?p=' + p.slug;
+    var src = function (im) { return 'src="' + IMG + im + '-sm.jpg" srcset="' + IMG + im + '-sm.jpg 600w, ' + IMG + im + '.jpg 1333w"'; };
+    var sizes = cta ? '(min-width: 744px) 23vw, (min-width: 600px) 31vw, 50vw' : '(min-width: 1600px) 20vw, (min-width: 1100px) 25vw, (min-width: 600px) 34vw, 50vw';
     return '' +
       '<li class="product product-card">' +
         '<a class="product-card__media" href="' + url + '">' +
           (p.isNew ? '<span class="product-card__badge ui">' + t('New') + '</span>' : '') +
-          '<img class="product-card__img" src="' + IMG + p.images[0] + '-sm.jpg" alt="' + esc(L(p.name)) + '" loading="lazy" width="600" height="900">' +
-          (p.images[1] ? '<img class="product-card__img--alt" src="' + IMG + p.images[1] + '-sm.jpg" alt="" loading="lazy" width="600" height="900">' : '') +
+          '<img class="product-card__img" ' + src(p.images[0]) + ' sizes="' + sizes + '" alt="' + esc(L(p.name)) + '" loading="lazy" width="600" height="900">' +
+          (p.images[1] ? '<img class="product-card__img--alt" ' + src(p.images[1]) + ' sizes="' + sizes + '" alt="" loading="lazy" width="600" height="900">' : '') +
         '</a>' +
-        '<div class="product-card__info"><div>' +
+        (cta && p.images[1] ? '<div class="product-card__thumbs">' + p.images.slice(1, 4).map(function (im, i) {
+          var alt = L(p.name) + ' — ' + t('photo %s').replace('%s', new Intl.NumberFormat(lang.locale).format(i + 2));
+          return '<button type="button" class="product-card__thumb"><img ' + src(im) + ' sizes="20vw" alt="' + esc(alt) + '" loading="lazy" width="600" height="900"></button>';
+        }).join('') + '</div>' : '') +
+        '<div class="product-card__info' + (cta ? ' product-card__info--cta' : '') + '"><div>' +
           '<h2 class="product-card__title"><a href="' + url + '">' + esc(L(p.name)) + '</a></h2>' +
           '<span class="price">' + money(p) + '</span>' +
-        '</div><a class="product-card__add" href="' + url + '" aria-label="' + t('Add') + ': ' + esc(L(p.name)) + '">+</a></div>' +
+        '</div>' + (cta ?
+          '<a class="btn btn--solid product-card__cta" href="' + url + '" aria-label="' + t('Shop now') + ': ' + esc(L(p.name)) + '">' + t('Shop now') + '</a>' :
+          '<a class="product-card__add" href="' + url + '" aria-label="' + t('Add') + ': ' + esc(L(p.name)) + '">+</a>') +
+        '</div>' +
       '</li>';
   }
 
@@ -215,17 +273,18 @@
           '</a>' +
         '</li>';
       }).join('') +
-      '<li class="home-film reveal"><a href="shop.html">' +
+      '<li class="home-film reveal"><a href="about.html">' +
         '<video muted loop playsinline preload="metadata" data-autoplay poster="' + VID + 'atelier-cut.jpg" aria-label="' + esc(t('Cutting fabric in the atelier')) + '"><source src="' + VID + 'atelier-cut.mp4" type="video/mp4"></video>' +
-        '<span class="home-film__caption"><span class="home-film__link">' + t('In the atelier') + '</span></span>' +
+        '<span class="home-film__caption"><span class="home-film__link">' + t('About us') + '</span></span>' +
       '</a></li>' +
     '</ul></section>';
   }
 
   function viewToggle() {
     return '<div class="view-toggle" role="group">' +
-      '<button type="button" data-view="large" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="14"/><rect x="9" y="1" width="6" height="14"/></svg><span class="screen-reader-text">' + t('Large grid') + '</span></button>' +
-      '<button type="button" data-view="small" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="2" height="14"/><rect x="5" y="1" width="2" height="14"/><rect x="9" y="1" width="2" height="14"/><rect x="13" y="1" width="2" height="14"/></svg><span class="screen-reader-text">' + t('Small grid') + '</span></button>' +
+      '<button type="button" data-view="1" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="9" height="14"/><rect x="12" y="1" width="3" height="4"/><rect x="12" y="6" width="3" height="4"/><rect x="12" y="11" width="3" height="4"/></svg><span class="screen-reader-text">' + t('One per row') + '</span></button>' +
+      '<button type="button" data-view="2" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="6" height="14"/><rect x="9" y="1" width="6" height="14"/></svg><span class="screen-reader-text">' + t('Two per row') + '</span></button>' +
+      '<button type="button" data-view="4" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="1" width="2" height="14"/><rect x="5" y="1" width="2" height="14"/><rect x="9" y="1" width="2" height="14"/><rect x="13" y="1" width="2" height="14"/></svg><span class="screen-reader-text">' + t('Four per row') + '</span></button>' +
     '</div>';
   }
 
@@ -237,10 +296,11 @@
       if (q) return Object.keys(p.name).some(function (k) { return p.name[k].toLowerCase().indexOf(q) > -1; });
       return true;
     });
-    var title = q ? t('Search results for “%s”').replace('%s', esc(params.get('s'))) : t(cat || 'Shop all');
+    var title = q ? t('Search results for “%s”').replace('%s', function () { return params.get('s'); }) : t(cat || 'Shop all');
+    document.title = title + ' — Zabihi Studio';
     main.innerHTML = '' +
-      '<div class="page-head"><h1 class="page-title">' + title + '<span class="count">(' + new Intl.NumberFormat(lang.locale).format(list.length) + ')</span></h1>' + viewToggle() + '</div>' +
-      (list.length ? '<ul class="products" data-view="small">' + list.map(card).join('') + '</ul>' : '<p class="prose muted">' + t('No products found.') + '</p>');
+      '<div class="page-head"><h1 class="page-title">' + esc(title) + '<span class="count">(' + new Intl.NumberFormat(lang.locale).format(list.length) + ')</span></h1>' + viewToggle() + '</div>' +
+      (list.length ? '<ul class="products" data-view="4">' + list.map(function (p) { return card(p, true); }).join('') + '</ul>' : '<p class="prose muted">' + t('No products found.') + '</p>');
   }
 
   function pageProduct(main) {
@@ -266,7 +326,7 @@
             '<p class="form-hint" aria-live="polite"></p>' +
             '<button type="submit" class="single_add_to_cart_button button alt">' + t('Add to bag') + '</button>' +
           '</form>' +
-          '<ul class="product-links"><li><a href="#">' + t('Size guide') + '</a></li><li><a href="#">' + t('Shipping & returns') + '</a></li></ul>' +
+          '<ul class="product-links"><li><a href="size-guide.html">' + t('Size guide') + '</a></li><li><a href="shipping.html">' + t('Shipping & returns') + '</a></li></ul>' +
         '</div>' +
         '<div class="product-details">' +
           '<section><h2>' + t('Description') + '</h2><p>' + esc(L(p.desc)) + '</p></section>' +
@@ -274,7 +334,7 @@
           '<section><h2>' + t('Shipping & returns') + '</h2><p>' + t('Delivered to France and the UAE. Shipping costs and duties are shown at checkout. Returns are accepted within 14 days of delivery.') + '</p></section>' +
         '</div>' +
         '</div>' +
-        (others.length ? '<section class="related products"><h2>' + t('You may also like') + '</h2><ul class="products">' + others.map(card).join('') + '</ul></section>' : '') +
+        (others.length ? '<section class="related products"><h2>' + t('You may also like') + '</h2><ul class="products">' + others.map(function (x) { return card(x); }).join('') + '</ul></section>' : '') +
       '</div>';
 
     var form = main.querySelector('[data-demo-cart]');
@@ -290,11 +350,63 @@
     });
   }
 
+  /* ---------- About us: a short text beside four pictures that lie over one another ---------- */
+  function pageAbout(main) {
+    document.title = t('About us') + ' — Zabihi Studio';
+    var photo = function (name, w, h, alt) {
+      return '<figure class="atelier__photo atelier__photo--' + name + '"><img src="' + IMG + 'atelier-' + name + '.jpg" alt="' + (alt ? esc(t(alt)) : '') + '" width="' + w + '" height="' + h + '"></figure>';
+    };
+    main.innerHTML = '' +
+      '<section class="atelier"><div class="atelier__in">' +
+        '<div class="atelier__text reveal"><h1 class="eyebrow">' + t('About us') + '</h1>' +
+          '<p class="atelier__lead">' + t('Tehran-based design studio, since 2022').replace(/([,،]) /, '$1<br>') + '</p>' + // the brand's own words, on two lines as in its Instagram bio
+          '<p>' + t('Statement kaftans and capes — generous silhouettes in jacquard and embroidered organza, made to move.') + '</p>' +
+          '<p>' + t('Every piece is produced in small numbers, with attention to fabric, colour and drape.') + '</p></div>' +
+        '<div class="atelier__pile reveal">' + // the later ones lie on top; they appear together, or the lower ones would show through
+          photo('label', 960, 1200, 'In the atelier') +
+          photo('statue', 720, 900) +
+          photo('flower', 720, 900) +
+          photo('card', 900, 695, 'Zabihi Studio') +
+        '</div>' +
+      '</div></section>';
+  }
+
   function pageContact(main) {
+    document.title = t('Contact') + ' — Zabihi Studio';
     main.innerHTML = '' +
       '<section class="statement statement--page" id="contact"><span class="eyebrow">' + t('Contact') + '</span><p>' + t('Write to us') + '</p>' +
         '<p class="muted" style="font-family:var(--font-sans);font-size:14px;margin-block:18px 26px;line-height:1.8">' + t('For orders and sizing questions, contact us on WhatsApp or Instagram.') + '</p>' +
         '<div class="statement__actions"><a class="btn btn--solid" href="https://wa.me/989367818770" target="_blank" rel="noopener">WhatsApp</a> <a class="btn" href="https://www.instagram.com/zabihistudio" target="_blank" rel="noopener">Instagram</a></div></section>';
+  }
+
+  /* ---------- Customer care and legal pages: headings only, waiting for the client's text ----------
+     (mirrors page.php; in WordPress tools/demo-content.php creates the same pages).
+     To fill a section, replace null with its text, e.g. ['Refunds', t('…')], and add the text to tools/i18n/strings.json. */
+  var INFO = {
+    shipping: { title: 'Shipping', sections: [['Where we deliver', null], ['Delivery time', null], ['Shipping costs and duties', null]] },
+    returns: { title: 'Returns', sections: [['Return conditions', null], ['How to return an item', null], ['Refunds', null]] },
+    'size-guide': { title: 'Size guide', sections: [['Size chart (cm)', sizeChart()], ['How to measure', null]] },
+    payment: { title: 'Payment', sections: [['Accepted payment methods', null], ['Currencies', null], ['Payment security', null]] },
+    'legal-notice': { title: 'Legal notice', sections: [['Company details', null], ['Contact', null], ['Website hosting', null]] },
+    'privacy-policy': { title: 'Privacy policy', sections: [['Data we collect', null], ['How we use your data', null], ['Cookies', null], ['Your rights', null]] },
+    'terms-of-sale': { title: 'Terms of sale', sections: [['Orders and prices', null], ['Payment', null], ['Delivery', null], ['Right of withdrawal', null]] }
+  };
+
+  function sizeChart() {
+    var cols = ['Bust', 'Waist', 'Hips', 'Length'];
+    return '<figure class="wp-block-table"><table><thead><tr>' + ['Size'].concat(cols).map(function (c) { return '<th scope="col">' + t(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+      ['S', 'M', 'L', 'One size'].map(function (s) {
+        return '<tr><th scope="row">' + t(s) + '</th>' + cols.map(function () { return '<td>–</td>'; }).join('') + '</tr>';
+      }).join('') + '</tbody></table></figure>';
+  }
+
+  function pageInfo(main) {
+    var info = INFO[page];
+    document.title = t(info.title) + ' — Zabihi Studio';
+    main.innerHTML = '<article class="prose"><h1>' + t(info.title) + '</h1>' + info.sections.map(function (s) {
+      var body = s[1] || '<span class="muted">' + t('Text coming soon.') + '</span>';
+      return '<h2>' + t(s[0]) + '</h2>' + (body.indexOf('<figure') === 0 ? body : '<p>' + body + '</p>');
+    }).join('') + '</article>';
   }
 
   /* ---------- Account (mirrors woocommerce/myaccount/form-login.php; account.js runs the tabs) ---------- */
@@ -392,10 +504,11 @@
     if (e.target.closest('[data-demo-checkout]')) { e.preventDefault(); window.Zabihi && window.Zabihi.toast(t('Demo preview — in WordPress this button opens the secure WooCommerce checkout.')); return; }
     if (e.target.closest('[data-demo-logout]')) { e.preventDefault(); setLoggedIn(false); return; }
     if (e.target.closest('[data-demo-account]')) { e.preventDefault(); window.Zabihi && window.Zabihi.toast(t('Demo preview — nothing you type here is sent or saved. Real accounts work on the WordPress site.')); return; }
+    if (e.metaKey || e.ctrlKey || e.shiftKey) return; // new tab or window: the link's own address does it
     var l = e.target.closest('[data-lang]');
-    if (l) { store('zabihi:lang', l.getAttribute('data-lang')); var u = new URL(location.href); u.searchParams.delete('lang'); e.preventDefault(); location.href = u.toString(); return; }
+    if (l) { e.preventDefault(); choose('lang', l.getAttribute('data-lang')); return; }
     var c = e.target.closest('[data-cur]');
-    if (c) { store('zabihi:cur', c.getAttribute('data-cur')); var u2 = new URL(location.href); u2.searchParams.delete('cur'); e.preventDefault(); location.href = u2.toString(); }
+    if (c) { e.preventDefault(); choose('cur', c.getAttribute('data-cur')); }
   });
 
   /* ---------- Live search: a short list under the field (as on v2) ---------- */
@@ -412,7 +525,7 @@
   var page = document.body.getAttribute('data-page');
   document.body.insertAdjacentHTML('afterbegin', header());
   var main = document.getElementById('main');
-  ({ home: pageHome, shop: pageShop, product: pageProduct, contact: pageContact, account: pageAccount }[page] || function () {})(main);
+  ({ home: pageHome, shop: pageShop, product: pageProduct, about: pageAbout, contact: pageContact, account: pageAccount }[page] || (INFO[page] ? pageInfo : function () {}))(main);
   main.insertAdjacentHTML('afterend', footer());
   renderBag();
   Array.prototype.forEach.call(document.querySelectorAll('[data-i18n]'), function (n) { n.textContent = t(n.getAttribute('data-i18n')); });

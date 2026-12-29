@@ -300,6 +300,131 @@ window.ZABIHI_I18N = {
   "ar": "دليل المقاسات",
   "fr": "Guide des tailles"
  },
+ "Text coming soon.": {
+  "fa": "متن این بخش به‌زودی اضافه می‌شود.",
+  "ar": "سيُضاف نص هذا القسم قريباً.",
+  "fr": "Texte à venir."
+ },
+ "Where we deliver": {
+  "fa": "مقصدهای ارسال",
+  "ar": "وجهات التوصيل",
+  "fr": "Où nous livrons"
+ },
+ "Delivery time": {
+  "fa": "زمان تحویل",
+  "ar": "مدة التوصيل",
+  "fr": "Délais de livraison"
+ },
+ "Shipping costs and duties": {
+  "fa": "هزینه ارسال و عوارض گمرکی",
+  "ar": "تكاليف الشحن والرسوم الجمركية",
+  "fr": "Frais de port et droits de douane"
+ },
+ "Return conditions": {
+  "fa": "شرایط مرجوعی",
+  "ar": "شروط الإرجاع",
+  "fr": "Conditions de retour"
+ },
+ "How to return an item": {
+  "fa": "روش مرجوع کردن",
+  "ar": "كيفية إرجاع منتج",
+  "fr": "Comment retourner un article"
+ },
+ "Refunds": {
+  "fa": "بازپرداخت",
+  "ar": "استرداد المبلغ",
+  "fr": "Remboursements"
+ },
+ "Size chart (cm)": {
+  "fa": "جدول سایز (سانتی‌متر)",
+  "ar": "جدول المقاسات (سم)",
+  "fr": "Tableau des tailles (cm)"
+ },
+ "How to measure": {
+  "fa": "روش اندازه‌گیری",
+  "ar": "كيفية أخذ المقاسات",
+  "fr": "Comment prendre vos mesures"
+ },
+ "Bust": {
+  "fa": "دور سینه",
+  "ar": "الصدر",
+  "fr": "Tour de poitrine"
+ },
+ "Waist": {
+  "fa": "دور کمر",
+  "ar": "الخصر",
+  "fr": "Tour de taille"
+ },
+ "Hips": {
+  "fa": "دور باسن",
+  "ar": "الأرداف",
+  "fr": "Tour de hanches"
+ },
+ "Length": {
+  "fa": "قد لباس",
+  "ar": "الطول",
+  "fr": "Longueur"
+ },
+ "Accepted payment methods": {
+  "fa": "روش‌های پرداخت",
+  "ar": "طرق الدفع المقبولة",
+  "fr": "Moyens de paiement acceptés"
+ },
+ "Currencies": {
+  "fa": "واحدهای پول",
+  "ar": "العملات",
+  "fr": "Devises"
+ },
+ "Payment security": {
+  "fa": "امنیت پرداخت",
+  "ar": "أمان الدفع",
+  "fr": "Sécurité des paiements"
+ },
+ "Company details": {
+  "fa": "مشخصات شرکت",
+  "ar": "بيانات الشركة",
+  "fr": "Éditeur du site"
+ },
+ "Website hosting": {
+  "fa": "میزبانی وب‌سایت",
+  "ar": "استضافة الموقع",
+  "fr": "Hébergement du site"
+ },
+ "Data we collect": {
+  "fa": "اطلاعاتی که جمع‌آوری می‌کنیم",
+  "ar": "البيانات التي نجمعها",
+  "fr": "Données que nous collectons"
+ },
+ "How we use your data": {
+  "fa": "نحوه استفاده از اطلاعات شما",
+  "ar": "كيف نستخدم بياناتك",
+  "fr": "Utilisation de vos données"
+ },
+ "Cookies": {
+  "fa": "کوکی‌ها",
+  "ar": "ملفات تعريف الارتباط",
+  "fr": "Cookies"
+ },
+ "Your rights": {
+  "fa": "حقوق شما",
+  "ar": "حقوقك",
+  "fr": "Vos droits"
+ },
+ "Orders and prices": {
+  "fa": "سفارش و قیمت‌ها",
+  "ar": "الطلبات والأسعار",
+  "fr": "Commandes et prix"
+ },
+ "Delivery": {
+  "fa": "تحویل",
+  "ar": "التوصيل",
+  "fr": "Livraison"
+ },
+ "Right of withdrawal": {
+  "fa": "حق انصراف از خرید",
+  "ar": "حق العدول عن الشراء",
+  "fr": "Droit de rétractation"
+ },
  "Payment": {
   "fa": "پرداخت",
   "ar": "الدفع",
@@ -320,10 +445,10 @@ window.ZABIHI_I18N = {
   "ar": "شروط البيع",
   "fr": "Conditions générales de vente"
  },
- "Secure payment by bank card.": {
-  "fa": "پرداخت امن با کارت بانکی.",
-  "ar": "دفع آمن بالبطاقة البنكية.",
-  "fr": "Paiement sécurisé par carte bancaire."
+ "Secure payment by bank card": {
+  "fa": "پرداخت امن با کارت بانکی",
+  "ar": "دفع آمن بالبطاقة البنكية",
+  "fr": "Paiement sécurisé par carte bancaire"
  },
  "All rights reserved.": {
   "fa": "همه حقوق محفوظ است.",
@@ -335,15 +460,30 @@ window.ZABIHI_I18N = {
   "ar": "المنتجات",
   "fr": "Produits"
  },
- "Large grid": {
-  "fa": "نمای بزرگ",
-  "ar": "عرض كبير",
-  "fr": "Grande grille"
+ "One per row": {
+  "fa": "یک محصول در هر ردیف",
+  "ar": "منتج واحد في كل صف",
+  "fr": "Un par ligne"
  },
- "Small grid": {
-  "fa": "نمای کوچک",
-  "ar": "عرض صغير",
-  "fr": "Petite grille"
+ "Two per row": {
+  "fa": "دو محصول در هر ردیف",
+  "ar": "منتجان في كل صف",
+  "fr": "Deux par ligne"
+ },
+ "Four per row": {
+  "fa": "چهار محصول در هر ردیف",
+  "ar": "أربعة منتجات في كل صف",
+  "fr": "Quatre par ligne"
+ },
+ "photo %s": {
+  "fa": "عکس %s",
+  "ar": "صورة %s",
+  "fr": "photo %s"
+ },
+ "Shop now": {
+  "fa": "خرید",
+  "ar": "تسوّق الآن",
+  "fr": "Acheter"
  },
  "Add": {
   "fa": "افزودن",
@@ -470,10 +610,20 @@ window.ZABIHI_I18N = {
   "ar": "معاينة تجريبية — في ووردبريس يفتح هذا الزر صفحة الدفع الآمنة في ووكومرس.",
   "fr": "Aperçu de démonstration — dans WordPress, ce bouton ouvre le paiement sécurisé WooCommerce."
  },
+ "Tehran-based design studio, since 2022": {
+  "fa": "استودیوی طراحی در تهران، از سال ۲۰۲۲",
+  "ar": "استوديو تصميم في طهران، منذ عام 2022",
+  "fr": "Studio de design basé à Téhéran, depuis 2022"
+ },
  "Statement kaftans and capes — generous silhouettes in jacquard and embroidered organza, made to move.": {
   "fa": "کافتان‌ها و شنل‌های شاخص — فرم‌های آزاد و گشاد از ژاکارد و ارگانزای گلدوزی‌شده، ساخته‌شده برای حرکت.",
   "ar": "قفاطين وكابات لافتة — قصّات واسعة من الجاكار والأورجانزا المطرّزة، مصمّمة للحركة.",
   "fr": "Des caftans et des capes forts — silhouettes amples en jacquard et organza brodé, pensées pour le mouvement."
+ },
+ "Every piece is produced in small numbers, with attention to fabric, colour and drape.": {
+  "fa": "هر قطعه در تعداد محدود و با دقت در پارچه، رنگ و افتادگی دوخته می‌شود.",
+  "ar": "تُنتَج كل قطعة بكميات محدودة مع عناية بالقماش واللون والانسدال.",
+  "fr": "Chaque pièce est produite en petite série, avec une attention portée à la matière, à la couleur et au tombé."
  },
  "Every piece is produced in small numbers, with attention to fabric, colour and drape. The current collection was photographed in Paris, around the Louvre.": {
   "fa": "هر قطعه در تعداد محدود و با دقت در پارچه، رنگ و افتادگی دوخته می‌شود. کالکشن فعلی در پاریس، در اطراف موزه لوور عکاسی شده است.",

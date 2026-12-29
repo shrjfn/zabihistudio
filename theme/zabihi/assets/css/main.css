@@ -233,6 +233,9 @@ ul { margin: 0; padding: 0; }
   .bag-count { font-size: 10px; }
   .site-header__end { gap: 12px; padding-block-start: 2px; }
   .site-header__start { gap: 12px; }
+  /* Scrolled bar on mobile: the small wordmark stays beside the menu button instead of the middle. */
+  .site-header.is-bar { grid-template-columns: auto 1fr auto; gap: 12px; }
+  .site-header.is-bar .logo, .site-header.is-bar .custom-logo-link { justify-self: start; }
 }
 @media (max-width: 359px) { .header-link--account { display: none; } } /* no room beside the logo; the menu has it */
 
@@ -412,19 +415,42 @@ body:has(.home-hero--sky) .site-header:not(.is-bar) .logo { color: #1e1d1d; }
 .home .site-main { padding-block-start: 0; }
 .page-head {
   display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;
-  padding: 0 var(--gutter) 22px;
+  padding: 0 var(--home-pad) 22px;
 }
 .page-title { font-size: var(--ui-size); text-transform: var(--ui-case); letter-spacing: var(--ui-track); font-weight: 500; }
 .page-title .count { color: var(--muted); font-weight: 400; margin-inline-start: .4em; }
-.prose { max-width: 680px; margin-inline: auto; padding: 0 var(--gutter) 80px; }
+/* Text pages: everything starts at the page edge, under the logo and in line with the footer.
+   Each h2 opens a section with a hairline; on wide screens it stands in the first of four columns (the footer's
+   grid) and the text beside it, from the second. Works on flat content, as the WordPress editor saves it. */
+.prose { position: relative; padding: 0 var(--gutter) 80px; }
 .prose h1 { font-size: clamp(28px, 3.2vw, 44px); font-weight: 300; margin-block-end: 28px; line-height: 1.15; }
-.prose h2 { font-size: 18px; font-weight: 500; margin-block: 2em .6em; }
+.prose h2 { font-size: 16px; font-weight: 500; margin-block: 28px .6em; padding-block-start: 22px; }
+.prose > h2::before { content: ""; position: absolute; inset-inline: var(--gutter); margin-block-start: -22px; border-block-start: 1px solid var(--line); }
+.prose p, .prose ul, .prose ol { max-width: 640px; }
+.prose ul, .prose ol { padding-inline-start: 1.2em; margin-block-end: 1em; }
+@media (min-width: 900px) {
+  article.prose { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; }
+  article.prose > * { grid-column: 2 / -1; }
+  article.prose > h1 { grid-column: 1 / -1; margin-block-end: 36px; }
+  article.prose > h2 { grid-column: 1; }
+  article.prose > h2, article.prose > h2 + * { align-self: baseline; margin-block-start: 28px; padding-block-start: 22px; }
+  article.prose > h1 + h2, article.prose > h1 + h2 + * { margin-block-start: 0; }
+  article.prose > .alignwide, article.prose > .alignfull { grid-column: 1 / -1; }
+}
 .prose a { text-decoration: underline; text-underline-offset: 3px; }
+.prose table { width: 100%; border-collapse: collapse; }
+.prose table thead { border: 0; }
+.prose table th, .prose table td { text-align: start; padding: 10px 8px 10px 0; border: 0; border-block-end: 1px solid var(--line); font-weight: 400; vertical-align: baseline; }
+[dir="rtl"] .prose table th, [dir="rtl"] .prose table td { padding: 10px 0 10px 8px; }
+.prose table thead th { color: var(--muted); padding-block-start: 0; }
+.prose table tbody tr:last-child > * { border-block-end: 0; } /* the next section brings its own line */
+.wp-block-table { margin: 0 0 1em; }
 
-.view-toggle { display: flex; gap: 6px; }
+.view-toggle { display: flex; gap: 6px; margin-inline-end: -7px; } /* the icon, not its tap area, lines up with the grid */
 .view-toggle button { width: 30px; height: 30px; display: grid; place-items: center; opacity: .4; transition: opacity var(--t-fast); }
 .view-toggle button[aria-pressed="true"], .view-toggle button:hover { opacity: 1; }
 .view-toggle svg { width: 16px; height: 16px; fill: currentColor; }
+[dir="rtl"] .view-toggle svg { transform: scaleX(-1); } /* the big photo is on the right there */
 
 /* ---------- Product grid (WooCommerce loop markup) ---------- */
 ul.products {
@@ -433,13 +459,17 @@ ul.products {
   column-gap: clamp(4px, .5vw, 8px); row-gap: clamp(28px, 3vw, 48px);
 }
 ul.products::before, ul.products::after { content: none !important; } /* neutralise WooCommerce clearfix */
-ul.products[data-view="large"] { --cols: 1; }
-@media (min-width: 600px) { ul.products { --cols: 3; } ul.products[data-view="large"] { --cols: 2; } }
-@media (min-width: 1100px) {
-  ul.products { --cols: 4; }
-  ul.products[data-view="large"] { --cols: 2; max-width: 1280px; }
-}
+@media (min-width: 600px) { ul.products { --cols: 3; } }
+@media (min-width: 1100px) { ul.products { --cols: 4; } }
 @media (min-width: 1600px) { ul.products { --cols: 5; } }
+/* Shop, categories and search: spaced like the photo grid on the home page (.home-quad__grid).
+   The toggle sets one, two or four products per row (data-view). On phones four do not fit: there the
+   choice is one or two. */
+ul.products[data-view] { --cols: 2; padding-inline: var(--home-pad); column-gap: var(--home-pad); row-gap: max(var(--home-pad), 32px); }
+ul.products[data-view="1"] { --cols: 1; row-gap: clamp(40px, 6vw, 96px); }
+@media (min-width: 600px) { ul.products[data-view="4"] { --cols: 3; } }
+@media (min-width: 744px) { ul.products[data-view="4"] { --cols: 4; } }
+@media (max-width: 599px) { .view-toggle button[data-view="4"] { display: none; } }
 
 ul.products li.product { width: auto !important; margin: 0 !important; float: none !important; position: relative; }
 .product-card__media { position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; background: var(--soft); }
@@ -459,6 +489,41 @@ ul.products li.product { width: auto !important; margin: 0 !important; float: no
 .product-card__info .price { display: block; margin-block-start: 2px; font-size: var(--ui-size); letter-spacing: .02em; }
 .product-card__add { flex: none; width: 22px; height: 22px; display: grid; place-items: center; font-size: 18px; font-weight: 300; line-height: 1; }
 .product-card__add:hover { text-decoration: none; opacity: .6; }
+/* Shop grid: a small black button across from the name and price. On narrow cards the name takes
+   its own line and the button sits beside the price (below it if the two do not fit). */
+.product-card:has(.product-card__cta) { container-type: inline-size; }
+.product-card__info--cta { align-items: center; padding: 14px 0 0; }
+.product-card__cta { flex: none; min-height: 40px; padding: 0 24px; white-space: nowrap; }
+@container (max-width: 260px) {
+  .product-card__info--cta { flex-wrap: wrap; justify-content: space-between; gap: 6px 8px; }
+  .product-card__info--cta > div { display: contents; }
+  .product-card__info--cta .product-card__title { flex: 0 0 100%; }
+  .product-card__info--cta .price { margin: 0; }
+  .product-card__cta { min-height: 36px; padding: 0 14px; }
+}
+/* One per row: up to three more photos of the product, small, beside the big one. A click on a small photo
+   swaps it with the big one (main.js), so the hover photo is not needed there. */
+.product-card__thumbs { display: none; }
+.product-card__thumb { position: relative; display: block; width: 100%; aspect-ratio: 2 / 3; overflow: hidden; background: var(--soft); }
+.product-card__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+@media (hover: hover) { .product-card__thumb:hover img { transform: scale(1.05); } }
+ul.products[data-view="1"] .product-card__img--alt { display: none; }
+ul.products[data-view="1"] .product-card__thumbs { display: grid; gap: var(--g); align-content: start; }
+/* All photos are 2:3, so with these widths three small ones and their gaps are exactly as tall as the big one. */
+ul.products[data-view="1"] li.product {
+  --g: clamp(6px, .8vw, 12px);
+  display: grid; grid-template-columns: minmax(0, 1fr) calc((100% - 7 / 3 * var(--g)) / 4); column-gap: var(--g);
+}
+ul.products[data-view="1"] .product-card__info { grid-column: 1 / -1; }
+@media (min-width: 900px) { /* the small photos in a row at the top, the name, price and button at the foot */
+  ul.products[data-view="1"] li.product {
+    --g: clamp(10px, 1.1vw, 20px);
+    grid-template: 1fr auto / minmax(0, 3fr) minmax(0, 4fr); column-gap: var(--home-pad);
+  }
+  ul.products[data-view="1"] .product-card__media { grid-row: 1 / span 2; }
+  ul.products[data-view="1"] .product-card__thumbs { grid-area: 1 / 2; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  ul.products[data-view="1"] .product-card__info { grid-area: 2 / 2; align-items: flex-end; }
+}
 .price del { color: var(--muted); margin-inline-end: .5em; }
 .price ins { text-decoration: none; }
 
@@ -580,6 +645,28 @@ div.product .related ul.products, div.product .up-sells ul.products { padding-in
 .split__text { padding: clamp(40px, 6vw, 96px) var(--gutter); max-width: 560px; }
 .split__text h2 { font-size: clamp(26px, 3vw, 42px); font-weight: 300; line-height: 1.2; margin-block: 14px 22px; }
 
+/* ---------- Atelier (about page) ----------
+   Four pictures laid over one another like prints on a table, each with a white edge, and the text beside
+   them. The text starts level with the top of the largest picture. On phones the text comes first. */
+.atelier { padding: 24px var(--gutter) clamp(56px, 8vw, 120px); }
+.atelier__in { display: grid; gap: 40px; max-width: clamp(1060px, 73.6vw, 1400px); margin-inline: auto; }
+.atelier__pile { position: relative; aspect-ratio: 700 / 640; }
+.atelier__photo { position: absolute; margin: 0; aspect-ratio: 4 / 5; background: var(--soft); outline: clamp(5px, .7vw, 13px) solid var(--paper); }
+.atelier__photo img { display: block; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.atelier__photo--label { width: 54%; inset-inline-start: 23%; inset-block-start: 8%; }
+.atelier__photo--statue { width: 31%; inset-inline-start: 0; inset-block-start: 0; }
+.atelier__photo--flower { width: 34%; inset-inline-end: 0; inset-block-end: 0; }
+.atelier__photo--card { width: 33%; inset-inline-start: 6%; inset-block-end: 6%; aspect-ratio: 900 / 695; }
+.atelier__text h1 { color: var(--muted); }
+.atelier__text p { margin: 18px 0 0; text-wrap: pretty; }
+.atelier__text p + p + p { margin-block-start: 10px; }
+.atelier__text .atelier__lead { font-family: var(--font-display); font-size: clamp(22px, 2vw, 32px); line-height: 1.28; text-wrap: balance; }
+:lang(fa) .atelier__text .atelier__lead, :lang(ar) .atelier__text .atelier__lead { font-family: var(--font-sans); font-weight: 300; font-size: clamp(19px, 1.65vw, 27px); line-height: 1.8; }
+@media (min-width: 700px) {
+  .atelier__in { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: clamp(28px, 4.4vw, 84px); }
+  .atelier__text { padding-block-start: 14.6%; } /* 8% of the height of the pile, as .atelier__photo--label; a percentage here counts from the column's width */
+}
+
 /* ---------- Footer ---------- */
 .site-footer { padding: clamp(56px, 8vw, 120px) var(--gutter) 0; background: var(--paper); overflow: hidden; }
 .footer-cols {
@@ -602,6 +689,7 @@ div.product .related ul.products, div.product .up-sells ul.products { padding-in
   font-size: 23.6vw; line-height: .72; letter-spacing: -.035em; text-align: center;
   margin-inline: calc(var(--gutter) * -1); white-space: nowrap; user-select: none;
   transform: translateY(.06em);
+  pointer-events: none; /* the letters' box is taller than the line and covers the legal links above */
 }
 
 /* ---------- Mini cart (WooCommerce widget markup, also used by preview) ---------- */
@@ -717,7 +805,9 @@ div.product .related ul.products, div.product .up-sells ul.products { padding-in
    on the artwork's own paper colour. The lines take the colour of its ink. */
 :root { --intro-paper: #e3d7c5; --intro-ink: #65513c; }
 html.is-intro { overflow: hidden; }
-html.is-intro::before { content: ""; position: fixed; inset: 0; z-index: 199; background: var(--intro-paper); }
+/* phones show the page below the viewport too, behind the browser's floating toolbar */
+html.is-intro, html.is-intro body { background: var(--intro-paper); }
+html.is-intro::before { content: ""; position: fixed; inset: 0 0 -200px; z-index: 199; background: var(--intro-paper); }
 .intro { --logo: 360px; --x: calc(50% - var(--logo) / 2); --y: calc(50% - var(--logo) / 2); position: fixed; inset: 0; z-index: 200; }
 .intro__half {
   position: absolute; inset: 0;
@@ -747,6 +837,26 @@ html.is-intro::before { content: ""; position: fixed; inset: 0; z-index: 199; ba
 .intro.is-done .intro__cut { opacity: 0; }
 .intro.is-done .intro__half--a { transform: translate(-60%, -60%); }
 .intro.is-done .intro__half--b { transform: translate(60%, 60%); }
+/* Tall screens: the cut follows the axis of the Z's stem (main.js, layoutStem). The line is drawn in
+   ink on the paper and in paper on the ink, so it stays visible all the way through the letter. */
+.intro--stem .intro__half, .intro--stem .intro__whole { bottom: -200px; }
+/* the cut leaves through the sides, not the corners: carry the paper out to where it does,
+   or the edge of the cover shows as a notch once the halves move */
+.intro--stem .intro__half::before {
+  content: ""; position: absolute; top: 0; bottom: 0; background: inherit;
+  left: min(0px, var(--cut-bottom)); right: min(0px, calc(100% - var(--cut-top)));
+}
+.intro--stem .intro__half--a { clip-path: polygon(-100vw 0, var(--cut-top) 0, var(--cut-bottom) var(--cut-h), -100vw var(--cut-h)); }
+.intro--stem .intro__half--b { clip-path: polygon(var(--cut-top) 0, 200vw 0, 200vw var(--cut-h), var(--cut-bottom) var(--cut-h)); }
+.intro--stem .intro__cut, .intro--stem.is-cut .intro__cut { left: var(--cut-top); transform: rotate(var(--a)); }
+.intro--stem .intro__cut {
+  background: linear-gradient(90deg, var(--intro-ink) var(--ink-from), var(--intro-paper) 0 var(--ink-to), var(--intro-ink) 0);
+  clip-path: inset(-1px 100% -1px 0); /* a wipe, not a scale: the light part must not slide */
+  transition: clip-path 550ms var(--ease-in-out), opacity 250ms ease;
+}
+.intro--stem.is-cut .intro__cut { clip-path: inset(-1px 0 -1px 0); }
+.intro--stem.is-done .intro__half--a { transform: translate(calc(var(--part-x) * -1), calc(var(--part-y) * -1)); }
+.intro--stem.is-done .intro__half--b { transform: translate(var(--part-x), var(--part-y)); }
 /* the ink ends at 81% of the crop height, so the bar sits just below the artwork */
 .intro__bar {
   position: absolute; left: 50%; top: calc(var(--y) + var(--logo) * .81 + clamp(28px, 4vw, 44px));

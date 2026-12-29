@@ -190,6 +190,81 @@ msgstr "مرجوعی"
 msgid "Size guide"
 msgstr "راهنمای سایز"
 
+msgid "Text coming soon."
+msgstr "متن این بخش به‌زودی اضافه می‌شود."
+
+msgid "Where we deliver"
+msgstr "مقصدهای ارسال"
+
+msgid "Delivery time"
+msgstr "زمان تحویل"
+
+msgid "Shipping costs and duties"
+msgstr "هزینه ارسال و عوارض گمرکی"
+
+msgid "Return conditions"
+msgstr "شرایط مرجوعی"
+
+msgid "How to return an item"
+msgstr "روش مرجوع کردن"
+
+msgid "Refunds"
+msgstr "بازپرداخت"
+
+msgid "Size chart (cm)"
+msgstr "جدول سایز (سانتی‌متر)"
+
+msgid "How to measure"
+msgstr "روش اندازه‌گیری"
+
+msgid "Bust"
+msgstr "دور سینه"
+
+msgid "Waist"
+msgstr "دور کمر"
+
+msgid "Hips"
+msgstr "دور باسن"
+
+msgid "Length"
+msgstr "قد لباس"
+
+msgid "Accepted payment methods"
+msgstr "روش‌های پرداخت"
+
+msgid "Currencies"
+msgstr "واحدهای پول"
+
+msgid "Payment security"
+msgstr "امنیت پرداخت"
+
+msgid "Company details"
+msgstr "مشخصات شرکت"
+
+msgid "Website hosting"
+msgstr "میزبانی وب‌سایت"
+
+msgid "Data we collect"
+msgstr "اطلاعاتی که جمع‌آوری می‌کنیم"
+
+msgid "How we use your data"
+msgstr "نحوه استفاده از اطلاعات شما"
+
+msgid "Cookies"
+msgstr "کوکی‌ها"
+
+msgid "Your rights"
+msgstr "حقوق شما"
+
+msgid "Orders and prices"
+msgstr "سفارش و قیمت‌ها"
+
+msgid "Delivery"
+msgstr "تحویل"
+
+msgid "Right of withdrawal"
+msgstr "حق انصراف از خرید"
+
 msgid "Payment"
 msgstr "پرداخت"
 
@@ -202,8 +277,8 @@ msgstr "حریم خصوصی"
 msgid "Terms of sale"
 msgstr "شرایط فروش"
 
-msgid "Secure payment by bank card."
-msgstr "پرداخت امن با کارت بانکی."
+msgid "Secure payment by bank card"
+msgstr "پرداخت امن با کارت بانکی"
 
 msgid "All rights reserved."
 msgstr "همه حقوق محفوظ است."
@@ -211,11 +286,20 @@ msgstr "همه حقوق محفوظ است."
 msgid "Products"
 msgstr "محصولات"
 
-msgid "Large grid"
-msgstr "نمای بزرگ"
+msgid "One per row"
+msgstr "یک محصول در هر ردیف"
 
-msgid "Small grid"
-msgstr "نمای کوچک"
+msgid "Two per row"
+msgstr "دو محصول در هر ردیف"
+
+msgid "Four per row"
+msgstr "چهار محصول در هر ردیف"
+
+msgid "photo %s"
+msgstr "عکس %s"
+
+msgid "Shop now"
+msgstr "خرید"
 
 msgid "Add"
 msgstr "افزودن"
@@ -292,8 +376,14 @@ msgstr "هزینه ارسال و مالیات در مرحله پرداخت مح�
 msgid "Demo preview — in WordPress this button opens the secure WooCommerce checkout."
 msgstr "پیش‌نمایش آزمایشی — در وردپرس این دکمه صفحه پرداخت امن ووکامرس را باز می‌کند."
 
+msgid "Tehran-based design studio, since 2022"
+msgstr "استودیوی طراحی در تهران، از سال ۲۰۲۲"
+
 msgid "Statement kaftans and capes — generous silhouettes in jacquard and embroidered organza, made to move."
 msgstr "کافتان‌ها و شنل‌های شاخص — فرم‌های آزاد و گشاد از ژاکارد و ارگانزای گلدوزی‌شده، ساخته‌شده برای حرکت."
+
+msgid "Every piece is produced in small numbers, with attention to fabric, colour and drape."
+msgstr "هر قطعه در تعداد محدود و با دقت در پارچه، رنگ و افتادگی دوخته می‌شود."
 
 msgid "Every piece is produced in small numbers, with attention to fabric, colour and drape. The current collection was photographed in Paris, around the Louvre."
 msgstr "هر قطعه در تعداد محدود و با دقت در پارچه، رنگ و افتادگی دوخته می‌شود. کالکشن فعلی در پاریس، در اطراف موزه لوور عکاسی شده است."

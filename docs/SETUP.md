@@ -71,7 +71,7 @@ You can also use the **Loco Translate** plugin to change words directly in wp-ad
 Then edit each product:
 - **Prices, sizes, composition and care are placeholders.** Replace them with the real values.
 - Enter prices **including VAT**. WooCommerce → Settings → Tax → "Yes, I will enter prices inclusive of tax". French consumer law requires prices to be shown with tax included.
-- Product image = the first photo. Product gallery = the other photos (the second photo appears when a visitor hovers over the product card).
+- Product image = the first photo. Product gallery = the other photos (the second photo appears when a visitor hovers over the product card). When the shop shows one product per row, the first three gallery photos appear small beside the main one.
 - Under **Attributes**, a visible attribute named *Composition* or *Care* appears in the "Composition & care" column on the product page.
 - Translate each product with WPML's **+** icons, into فارسی (default) → English / العربية / Français.
 
@@ -84,8 +84,24 @@ Go to **Appearance → Menus**. With WPML, create one menu per language.
 | Menu location | Suggested items |
 |---|---|
 | Primary menu (the drawer) | New in · Kaftans · Capes · Lookbook · Atelier · Contact |
-| Footer menu ("Customer care") | Shipping · Returns · Size guide · Contact |
+| Footer menu ("Customer care") | Shipping · Returns · Size guide · About us · Contact |
 | Legal menu | Mentions légales / Legal notice · Privacy policy · Terms of sale (CGV) |
+
+### Customer care and legal pages
+
+`tools/demo-content.php` (step 4, option B) creates these seven pages with headings and an empty size chart, and puts them in the footer and legal menus. The Payment page is not in a menu: "Secure payment by bank card" in the footer links to it by itself, as long as its slug is `payment`. Without WP-CLI, add them under **Pages → Add New** with the same headings as in the preview:
+
+| Page | Headings waiting for text |
+|---|---|
+| Shipping | Where we deliver · Delivery time · Shipping costs and duties |
+| Returns | Return conditions · How to return an item · Refunds |
+| Size guide | Size chart (cm): bust, waist, hips and length for each size · How to measure |
+| Payment | Accepted payment methods · Currencies · Payment security |
+| Legal notice | Company details · Contact · Website hosting |
+| Privacy policy | Data we collect · How we use your data · Cookies · Your rights |
+| Terms of sale | Orders and prices · Payment · Delivery · Right of withdrawal |
+
+Replace every "Text coming soon." and "–" under **Pages**, then translate the pages with WPML. What the legal pages must contain is in step 9.
 
 ## 6. Home page slides
 
@@ -156,6 +172,7 @@ The theme adds the log-in and create-account page, a link in the header and link
 - [ ] Test order paid by card, Apple Pay and Google Pay (EUR and AED)
 - [ ] Create an account, log out, and reset the password by email
 - [ ] Order emails received (WooCommerce → Settings → Emails)
+- [ ] Customer care and legal pages filled in (no "Text coming soon." left)
 - [ ] Legal pages linked in the Legal menu
 - [ ] "Coming soon" mode off
 - [ ] Caching plugin and image optimisation enabled (e.g. host cache + *Converter for Media* for WebP)

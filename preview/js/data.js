@@ -29,7 +29,7 @@ window.ZABIHI_PRODUCTS = [
     cat: 'Kaftans',
     isNew: true,
     price: { IRT: 48000000, EUR: 480, AED: 1950 },
-    images: ['golestan-02', 'golestan-01', 'golestan-03', 'golestan-04', 'golestan-06'],
+    images: ['golestan-02', 'golestan-01', 'golestan-03', 'golestan-04'],
     swatch: 'conic-gradient(#111 0 50%, #2fb0c2 0 75%, #d4962a 0)',
     sizes: ['S', 'M', 'L'],
     name: { fa: 'کافتان گلستان', en: 'Golestan Kaftan', ar: 'قفطان Golestan', fr: 'Caftan Golestan' },

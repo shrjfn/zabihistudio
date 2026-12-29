@@ -85,6 +85,27 @@ function zabihi_home_url() {
 }
 
 /**
+ * URL of a published page, in the current language if it is translated.
+ *
+ * @param string $slug Slug of the page in the default language.
+ * @return string Empty if there is no such published page.
+ */
+function zabihi_page_url( $slug ) {
+	$page = get_page_by_path( $slug );
+	if ( ! $page ) {
+		return '';
+	}
+	$id = $page->ID;
+	if ( function_exists( 'pll_get_post' ) ) {
+		$translated = pll_get_post( $id );
+		$id         = $translated ? $translated : $id;
+	} else {
+		$id = apply_filters( 'wpml_object_id', $id, 'page', true );
+	}
+	return 'publish' === get_post_status( $id ) ? (string) get_permalink( $id ) : '';
+}
+
+/**
  * Whether a currency switcher is available (WooCommerce Multilingual & Multicurrency, or a custom hook).
  *
  * @return bool

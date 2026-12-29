@@ -8,6 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 $zabihi_instagram  = zabihi_instagram_url();
 $zabihi_whatsapp   = zabihi_whatsapp_url();
+$zabihi_payment    = zabihi_page_url( 'payment' );
 ?>
 <footer class="site-footer">
 	<div class="footer-cols">
@@ -39,7 +40,11 @@ $zabihi_whatsapp   = zabihi_whatsapp_url();
 		<?php endif; ?>
 		<div>
 			<h3 class="ui"><?php esc_html_e( 'Payment', 'zabihi' ); ?></h3>
-			<p><?php esc_html_e( 'Secure payment by bank card.', 'zabihi' ); ?></p>
+			<?php if ( $zabihi_payment ) : ?>
+				<p><a href="<?php echo esc_url( $zabihi_payment ); ?>"><?php esc_html_e( 'Secure payment by bank card', 'zabihi' ); ?></a></p>
+			<?php else : ?>
+				<p><?php esc_html_e( 'Secure payment by bank card', 'zabihi' ); ?></p>
+			<?php endif; ?>
 		</div>
 		<?php if ( count( zabihi_languages() ) > 1 || zabihi_has_currency_switcher() ) : ?>
 			<div class="footer-options">

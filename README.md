@@ -13,7 +13,7 @@ A new WordPress + WooCommerce theme for [zabihistudio.com](https://zabihistudio.
 | `docs/SETUP.md` | Step-by-step setup: languages, products, payments, shipping, legal pages |
 | `data/products-sample.csv` | WooCommerce import file for the two sample products |
 | `tools/i18n/strings.json` | All interface text in 4 languages. Run `node tools/build-i18n.mjs` after editing |
-| `tools/demo-content.php` | Creates the sample products via WP-CLI |
+| `tools/demo-content.php` | Creates the sample products, and the customer care and legal pages, via WP-CLI |
 | `tools/playground/blueprint.json` | Recipe for testing the theme locally in WordPress Playground |
 | `images/` | Original photos (the web-sized copies are in `theme/zabihi/assets/img/`) |
 
@@ -38,4 +38,4 @@ This installs WordPress + WooCommerce in memory, activates the theme and creates
 
 ## Placeholder content
 
-Product prices (€480 / €420), sizes, composition and care text are **placeholders**, and so is the short "Atelier" text. Replace them with the real information before launch.
+Product prices (€480 / €420), sizes, composition and care text are **placeholders**, and so is the short "Atelier" text. The customer care pages (Shipping, Returns, Size guide, Payment) and legal pages (Legal notice, Privacy policy, Terms of sale) only have headings and an empty size chart. Replace them with the real information before launch.
